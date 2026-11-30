@@ -42,3 +42,4 @@ next-env.d.ts
 
 # venue import scratch
 raw-places.jsonl
+/public/maplibre/

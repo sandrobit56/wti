@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v6.1 — Figma 211:8: round dish on a plate photo, coral name pill, courier statue;
+ * Version:     v7.0 — v10: plate/map toggle, MapLibre restaurant map (20 venues), pin ↔ row selection,
+ *              share (Web Share / clipboard) and "add to calendar" (.ics). Was v6.1 — Figma 211:8: round dish on a plate photo, coral name pill, courier statue;
  *              v6.0 — Figma 191:615: title + switch + venue rows + one button on the left,
  *              the dish photo with a coral name bar on the right; no labels, strips or tiles.
  *              v5.2 chapter label, lead line, three ways; v5.1 one-strip title; v5.0 — one result card: dish photo + name on the left, way / main action /
@@ -22,13 +23,32 @@
 "use client";
 
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { icsEvent, nextMealTime, shareText } from "@/lib/share.ts";
 import type { Dish } from "@/lib/catalog.ts";
 import { stickerSrc } from "@/lib/stickers.ts";
 import { typePhoto } from "@/lib/photos.ts";
 import { Lines } from "./Lines";
 import { deliveryLinks, mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
+
+// WebGL map: client-only and loaded on demand, so the page's first paint doesn't pay for it
+const VenueMap = dynamic(() => import("./VenueMap"), { ssr: false, loading: () => <div className="map9 map9--loading">რუკა იტვირთება…</div> });
+
+type View = "plate" | "map";
+const TBILISI = { lat: 41.6938, lng: 44.8015 };   // Freedom Square — the map's centre before a neighbourhood is chosen
+
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: name });
+  a.click(); URL.revokeObjectURL(url);
+}
+
+async function share(text: string, url: string): Promise<"shared" | "copied"> {
+  if (navigator.share) { await navigator.share({ text, url }); return "shared"; }
+  await navigator.clipboard.writeText(`${text} ${url}`); return "copied";
+}
 
 export type VenueState =
   | { kind: "no-place" }
@@ -45,13 +65,13 @@ type Props = { dish: Dish | null; place: Place | null; radius: RadiusKm; group: 
 
 
 /** Nearby venues for a dish (≤6). Network subscription: setState only in callbacks. */
-export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: RadiusKm): VenueState {
-  const key = dish && place ? `${dish.slug}|${place.center.lat}|${place.center.lng}|${radius}` : null;
+export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: RadiusKm, limit = 6): VenueState {
+  const key = dish && place ? `${dish.slug}|${place.center.lat}|${place.center.lng}|${radius}|${limit}` : null;
   const [fetched, setFetched] = useState<{ key: string; state: VenueState } | null>(null);
   useEffect(() => {
     if (!key || !dish || !place) return;
     const ctrl = new AbortController();
-    const q = new URLSearchParams({ dish: dish.slug, lat: String(place.center.lat), lng: String(place.center.lng), r: String(radius) });
+    const q = new URLSearchParams({ dish: dish.slug, lat: String(place.center.lat), lng: String(place.center.lng), r: String(radius), limit: String(limit) });
     fetch(`/api/venues?${q}`, { signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.json()).error}`);
@@ -60,7 +80,7 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
       .then((j) => setFetched({ key, state: { kind: "ready", venues: j.venues } }))
       .catch((e: Error) => { if (e.name !== "AbortError") setFetched({ key, state: { kind: "error", message: e.message } }); });
     return () => ctrl.abort();
-  }, [key, dish, place, radius]);
+  }, [key, dish, place, radius, limit]);
   return !place ? { kind: "no-place" } : fetched?.key === key ? fetched.state : { kind: "loading" };
 }
 
@@ -68,11 +88,31 @@ export const km = (d: number) => (d < 1 ? `${Math.round(d * 1000)} მ` : `${d.t
 
 export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props) {
   const [way, setWay] = useState<Way>("go");
-  const venues = useNearbyVenues(dish, place, radius);
+  const [view, setView] = useState<View>("plate");
+  const [picked, setPicked] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const venues = useNearbyVenues(dish, place, radius, 20);
   const nearArea = place && place.label !== MY_LOCATION ? place.label : null;
   const term = group?.searchTerm ?? dish?.search ?? "";
   const delivery = deliveryLinks(place?.wolt ?? null);
-  const near = venues.kind === "ready" ? venues.venues.slice(0, 3) : [];
+  const all = venues.kind === "ready" ? venues.venues : [];
+  const near = view === "map" ? all.slice(0, 5) : all.slice(0, 3);
+  const chosen = all.find((v) => v.id === picked) ?? null;
+  const mapOn = view === "map" && !!dish && way === "go";
+
+  const onShare = async () => {
+    if (!dish) return;
+    try { setNote((await share(shareText(dish.name, chosen?.name ?? null), location.origin)) === "copied" ? "ბმული დაკოპირდა" : null); }
+    catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
+  };
+  const onCalendar = () => {
+    if (!dish) return;
+    download("ra-vchamot.ics", icsEvent({
+      title: chosen ? `${dish.name} — ${chosen.name}` : dish.name,
+      location: chosen ? [chosen.name, chosen.address].filter(Boolean).join(", ") : nearArea ?? "",
+      start: nextMealTime(new Date()), minutes: 90, uid: `${dish.slug}-${Date.now()}`, url: location.origin,
+    }));
+  };
 
   // the one main action for the chosen way (Figma: "იპოვე რუკაზე" under the venue rows)
   const main = !dish ? null
@@ -104,8 +144,10 @@ export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props
                   {way === "go" && venues.kind === "loading" && <li className="rows9__note">ვეძებ ახლოს…</li>}
                   {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა ({venues.message})</li>}
                   {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="rows9__note">{radius} კმ-ში ვერ ვიპოვე — სცადე რუკაზე.</li>}
-                  {way === "go" && near.map((v) => (
-                    <li key={v.id}><a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}</span><span>{km(v.distanceKm)}</span></a></li>
+                  {way === "go" && near.map((v, i) => (
+                    <li key={v.id}>{view === "map"
+                      ? <button className={v.id === picked ? "row9 is-on" : "row9"} onClick={() => setPicked(v.id)} aria-pressed={v.id === picked}><span><b className="row9__n">{i + 1}</b>{v.name}</span><span>{km(v.distanceKm)}</span></button>
+                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}</span><span>{km(v.distanceKm)}</span></a>}</li>
                   ))}
                   {way === "order" && delivery.slice(1).map((d) => (
                     <li key={d.id}><a className="row9" href={d.url} target="_blank" rel="noreferrer"><span><i style={{ background: d.dot }} />{d.name}</span><span>↗</span></a></li>
@@ -113,12 +155,39 @@ export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props
                 </ul>
                 {group && <p className="paths9__group"><strong>{group.summary}</strong><br />{group.dishes.join(" · ")}</p>}
                 {main && <a className="btn9" href={main.href} target="_blank" rel="noreferrer">{main.label}</a>}
+                <div className="paths9__share">
+                  <button className="link" onClick={onShare}>გაუზიარე</button>
+                  <button className="link" onClick={onCalendar}>კალენდარში დამატება</button>
+                  {note && <span role="status">{note}</span>}
+                </div>
               </div>
             </>
           )}
         </div>
 
-        {/* Figma 211:100: the dish served on a ceramic plate; its name in a coral pill at the rim */}
+        {dish && way === "go" && (
+          <div className="seg9 paths9__view" role="radiogroup" aria-label="ხედი">
+            <button role="radio" aria-checked={view === "plate"} className={view === "plate" ? "on" : ""} onClick={() => setView("plate")}>თეფში</button>
+            <button role="radio" aria-checked={view === "map"} className={view === "map" ? "on" : ""} onClick={() => setView("map")}>რუკა</button>
+          </div>
+        )}
+        {mapOn ? (
+          <figure className="mapbox9">
+            <VenueMap center={place?.center ?? TBILISI} radiusKm={radius} venues={all} selected={picked} onSelect={setPicked} />
+            {!place && <figcaption className="mapcard9"><strong>სად ხარ?</strong><span><button className="link" onClick={onPickPlace}>აირჩიე უბანი</button> — და რუკაზე დაგისვამ ახლომახლო ადგილებს.</span></figcaption>}
+            {chosen && (
+              <figcaption className="mapcard9">
+                <strong>{chosen.name}</strong>
+                <span>{[chosen.address, km(chosen.distanceKm)].filter(Boolean).join(" · ")}</span>
+                <span className="mapcard9__go">
+                  <a href={mapsDirectionsUrl(chosen)} target="_blank" rel="noreferrer">მარშრუტი ↗</a>
+                  {chosen.website && <a href={chosen.website} target="_blank" rel="noreferrer">საიტი ↗</a>}
+                </span>
+              </figcaption>
+            )}
+          </figure>
+        ) : (
+        /* Figma 211:100: the dish served on a ceramic plate; its name in a coral pill at the rim */
         <figure className={dish ? "dish9" : "dish9 dish9--empty"}>
           <Image className="dish9__rim" src="/fig/plate-rim.webp" alt="" aria-hidden="true" width={1233} height={1252} sizes="(max-width: 760px) 92vw, 493px" />
           <div className="dish9__food">
@@ -126,6 +195,7 @@ export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props
             <figcaption className="dish9__pill"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
           </div>
         </figure>
+        )}
       </div>
       <Image className="paths9__courier" src="/collage/courier-scooter.webp" alt="" aria-hidden="true" width={458} height={456} sizes="183px" />
     </section>

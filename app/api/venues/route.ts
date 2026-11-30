@@ -2,8 +2,8 @@
  * File:        app/api/venues/route.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-15
- * Version:     v1.0
+ * Date:        2026-12-01
+ * Version:     v1.1 — optional &limit=1…30 for the map (default 6)
  * Description: GET /api/venues?dish=khinkali&lat=41.71&lng=44.75&r=2
  *              Returns nearby venues that probably serve the dish. The full
  *              dataset stays on the server (thousands of rows), the client gets ≤6.
@@ -34,9 +34,15 @@ export async function GET(request: Request) {
     return Response.json({ error: `r must be one of ${RADII_KM.join(", ")}` }, { status: 400 });
   }
 
+  const rawLimit = q.get("limit");
+  const limit = rawLimit === null ? 6 : Number(rawLimit);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 30) {
+    return Response.json({ error: "limit must be an integer 1–30" }, { status: 400 });
+  }
+
   return Response.json({
     datasetReady: file.venues.length > 0,
     generatedAt: file.generatedAt,
-    venues: matchVenues(file.venues, dish, { lat, lng }, r),
+    venues: matchVenues(file.venues, dish, { lat, lng }, r, limit),
   });
 }

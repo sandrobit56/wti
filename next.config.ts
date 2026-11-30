@@ -24,7 +24,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data: https://images.unsplash.com",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://tiles.openfreemap.org",   // map style, vector tiles, fonts, sprites
+  "worker-src 'self' blob:",                              // MapLibre renders tiles in a web worker
   "frame-src https://www.google.com",
   "object-src 'none'",
   "base-uri 'self'",

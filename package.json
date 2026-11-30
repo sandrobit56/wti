@@ -9,13 +9,16 @@
     "lint": "eslint",
     "test": "node --test lib/*.test.ts",
     "check:quiz": "node scripts/simulate-quiz.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/copy-maplibre-worker.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs"
   },
   "dependencies": {
     "@figma/expressive-components": "^0.2.0",
     "@fontsource-variable/google-sans": "^5.3.2",
     "@fontsource-variable/noto-sans-georgian": "^5.3.0",
     "@fontsource-variable/noto-serif-georgian": "^5.3.0",
+    "maplibre-gl": "^6.20.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
     "react": "19.3.0",
