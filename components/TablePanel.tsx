@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-28
- * Version:     v1.1 — two modes for 2+ people: "სათითაოდ" (each person spins in turn, the row
+ * Version:     v1.2 — denser: "თავიდან" in the header, one action row (სად შეჭამთ? + ვინ იხდის?),
+ *              so 5 people fit beside the wheel without reaching the filter chips. v1.1 — two modes for 2+ people: "სათითაოდ" (each person spins in turn, the row
  *              shows their dish, ↻ re-spins one person) and "ერთად" (one shared dish). v1.0 base.
  * Description: "სუფრა" — the group panel left of the wheel. Add people with "+" (სტუმარი 2…5),
  *              rename each one inline, remove with "×". "ვინ იხდის?" runs a short roulette over
@@ -58,7 +59,11 @@ export function TablePanel({ names, onChange, disabled, mode, onMode, picks, tur
   return (
     <aside className="table9p" aria-label="სუფრა">
       <header className="table9p__head">
-        <b>სუფრა</b><span>{names.length}/{TABLE_MAX}</span>
+        <b>სუფრა</b>
+        <span>
+          {each && picks.some(Boolean) && <button type="button" className="table9p__reset" onClick={onReset} disabled={disabled}>თავიდან</button>}
+          {names.length}/{TABLE_MAX}
+        </span>
       </header>
       {names.length > 1 && (
         <div className="table9p__mode" role="radiogroup" aria-label="როგორ ვირჩევთ">
@@ -88,15 +93,15 @@ export function TablePanel({ names, onChange, disabled, mode, onMode, picks, tur
       )}
       {names.length > 1 ? (
         <>
-          {each ? (
-            turn === -1 ? (
-              <div className="table9p__done">
-                <button type="button" className="table9p__go" onClick={onDone}>სად შეჭამთ? ↓</button>
-                <button type="button" className="link" onClick={onReset} disabled={disabled}>ყველა თავიდან</button>
-              </div>
-            ) : <p className="table9p__hint">დაატრიალე — კერძი <b>{names[turn]}</b>-ს ერგება, მერე ბორბალი შემდეგზე გადადის.</p>
-          ) : <p className="table9p__hint">ბორბალი ერთ კერძს შეარჩევს მთელი სუფრისთვის.</p>}
-          <button type="button" className="table9p__pay" onClick={whoPays} disabled={rolling}>{payer === null ? "ვინ იხდის?" : "კიდევ ერთხელ"}</button>
+          {!(each && turn === -1) && (
+            <p className="table9p__hint">
+              {each ? <>დაატრიალე — კერძი <b>{names[turn]}</b>-ს ერგება, მერე შემდეგზე გადადის.</> : "ბორბალი ერთ კერძს შეარჩევს მთელი სუფრისთვის."}
+            </p>
+          )}
+          <div className="table9p__actions">
+            {each && turn === -1 && <button type="button" className="table9p__go" onClick={onDone}>სად შეჭამთ?</button>}
+            <button type="button" className="table9p__pay" onClick={whoPays} disabled={rolling}>{payer === null ? "ვინ იხდის?" : "კიდევ"}</button>
+          </div>
         </>
       ) : (
         <p className="table9p__hint">მარტო ჭამ? დაამატე ხალხი და ერთად აირჩიეთ.</p>

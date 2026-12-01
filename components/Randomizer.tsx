@@ -359,7 +359,6 @@ export function Randomizer() {
                 />
               : <div className="wheel wheel--empty"><p>ფილტრებს მხოლოდ {matching} კერძი ერგება.<br />შეარბილე ბიუჯეტი, დიეტა ან გაზარდე რადიუსი.</p></div>}
             {/* Figma: "+ 1/5" sits at the wheel's lower right */}
-            <button type="button" className="add-guest" onClick={addDiner} disabled={diners >= TABLE_MAX} aria-label={`დაამატე სტუმარი (${diners} / ${TABLE_MAX})`}>+ <span>{diners}/{TABLE_MAX}</span></button>
           </div>
           {/* group mode lives in its own column left of the wheel */}
           <TablePanel names={names} onChange={setNames} disabled={spinning}
