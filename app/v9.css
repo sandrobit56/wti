@@ -920,3 +920,10 @@
 .fsheet__top { display: flex; align-items: baseline; gap: 16px; }
 .fsheet__top h2 { margin: 0; font: 400 28px/1.2 var(--title9); letter-spacing: 1px; color: var(--c-ink); }
 .fsheet__top .link { font-size: 14px; }
+
+/* ── v9.16 · critic section: steps are icon + name only; the two columns sit centred as one block ── */
+.join9__inner { width: fit-content !important; max-width: calc(100% - 48px) !important; margin: 0 auto !important;
+  grid-template-columns: 460px auto !important; gap: 96px !important; align-items: center !important; }
+.rows9x li { grid-template-columns: 70px auto !important; gap: 20px !important; }
+.join9__body { justify-content: center; }
+@media (max-width: 1199px) { .join9__inner { width: auto !important; max-width: 640px !important; padding: 0 24px !important; grid-template-columns: 1fr !important; gap: 40px !important; } }

@@ -4,7 +4,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
+ * Version:     v2.3 — step descriptions removed (icon + name only); the whole block is centred. v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
  *              steps on the right; discobolus with sushi; v2.1 — stickers instead of 01/02/03, no kicker; v2.0 — editorial: kicker + title stay on the left (sticky), drop-cap manifesto and
  *              ruled numbered rows on the right, on cream paper; chapter label + how-it-works steps; one-strip title; v1.4 — word-mosaic pomegranate (collage) replaces the flat badge; v1.3 — flat critic badge (logo style, arc lettering) instead of the 3D kit; was v1.1 — "კრიტიკოსი" (not "მსაჯი"), no 3D jury figures, one button style
  * Description: The closing section's one action: "გახდი კრიტიკოსი" (become a critic).
@@ -57,9 +57,9 @@ export function JoinCritics() {
         </div>
         <div className="join9__body">
           <ol className="rows9x">
-            <li><Sticker9 kind="join" /><b>შემოგვიერთდი</b><em>ორი წუთი: სახელი, ელფოსტა და რა გიყვარს.</em></li>
-            <li><Sticker9 kind="taste" /><b>გასინჯე</b><em>მიდი როგორც ჩვეულებრივი სტუმარი: ჭამე, დააკვირდი.</em></li>
-            <li><Sticker9 kind="write" /><b>დაწერე პირდაპირ</b><em>რა იყო კარგი, რა — არა. შენი სიტყვა ბორბალსაც ასწავლის.</em></li>
+            <li><Sticker9 kind="join" /><b>შემოგვიერთდი</b></li>
+            <li><Sticker9 kind="taste" /><b>გასინჯე</b></li>
+            <li><Sticker9 kind="write" /><b>დაწერე პირდაპირ</b></li>
           </ol>
 
         {(status.kind === "open" || status.kind === "sending") && (
