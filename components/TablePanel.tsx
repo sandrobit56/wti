@@ -93,11 +93,7 @@ export function TablePanel({ names, onChange, disabled, mode, onMode, picks, tur
       )}
       {names.length > 1 ? (
         <>
-          {!(each && turn === -1) && (
-            <p className="table9p__hint">
-              {each ? <>დაატრიალე — კერძი <b>{names[turn]}</b>-ს ერგება, მერე შემდეგზე გადადის.</> : "ბორბალი ერთ კერძს შეარჩევს მთელი სუფრისთვის."}
-            </p>
-          )}
+          {!each && <p className="table9p__hint">ბორბალი ერთ კერძს შეარჩევს მთელი სუფრისთვის.</p>}   {/* "each": the highlighted row already says whose turn it is */}
           <div className="table9p__actions">
             {each && turn === -1 && <button type="button" className="table9p__go" onClick={onDone}>სად შეჭამთ?</button>}
             <button type="button" className="table9p__pay" onClick={whoPays} disabled={rolling}>{payer === null ? "ვინ იხდის?" : "კიდევ"}</button>

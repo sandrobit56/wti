@@ -821,7 +821,7 @@
   .paths9 { height: auto !important; min-height: 956px !important; padding-bottom: 120px !important; }
   .paths9__courier { top: auto; bottom: 24px; width: 130px !important; }
 }
-@media (max-width: 1199px) {
+@media (max-width: 1099px) {
   .mapbox9 { position: relative; left: auto; top: auto; width: min(493px, 100%); height: auto; aspect-ratio: 1; margin: 0 auto; order: 2; }
   .paths9__view { position: relative; left: auto; top: auto; translate: none; margin: 8px auto 0; order: 1; }
   .paths9:has(.mapbox9) .paths9__view { top: auto; }
@@ -847,7 +847,7 @@
 .paths9__card > .lines9--anchored { inset: auto !important; left: -183px !important; top: 14px !important; width: 1440px !important; height: 600px !important; z-index: 0; }
 .paths9__card > :not(.lines9) { position: relative; z-index: 1; }
 .paths9__card > .dish9, .paths9__card > .mapbox9, .paths9__card > .paths9__view { position: absolute; }
-@media (max-width: 1199px) {
+@media (max-width: 1099px) {
   .paths9__card > .lines9--anchored { display: none; }
   .paths9__card > .dish9, .paths9__card > .mapbox9, .paths9__card > .paths9__view { position: relative; }
 }
@@ -955,7 +955,7 @@
 }
 
 /* ── v9.18 · "სად შეჭამ?" fits one screen ── */
-@media (min-width: 1200px) {
+@media (min-width: 1100px) {
   .paths9 { padding: 96px 16px 56px !important; min-height: 0 !important; }
   .paths9 .title9 { font-size: 56px !important; line-height: 1.15 !important; }
   .paths9__how { gap: 24px !important; }
@@ -964,12 +964,43 @@
   .paths9 .row9, .paths9 .row9__main { min-height: 42px !important; }
   .paths9 .row9:not(.row9--pick) { height: 42px !important; }
   /* everything on the right scales around the plate centre (797, 314 in card coordinates) */
-  .paths9__card > .dish9 { transform-origin: 246.5px 250.5px; scale: var(--k); }
-  .paths9__card > .mapbox9 { transform-origin: 246.5px 246.5px; scale: var(--k); }
-  .paths9__card > .lines9--anchored { transform-origin: 980px 300px; scale: var(--k); }
+  .paths9__card > .dish9 { transform-origin: 246.5px 250.5px; transform: scale(var(--k));   /* not `scale`: the lift9 scroll animation owns that */ }
+  .paths9__card > .mapbox9 { transform-origin: 246.5px 246.5px; transform: scale(var(--k));   /* not `scale`: the lift9 scroll animation owns that */ }
+  .paths9__card > .lines9--anchored { transform-origin: 980px 300px; transform: scale(var(--k));   /* not `scale`: the lift9 scroll animation owns that */ }
   .paths9__card > .paths9__view { top: calc(314px + 284px * var(--k)) !important; }
   .paths9__courier { width: 110px !important; bottom: 16px !important; }
 }
 .persona9__name { margin-bottom: 40px !important; }
 #paths, .paths-anchor { scroll-margin-top: 0 !important; }   /* the section pads for the header itself */
-@media (min-width: 1200px) { .paths9__courier { left: 16px !important; width: 92px !important; } }
+@media (min-width: 1100px) { .paths9__courier { left: 16px !important; width: 92px !important; } }
+
+/* ── v9.19 · viewport fit, 1100px and up ── */
+@media (min-width: 1100px) {
+  /* "სად შეჭამ?": keep the two-column desktop layout down to 1100 (the ≤1199 stacking rules start at 1099 now) */
+  .paths9__card { flex-direction: row !important; align-items: flex-start !important; width: 1073px !important; max-width: 100%;
+    min-height: calc(314px + 284px * var(--k, 1) + 56px); }   /* the plate/map column is absolute: reserve its height */
+  .paths9__how { display: flex !important; }
+  .paths9__how .title9 { order: 0 !important; text-align: left !important; }
+  .paths9__card > .dish9 { position: absolute !important; left: 550.5px !important; top: 63.5px !important; width: 493px !important; margin: 0 !important; }
+  .paths9__act { width: 467px !important; }
+
+  /* wheel section: [სუფრა] [wheel] [filters] under the title, the winner line under them; all in one screen */
+  .hero { --D: clamp(320px, calc(100vh - 300px), 560px); }
+  .hero__inner.hero__inner { display: grid !important; height: auto !important; min-height: 100vh; box-sizing: border-box; padding: 92px 24px 40px !important;
+    grid-template-columns: 280px var(--D) 240px !important; grid-template-areas: "title title title" "table wheel controls" "table winner controls" !important; grid-template-rows: auto auto auto !important;
+    column-gap: 56px !important; row-gap: 20px !important; justify-content: center !important; align-items: center !important; align-content: center !important; }
+  .hero9__head { display: contents !important; }
+  .hero__inner .title9--hero { grid-area: title !important; justify-self: center; margin: 0 !important; font-size: clamp(48px, 8.5vh, 96px) !important; }
+  .hero9__winner { grid-area: winner !important; justify-self: center; margin: 0 !important; min-height: 40px; display: flex; align-items: center; gap: 12px; }
+  .hero9__stage.hero__stage { grid-area: wheel !important; width: var(--D) !important; margin: 0 !important; }
+  .hero__inner > .table9p { grid-area: table !important; position: relative !important; left: auto !important; top: auto !important; translate: none !important;
+    width: 280px !important; align-self: center; max-height: calc(var(--D) + 60px); overflow-y: auto; }
+  .hero__controls.hero__controls { grid-area: controls !important; width: 240px !important; max-width: none !important; margin: 0 !important; align-self: center;
+    display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 12px !important; }
+  .hero__controls .tokens { flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; width: 100% !important; max-width: none !important; gap: 10px !important; }
+  .hero__controls .token { width: 100% !important; justify-content: flex-start !important; }
+  .hero__controls .token--more { justify-content: center !important; }
+  .hero__status { margin: 4px 0 0 !important; text-align: left !important; font-size: 13px !important; line-height: 1.45 !important; white-space: normal !important; max-width: 240px; }
+  .hero9__hermes { left: auto !important; right: -150px !important; top: auto !important; bottom: -30px !important; width: auto !important; height: 52vh !important; z-index: 1 !important; }
+  .hero9__clouds { z-index: 0; }
+}
