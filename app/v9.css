@@ -927,3 +927,49 @@
 .rows9x li { grid-template-columns: 70px auto !important; gap: 20px !important; }
 .join9__body { justify-content: center; }
 @media (max-width: 1199px) { .join9__inner { width: auto !important; max-width: 640px !important; padding: 0 24px !important; grid-template-columns: 1fr !important; gap: 40px !important; } }
+
+/* ── v9.17 · persona result: centred flippable card, name as title, two actions ── */
+.persona9--done { padding: 120px 0 160px !important; height: auto !important; min-height: 900px; }
+.persona9--done .lines9 { -webkit-mask-image: none; mask-image: none; }
+.persona9__result { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; padding: 0 24px; }
+.persona9__name { margin: 0 0 32px !important; color: var(--c9-coral); }
+.pcard9 { width: 300px; height: 400px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; rotate: 0deg; }
+.pcard9__inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.pcard9:hover .pcard9__inner { transform: translateY(-6px); }
+.pcard9.is-flipped .pcard9__inner { transform: rotateY(180deg); }
+.pcard9__face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 4px; }
+.pcard9__front .persona9__art { width: 100% !important; height: 100% !important; }
+.pcard9__back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px 28px;
+  background: #fff; border: 2px solid var(--c9-coral); box-shadow: 0 16px 26px -10px rgba(28, 26, 23, .35); text-align: left; }
+.pcard9__back b { font: 400 24px/1.25 var(--title9); letter-spacing: .5px; color: var(--c9-coral); }
+.pcard9__line { font: 400 16px/1.55 var(--font); color: #4a4446; }
+.pcard9__fav { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid #f1ece6; font: 700 15px/1.45 var(--font); color: var(--c-ink); }
+.pcard9__fav small { font: 400 12px/1.3 var(--font); color: #8a8285; }
+.persona9__flip { margin: 16px 0 0; font-size: 13px; color: #8a8285; }
+.persona9--done .persona9__btns { margin: 28px 0 0 !important; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .pcard9__inner { transition: none; } }
+@media (max-width: 760px) {
+  .persona9--done { padding: 88px 0 140px !important; }
+  .pcard9 { width: 260px; height: 347px; }
+  .persona9--done .persona9__btns { width: 100%; }
+}
+
+/* ── v9.18 · "სად შეჭამ?" fits one screen ── */
+@media (min-width: 1200px) {
+  .paths9 { padding: 96px 16px 56px !important; min-height: 0 !important; }
+  .paths9 .title9 { font-size: 56px !important; line-height: 1.15 !important; }
+  .paths9__how { gap: 24px !important; }
+  .paths9__act { gap: 20px !important; }
+  .paths9 .rows9 { gap: 8px !important; }
+  .paths9 .row9, .paths9 .row9__main { min-height: 42px !important; }
+  .paths9 .row9:not(.row9--pick) { height: 42px !important; }
+  /* everything on the right scales around the plate centre (797, 314 in card coordinates) */
+  .paths9__card > .dish9 { transform-origin: 246.5px 250.5px; scale: var(--k); }
+  .paths9__card > .mapbox9 { transform-origin: 246.5px 246.5px; scale: var(--k); }
+  .paths9__card > .lines9--anchored { transform-origin: 980px 300px; scale: var(--k); }
+  .paths9__card > .paths9__view { top: calc(314px + 284px * var(--k)) !important; }
+  .paths9__courier { width: 110px !important; bottom: 16px !important; }
+}
+.persona9__name { margin-bottom: 40px !important; }
+#paths, .paths-anchor { scroll-margin-top: 0 !important; }   /* the section pads for the header itself */
+@media (min-width: 1200px) { .paths9__courier { left: 16px !important; width: 92px !important; } }

@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
+ * Version:     v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
+ *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
  *              the same 5 venues in list and map; the picked venue opens inside its row; calendar
  *              removed; share sits next to the main button. v7.0: plate/map toggle. Was v6.1 — Figma 211:8: round dish on a plate photo, coral name pill, courier statue;
@@ -83,7 +84,22 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
 
 export const km = (d: number) => (d < 1 ? `${Math.round(d * 1000)} მ` : `${d.toFixed(1)} კმ`);
 
+/** Scale for the right column so the whole section fits the viewport. Card coordinates: the plate
+ *  centre sits 314px below the card top, the switch's bottom is 314 + 284k + 48; the card starts
+ *  96px below the section top (header clearance), and we keep 24px of air at the bottom. */
+function useFitScale(): number {
+  const [k, setK] = useState(1);
+  useEffect(() => {
+    const fit = () => setK(Math.max(0.6, Math.min(1, (window.innerHeight - 96 - 314 - 48 - 24) / 284)));
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  return k;
+}
+
 export function Paths({ dish: single, table, place, radius, group, onPickPlace, onSpin }: Props) {
+  const k = useFitScale();
   const [active, setActive] = useState(0);
   const seat = table ? Math.min(active, table.length - 1) : 0;   // the table can shrink under us
   const dish = table ? table[seat].dish : single;
@@ -113,7 +129,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
 
   return (
     <section className="paths9 sect" id="paths" aria-labelledby="paths-title">
-      <div className="paths9__card">
+      <div className="paths9__card" style={{ ["--k" as string]: k }}>
         {/* drawn inside the card so the rings share the plate/map centre at every viewport width */}
         <Lines kind="plate" className="lines9--anchored" />
         <div className="paths9__how">
@@ -131,7 +147,6 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
               </div>
               {table && (
                 <div className="paths9__tablebox">
-                  <p className="paths9__tablehint">{way === "go" ? "აირჩიე, ვისი კერძისთვის ვეძებთ ადგილს:" : "სუფრის კერძები — შეუკვეთეთ ერთად:"}</p>
                   <ul className="paths9__table" role="radiogroup" aria-label="სუფრის კერძები">
                     {table.map((t, i) => (
                       <li key={i}><button role="radio" aria-checked={i === seat} className={i === seat ? "on" : ""} onClick={() => { setActive(i); setPicked(null); }}>
