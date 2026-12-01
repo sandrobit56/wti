@@ -16,6 +16,7 @@
  */
 "use client";
 
+import { DEFAULT_FILTERS } from "@/lib/spin.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DISHES, type Dish } from "@/lib/catalog.ts";
 import type { RadiusKm } from "@/lib/places.ts";
@@ -380,6 +381,7 @@ export function Randomizer() {
           className="filters-sheet"
           labelledBy="filters-title"
           onClose={() => setSheetOpen(false)}
+          top={<div className="fsheet__top"><h2 id="filters-title">ფილტრები</h2><button className="link" onClick={() => onFilters(DEFAULT_FILTERS)}>გასუფთავება</button></div>}
           footer={
             <div className="modal__actions">
               <button className="pill pill--dark" onClick={() => doSpin(false)}>დაატრიალე</button>

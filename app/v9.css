@@ -911,3 +911,12 @@
 @media (max-width: 760px) { .paths9 { padding-top: 72px !important; } }
 .table9p__actions > button { white-space: nowrap; }
 @media (min-width: 1200px) { .table9p { top: calc(322px + 267px) !important; translate: 0 -50%; } }   /* centred on the wheel, any table size */
+
+/* ── v9.15 · filter pop-up: card clips its corners; title + clear live in the fixed bar ── */
+.bsheet .modal__card { overflow: hidden !important; }   /* collage.css forced visible → square footer, content past the radius */
+@media (min-width: 641px) { .bsheet .modal__card { max-height: calc(100dvh - 48px) !important; } }
+.bs__bar { padding: 16px 16px 14px 28px !important; min-height: 0 !important; border-bottom: 1px solid #f1ece6; background: #fff; }
+.bs__body { padding-top: 20px !important; }
+.fsheet__top { display: flex; align-items: baseline; gap: 16px; }
+.fsheet__top h2 { margin: 0; font: 400 28px/1.2 var(--title9); letter-spacing: 1px; color: var(--c-ink); }
+.fsheet__top .link { font-size: 14px; }
