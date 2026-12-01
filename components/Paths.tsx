@@ -108,8 +108,9 @@ export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props
 
   return (
     <section className="paths9 sect" id="paths" aria-labelledby="paths-title">
-      <Lines kind="plate" />
       <div className="paths9__card">
+        {/* drawn inside the card so the rings share the plate/map centre at every viewport width */}
+        <Lines kind="plate" className="lines9--anchored" />
         <div className="paths9__how">
           <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
           {!dish ? (

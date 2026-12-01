@@ -14,7 +14,7 @@ type Kind = "plate" | "slices" | "table" | "card" | "page";
 
 const FIG: Record<Kind, string[]> = {
   // section 2: a plate seen from above, offset to the right (where the photo sits)
-  plate: ["M1240 300a260 260 0 1 0 -520 0a260 260 0 1 0 520 0", "M1160 300a180 180 0 1 0 -360 0a180 180 0 1 0 360 0", "M0 300H1440", "M980 0V600"],
+  plate: ["M1240 300a260 260 0 1 0 -520 0a260 260 0 1 0 520 0", "M1310 300a330 330 0 1 0 -660 0a330 330 0 1 0 660 0", "M-2400 300H3840", "M980 0V600"],   // centre (980,300) = the plate centre: anchored in Paths
   // game: the wheel's slices fanning out from the centre
   slices: ["M720 620L120 0", "M720 620L420 0", "M720 620V0", "M720 620L1020 0", "M720 620L1320 0", "M1020 620a300 300 0 1 0 -600 0"],
   // persona: a card's proportions (3:4) and its diagonals

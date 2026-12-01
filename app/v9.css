@@ -821,7 +821,7 @@
   .paths9 { height: auto !important; min-height: 956px !important; padding-bottom: 120px !important; }
   .paths9__courier { top: auto; bottom: 24px; width: 130px !important; }
 }
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   .mapbox9 { position: relative; left: auto; top: auto; width: min(493px, 100%); height: auto; aspect-ratio: 1; margin: 0 auto; order: 2; }
   .paths9__view { position: relative; left: auto; top: auto; translate: none; margin: 8px auto 0; order: 1; }
   .paths9:has(.mapbox9) .paths9__view { top: auto; }
@@ -841,3 +841,19 @@
   .persona9 .lead9 { text-align: center; margin-inline: auto !important; }
   .persona9 .lines9 { -webkit-mask-image: none; mask-image: none; opacity: .5; }
 }
+
+/* ── v9.12 · rings anchored to the plate; critic section grows with its form; one body font ── */
+/* svg (980,300) → plate centre (550.5 + 246.5, 63.5 + 250) in card coordinates, scale 1:1 */
+.paths9__card > .lines9--anchored { inset: auto !important; left: -183px !important; top: 14px !important; width: 1440px !important; height: 600px !important; z-index: 0; }
+.paths9__card > :not(.lines9) { position: relative; z-index: 1; }
+.paths9__card > .dish9, .paths9__card > .mapbox9, .paths9__card > .paths9__view { position: absolute; }
+@media (max-width: 1199px) {
+  .paths9__card > .lines9--anchored { display: none; }
+  .paths9__card > .dish9, .paths9__card > .mapbox9, .paths9__card > .paths9__view { position: relative; }
+}
+
+.join9__body-text { width: auto !important; max-width: 440px; margin: 24px 0 0 !important; font: 400 18px/1.55 var(--font) !important; letter-spacing: 0 !important; color: #4a4446 !important; }
+.join9__cta { margin: 36px 0 0 !important; }
+.join9:has(.join__form) { height: auto !important; min-height: 771px !important; padding-bottom: 120px !important; }
+.join9:has(.join__form) .lines9--page { height: 100% !important; }
+.join9:has(.join__form) .join9__disco { display: none !important; }
