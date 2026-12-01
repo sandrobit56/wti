@@ -64,6 +64,8 @@ type Props = {
   onSeat: (diner: number) => void;
   onAddDiner: () => void;
   onRemoveDiner: (diner: number) => void;
+  /** overrides the idle hub text (table "each" mode: the next spin is someone else's) */
+  hubText?: string;
 };
 
 const rad = (d: number) => (d * Math.PI) / 180;
@@ -106,7 +108,7 @@ function Defs({ uid }: { uid: string }) {
   );
 }
 
-export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedOnce, onSpin, onFling, onLanded, diners, seatDishes, onSeat, onAddDiner }: Props) {
+export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedOnce, onSpin, onFling, onLanded, diners, seatDishes, onSeat, onAddDiner, hubText }: Props) {
   const n = dishes.length;
   const a = 360 / n;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -158,7 +160,7 @@ export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedO
   const turn = rotation + offset;
   const discCls = spinning ? "wheel__disc wheel__disc--spinning" : "wheel__disc";
   const discStyle = { transform: `rotate(${turn}deg)`, ["--spin-ms" as string]: `${spinMs}ms` } as CSSProperties;
-  const hubLabel = spinning ? "…" : dragging ? "გაუშვი!" : landedOnce ? "კიდევ!" : "დაატრიალე";
+  const hubLabel = spinning ? "…" : dragging ? "გაუშვი!" : hubText ?? (landedOnce ? "კიდევ!" : "დაატრიალე");
 
   const seats = diners > 1 ? seatAngles(diners).map((deg, i) => {
     const s = Math.sin(rad(deg)), c = Math.cos(rad(deg));

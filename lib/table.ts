@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-28
- * Version:     v1.0
+ * Version:     v1.1 — "each" mode helpers (turn order, aligned picks, variety); v1.0
  * Description: The group table (left panel of the wheel): who sits at it, their names, and
  *              "ვინ იხდის?" — a decelerating roulette over the people that lands on one payer.
  *              Pure functions; the panel component only renders their results.
@@ -39,4 +39,24 @@ export function payerSteps(count: number, rng: () => number): Step[] {
   const payer = Math.floor(rng() * count);
   const total = count * 2 + payer + 1;          // two full laps, then on to the payer
   return Array.from({ length: total }, (_, k) => ({ index: k % count, delay: Math.round(60 + 340 * (k / (total - 1)) ** 2.2) }));
+}
+
+/* ── v1.1 · "each" mode: everyone gets their own spin, in order ── */
+export type TableMode = "each" | "shared";
+
+/** Whose turn it is: the first person without a dish, or -1 when everyone has one. */
+export function nextTurn(picks: readonly (string | null)[]): number {
+  return picks.findIndex((p) => p === null);
+}
+
+/** Keep picks aligned with names after an add (append) or a remove (drop that seat). */
+export function alignPicks(picks: readonly (string | null)[], count: number, removed: number | null = null): (string | null)[] {
+  const base = removed === null ? [...picks] : picks.filter((_, i) => i !== removed);
+  if (base.length > count) return base.slice(0, count);
+  return [...base, ...Array<null>(count - base.length).fill(null)];
+}
+
+/** Dishes the current person should not get: what the others already have (variety at one table). */
+export function takenByOthers(picks: readonly (string | null)[], seat: number): string[] {
+  return picks.filter((p, i): p is string => p !== null && i !== seat);
 }

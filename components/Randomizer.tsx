@@ -34,7 +34,7 @@ import { Sheet } from "./Sheet";
 import Image from "next/image";
 import { HeroTitle } from "./HeroTitle";
 import { JoinCritics } from "./JoinCritics";
-import { TABLE_MAX, addGuest } from "@/lib/table.ts";
+import { TABLE_MAX, addGuest, alignPicks, nextTurn, takenByOthers, type TableMode } from "@/lib/table.ts";
 import { TablePanel } from "./TablePanel";
 const TABLE_KEY = "wti.table.names";
 import { ResultModal } from "./ResultModal";
@@ -55,7 +55,7 @@ const MOODS: { id: Mood; label: string }[] = [
   { id: "new", label: "ახალი რამე" },
 ];
 type Counts = { key: string; counts: Record<string, number>; venuesInRadius: number } | { key: string; error: string };
-type Spun = { wheel: Dish[]; winner: number; landed: boolean; why: string[]; ctx: SpinContext };
+type Spun = { wheel: Dish[]; winner: number; landed: boolean; why: string[]; ctx: SpinContext; seat: number | null };   // seat: whose dish this is ("each" mode)
 
 function load(): Stored | null {
   try {
@@ -112,9 +112,17 @@ export function Randomizer() {
   useEffect(() => {
     try { const v = JSON.parse(localStorage.getItem(TABLE_KEY) ?? "null"); if (Array.isArray(v) && v.length && v.length <= TABLE_MAX && v.every((x) => typeof x === "string")) setNamesState(v); } catch { /* storage blocked */ }
   }, []);
-  const setNames = (next: string[]) => {
+  // "each": everyone spins in turn and gets their own dish; "shared": one dish for the table
+  const [mode, setModeState] = useState<TableMode>("each");
+  const [picksRaw, setPicks] = useState<(string | null)[]>([null]);   // dish slug per seat
+  const picks = alignPicks(picksRaw, names.length);                     // names may load from storage later
+  const eachMode = names.length > 1 && mode === "each";
+  const turn = eachMode ? nextTurn(picks) : -1;
+  const setMode = (m: TableMode) => { setModeState(m); setPicks([]); setSpun((x) => (x?.landed ? null : x)); };
+  const setNames = (next: string[], removed?: number) => {
     // going solo ↔ group changes which dishes may land, so an old result no longer fits
     if ((next.length > 1) !== (names.length > 1)) setSpun((x) => (x?.landed ? null : x));
+    setPicks(alignPicks(picks, next.length, removed ?? null));
     setNamesState(next);
     try { localStorage.setItem(TABLE_KEY, JSON.stringify(next)); } catch { /* storage blocked: names just aren't kept */ }
   };
@@ -148,17 +156,18 @@ export function Randomizer() {
   const loadingCounts = Boolean(key) && !current;
   const available = useMemo(() => (current && "counts" in current ? new Set(Object.keys(current.counts)) : null), [current]);
 
-  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: diners });
+  const shareCount = names.length > 1 && mode === "shared" ? names.length : 1;   // only a shared dish must be shareable
+  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: shareCount });
 
   // Live preview: recomputed on every filter / place / radius change.
   const preview = useMemo(() => {
     try {
-      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: diners }, seeded(seed)), error: null };
+      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: shareCount }, seeded(seed)), error: null };
     } catch (e) {
       if (!(e instanceof SpinError)) throw e;
       return { result: null, error: e.matching };
     }
-  }, [filters, excluded, available, seed, init.now, prefs, mood, history, diners]);
+  }, [filters, excluded, available, seed, init.now, prefs, mood, history, shareCount]);
 
   // Any input change drops the last result and reshuffles the preview.
   /** The ribbon game hands over the last dish the mascot ate — open it like a wheel result. */
@@ -168,7 +177,7 @@ export function Randomizer() {
     // keep a full wheel (a 1-slice wheel draws as a broken disc): the dish first, the preview after it
     const rest = (preview.result?.wheel ?? DISHES).filter((x) => x.slug !== slug).slice(0, 7);
     const w = [d, ...rest];
-    setSpun({ wheel: w, winner: 0, landed: true, why: [], ctx: ctx(false) });
+    setSpun({ wheel: w, winner: 0, landed: true, why: [], ctx: ctx(false), seat: null });
     setRotation((cur) => targetRotation(cur, 0, w.length, 1, 1));
     setModalOpen(true);
   }
@@ -188,10 +197,14 @@ export function Randomizer() {
 
   function doSpin(random: boolean, extraExcluded: string[] = [], how: SpinHow = DEFAULT_SPIN) {
     if (spun && !spun.landed) return;
+    // "each" mode: this spin is for the person whose turn it is (a finished table starts over)
+    const seat = eachMode ? (turn === -1 ? 0 : turn) : null;
+    const seats = seat !== null && turn === -1 ? alignPicks([], names.length) : picks;
+    if (seat !== null && turn === -1) setPicks(seats);
     try {
-      const c = { ...ctx(random), excluded: [...excluded, ...extraExcluded] };
+      const others = seat !== null ? takenByOthers(seats, seat) : [];   // different dishes at one table
+      const c = { ...ctx(random), excluded: [...excluded, ...extraExcluded, ...others] };
       const r = spin(DISHES, c, Math.random);
-      // group mode: ONE spin, ONE dish for the whole table (they eat together)
       const dishWon = r.wheel[r.winnerIndex];
       const near = current && "counts" in current ? current.counts[dishWon.slug] : undefined;
       const why = [...explain(dishWon, c, persona?.name ?? null), ...(near ? [`${near} ადგილი ${radius} კმ-ში`] : [])].slice(0, 3);
@@ -199,7 +212,7 @@ export function Randomizer() {
       setSheetOpen(false);
       // the plate turns `aim` to the top; "your" dish is the one in front of diner 0
       const aim = r.winnerIndex;
-      setSpun({ wheel: r.wheel, winner: aim, landed: false, why, ctx: c });
+      setSpun({ wheel: r.wheel, winner: aim, landed: false, why, ctx: c, seat });
       setSpinMs(how.ms);
       setRotation((cur) => targetRotation(cur + how.offset, aim, r.wheel.length, how.turns, how.dir));
     } catch (e) {
@@ -211,7 +224,13 @@ export function Randomizer() {
   function onLanded() {
     if (!spun || spun.landed) return; // the fallback timer and transitionend may both call this
     setSpun((s) => (s ? { ...s, landed: true } : s));
-    if (spun) setHistory((h) => [...h, { slug: spun.wheel[spun.winner].slug, at: Date.now() }].slice(-HISTORY_MAX));
+    const slug = spun.wheel[spun.winner].slug;
+    setHistory((h) => [...h, { slug, at: Date.now() }].slice(-HISTORY_MAX));
+    const seat = spun.seat;
+    if (seat !== null) {   // "each": the dish goes to that person's row; the wheel moves on, no modal
+      setPicks((p) => alignPicks(p, names.length).map((x, i) => (i === seat ? slug : x)));
+      return;
+    }
     window.setTimeout(() => setModalOpen(true), 350); // let the eye see the pointer settle first
   }
 
@@ -291,6 +310,15 @@ export function Randomizer() {
     return name === d.name ? d : { ...d, name, search: name }; // search Google/Maps/Wolt for the version, too
   });
   const winner = spun?.landed ? spun.winner : null;
+  const label = (slug: string) => { const d = DISHES.find((x) => x.slug === slug); if (!d) throw new Error(`unknown dish ${slug}`); return displayName(d, labelCtx); };
+  const tableDishes = eachMode
+    ? picks.flatMap((slug, i) => {
+        if (!slug) return [];
+        const d = DISHES.find((x) => x.slug === slug)!;
+        const name = displayName(d, labelCtx);
+        return [{ name: names[i], dish: name === d.name ? d : { ...d, name, search: name } }];
+      })
+    : [];
 
   const dish = spun?.landed ? wheel[spun.winner] : null;
   const spinning = Boolean(spun && !spun.landed);
@@ -321,20 +349,25 @@ export function Randomizer() {
         <div className="hero9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="100vw" /></div>
         <Image className="hero9__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} priority sizes="(max-width: 760px) 40vw, 391px" />
         <div className="hero__inner container">
-          <HeroTitle winner={spun?.landed ? dish?.name ?? null : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
+          <HeroTitle winner={spun?.landed && dish ? (spun.seat !== null ? (turn === -1 ? "სუფრა მზადაა" : `${names[spun.seat]} — ${dish.name}`) : dish.name) : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__stage hero9__stage">
             {wheel.length > 0
               ? <Wheel
                   dishes={wheel} rotation={rotation} spinning={spinning} spinMs={spinMs} winnerIndex={winner} landedOnce={Boolean(spun?.landed)}
                   onSpin={(o) => doSpin(false, [], { ...DEFAULT_SPIN, offset: o })} onFling={onFling} onLanded={onLanded}
-                  diners={1} seatDishes={null} onSeat={() => {}} onAddDiner={addDiner} onRemoveDiner={() => {}}
+                  diners={1} seatDishes={null} hubText={eachMode ? (turn === -1 ? "თავიდან" : "დაატრიალე") : undefined} onSeat={() => {}} onAddDiner={addDiner} onRemoveDiner={() => {}}
                 />
               : <div className="wheel wheel--empty"><p>ფილტრებს მხოლოდ {matching} კერძი ერგება.<br />შეარბილე ბიუჯეტი, დიეტა ან გაზარდე რადიუსი.</p></div>}
             {/* Figma: "+ 1/5" sits at the wheel's lower right */}
             <button type="button" className="add-guest" onClick={addDiner} disabled={diners >= TABLE_MAX} aria-label={`დაამატე სტუმარი (${diners} / ${TABLE_MAX})`}>+ <span>{diners}/{TABLE_MAX}</span></button>
           </div>
           {/* group mode lives in its own column left of the wheel */}
-          <TablePanel names={names} onChange={setNames} disabled={spinning} />
+          <TablePanel names={names} onChange={setNames} disabled={spinning}
+            mode={mode} onMode={setMode} turn={turn}
+            picks={picks.map((slug) => (slug ? label(slug) : null))}
+            onRepick={(i) => setPicks(picks.map((x, k) => (k === i ? null : x)))}
+            onReset={() => setPicks([])}
+            onDone={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__controls">
             <FilterTokens filters={filters} place={place?.label ?? null} radius={radius} onOpen={() => setSheetOpen(true)} />
             <p className="hero__status" aria-live="polite">{status}</p>
@@ -398,8 +431,9 @@ export function Randomizer() {
       <div className="chapter chapter--cream chapter--plain chapter--blush9">
       <div ref={pathsRef} className="paths-anchor">
         <Paths
-          dish={dish} place={place} radius={radius} onPickPlace={pickPlace}
-          group={diners > 1 && dish ? { dishes: names, summary: `${diners} ადამიანი, ერთი სუფრა — ${dish.name}`, searchTerm: null } : null}
+          dish={tableDishes.length ? tableDishes[0].dish : dish} place={place} radius={radius} onPickPlace={pickPlace}
+          table={tableDishes.length ? tableDishes : null}
+          group={!eachMode && diners > 1 && dish ? { dishes: names, summary: `${diners} ადამიანი, ერთი სუფრა — ${dish.name}`, searchTerm: null } : null}
           onSpin={() => heroRef.current?.scrollIntoView({ behavior: "smooth" })}
         />
       </div>

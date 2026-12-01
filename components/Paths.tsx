@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v7.1 — round map in the plate's exact place (symmetry with the background rings);
+ * Version:     v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
+ *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
  *              the same 5 venues in list and map; the picked venue opens inside its row; calendar
  *              removed; share sits next to the main button. v7.0: plate/map toggle. Was v6.1 — Figma 211:8: round dish on a plate photo, coral name pill, courier statue;
  *              v6.0 — Figma 191:615: title + switch + venue rows + one button on the left,
@@ -56,7 +57,8 @@ type Way = "go" | "order";
 /** Group mode summary from the wheel: everyone's dishes and the venue type they share. */
 export type GroupPick = { dishes: string[]; summary: string; searchTerm: string | null };
 
-type Props = { dish: Dish | null; place: Place | null; radius: RadiusKm; group: GroupPick | null; onPickPlace: () => void; onSpin: () => void };
+export type TableDish = { name: string; dish: Dish };   // a person and the dish the wheel gave them
+type Props = { dish: Dish | null; table: TableDish[] | null; place: Place | null; radius: RadiusKm; group: GroupPick | null; onPickPlace: () => void; onSpin: () => void };
 
 
 /** Nearby venues for a dish (≤6). Network subscription: setState only in callbacks. */
@@ -81,7 +83,10 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
 
 export const km = (d: number) => (d < 1 ? `${Math.round(d * 1000)} მ` : `${d.toFixed(1)} კმ`);
 
-export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props) {
+export function Paths({ dish: single, table, place, radius, group, onPickPlace, onSpin }: Props) {
+  const [active, setActive] = useState(0);
+  const seat = table ? Math.min(active, table.length - 1) : 0;   // the table can shrink under us
+  const dish = table ? table[seat].dish : single;
   const [way, setWay] = useState<Way>("go");
   const [view, setView] = useState<View>("plate");
   const [picked, setPicked] = useState<string | null>(null);
@@ -124,6 +129,18 @@ export function Paths({ dish, place, radius, group, onPickPlace, onSpin }: Props
                 <button role="radio" aria-checked={way === "go"} className={way === "go" ? "on" : ""} onClick={() => setWay("go")}>მივალ</button>
                 <button role="radio" aria-checked={way === "order"} className={way === "order" ? "on" : ""} onClick={() => setWay("order")}>შევუკვეთავ</button>
               </div>
+              {table && (
+                <div className="paths9__tablebox">
+                  <p className="paths9__tablehint">{way === "go" ? "აირჩიე, ვისი კერძისთვის ვეძებთ ადგილს:" : "სუფრის კერძები — შეუკვეთეთ ერთად:"}</p>
+                  <ul className="paths9__table" role="radiogroup" aria-label="სუფრის კერძები">
+                    {table.map((t, i) => (
+                      <li key={i}><button role="radio" aria-checked={i === seat} className={i === seat ? "on" : ""} onClick={() => { setActive(i); setPicked(null); }}>
+                        {t.dish.name} <span>{t.name}</span>
+                      </button></li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="paths9__act">
                 <ul className="rows9">
                   {way === "go" && venues.kind === "no-place" && (

@@ -28,3 +28,23 @@ test("payerSteps ends on the chosen payer and slows down", () => {
   for (let i = 1; i < s.length; i++) assert.ok(s[i].delay >= s[i - 1].delay);
   assert.throws(() => payerSteps(1, Math.random), /two/);
 });
+
+import { alignPicks, nextTurn, takenByOthers } from "./table.ts";
+
+test("nextTurn: first person without a dish; -1 when the table is done", () => {
+  assert.equal(nextTurn([null, null]), 0);
+  assert.equal(nextTurn(["khinkali", null, null]), 1);
+  assert.equal(nextTurn(["khinkali", null, "pizza"]), 1);
+  assert.equal(nextTurn(["khinkali", "pizza"]), -1);
+});
+
+test("alignPicks: add appends an empty seat, remove drops exactly that seat", () => {
+  assert.deepEqual(alignPicks(["a"], 2), ["a", null]);
+  assert.deepEqual(alignPicks(["a", "b", "c"], 2, 1), ["a", "c"]);
+  assert.deepEqual(alignPicks(["a", "b"], 1), ["a"]);
+});
+
+test("takenByOthers: everyone else's dish, never your own", () => {
+  assert.deepEqual(takenByOthers(["a", null, "c"], 2), ["a"]);
+  assert.deepEqual(takenByOthers(["a", "b"], 0), ["b"]);
+});
