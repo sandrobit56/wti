@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-01
- * Version:     v1.0
+ * Version:     v1.1 — round (clip-path circle) to match the plate; own zoom buttons and attribution
+ *              line outside the circle, because the circle would clip MapLibre's corner controls
  * Description: The restaurants map in "სად შეჭამ?". MapLibre GL + OpenFreeMap "positron"
  *              (vector OSM tiles: free, no key, no cookies, no tracking). Shows where you are
  *              (neighbourhood centre or your location), the search radius, and the venues that
@@ -67,9 +68,9 @@ export default function VenueMap({ center, radiusKm, venues, selected, onSelect 
     if (!box.current) return;
     const m = new maplibregl.Map({
       container: box.current, style: STYLE, center: [center.lng, center.lat], zoom: 13,
-      attributionControl: { compact: true }, cooperativeGestures: true,   // page scroll keeps working; ctrl/two fingers to zoom
+      attributionControl: false,                 // rendered below the circle instead (licence: must stay visible)
+      cooperativeGestures: true,                 // page scroll keeps working; ctrl/two fingers to zoom
     });
-    m.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.current = m;
     const owned = pins.current;
     return () => { m.remove(); map.current = null; owned.clear(); };
@@ -105,15 +106,26 @@ export default function VenueMap({ center, radiusKm, venues, selected, onSelect 
     venues.forEach((v) => b.extend([v.lng, v.lat]));
     const ring = circle(center, radiusKm).geometry.coordinates[0];
     if (!venues.length) ring.forEach(([x, y]) => b.extend([x, y]));
-    m.fitBounds(b, { padding: 48, maxZoom: 15.5, duration: 0 });
+    m.fitBounds(b, { padding: 90, maxZoom: 15.5, duration: 0 });   // a circle loses its corners: keep pins in the middle
   }, [venues, center, radiusKm, pins]);
 
   // selection
   useEffect(() => {
     pins.current.forEach((p, id) => p.getElement().firstElementChild?.classList.toggle("is-on", id === selected));
-    const sel = selected ? pins.current.get(selected) : null;
-    if (sel && map.current) map.current.easeTo({ center: sel.getLngLat(), duration: 400 });
   }, [selected, venues, pins]);
 
-  return <div ref={box} className="map9" role="region" aria-label="რესტორნების რუკა" />;
+  return (
+    <>
+      <div ref={box} className="map9" role="region" aria-label="რესტორნების რუკა" />
+      <div className="map9__zoom">
+        <button type="button" aria-label="გადიდება" onClick={() => map.current?.zoomIn()}>+</button>
+        <button type="button" aria-label="დაპატარავება" onClick={() => map.current?.zoomOut()}>−</button>
+      </div>
+      <p className="map9__credit">
+        <a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a> ©{" "}
+        <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a> ·{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a>
+      </p>
+    </>
+  );
 }

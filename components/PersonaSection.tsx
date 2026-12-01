@@ -4,7 +4,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v3.1 — Figma 211:8: test + "12 პერსონა" buttons side by side, clouds bottom-left; v3 — same layout as "სად შეჭამ?": text + one button left, one card right;
+ * Version:     v3.2 — eyebrow line above the title (text hierarchy); v3.1 — Figma 211:8: test + "12 პერსონა" buttons side by side, clouds bottom-left; v3 — same layout as "სად შეჭამ?": text + one button left, one card right;
  *              no deck, no statues, no herbs (Sandro: the section was overloaded).
  *              Figma v8: cards face up (tamada on top of world + sushi); one-strip title; no emoji; v1.0 — replaces PersonaTeaser (title + text + 2 buttons + a fan of 3 cards
  *              competed for attention, per Sandro's review)
@@ -26,6 +26,7 @@ export function PersonaSection({ persona, onStart, onGallery }: Props) {
       <div className="persona9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="969px" /></div>
       <div className="persona9__card">
         <div className="persona9__text">
+          <p className="persona9__eyebrow">{persona ? "შენი პერსონა" : "ტესტი · 1 წუთი"}</p>
           <h2 id="persona-title" className="title9">{persona ? "შენ ხარ ეს" : "გაიგე შენი პერსონა"}</h2>
           <p className="lead9 lead9--left">{persona ? persona.line : "7 კითხვა, ერთი წუთი და ბორბალი შენს კუჭზე მოირგება."}</p>
           <div className="persona9__btns">
