@@ -427,7 +427,7 @@ export function Randomizer() {
         />
       )}
 
-      {quizOpen && <Quiz onClose={() => setQuizOpen(false)} onApply={applyPersona} onDish={(slug) => { setQuizOpen(false); openDish(slug); }} />}
+      {quizOpen && <Quiz onClose={() => setQuizOpen(false)} onApply={applyPersona} onResult={setQuizAnswers} onDish={(slug) => { setQuizOpen(false); openDish(slug); }} />}
 
       <div className="chapter chapter--cream chapter--plain chapter--blush9">
       <div ref={pathsRef} className="paths-anchor">

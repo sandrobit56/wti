@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-16
- * Version:     v3.0 — shared Sheet; result = tarot card that turns over;
+ * Version:     v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
  *              v1.0
  * Description: The persona quiz: 7 questions × 4 answers, one per screen, then
  *              the persona card with what it will change on the wheel.
@@ -25,13 +25,15 @@ import { QUESTIONS, applyQuiz, scoreQuiz } from "@/lib/quiz.ts";
 type Props = {
   onClose: () => void;
   onApply: (answers: string[]) => void;
+  /** called the moment the last answer is given: the result counts even if the quiz is closed with × */
+  onResult: (answers: string[]) => void;
   onDish: (slug: string) => void;
 };
 
 const TASTE_LABEL = { spicy: "ცხარე", light: "მსუბუქი", fast: "სწრაფი" } as const;
 const BUDGET_LABEL = { 1: "ბიუჯეტი: 15 ₾-მდე", 2: "ბიუჯეტი: 35 ₾-მდე", 3: "ბიუჯეტი: ნებისმიერი" } as const;
 
-export function Quiz({ onClose, onApply, onDish }: Props) {
+export function Quiz({ onClose, onApply, onResult, onDish }: Props) {
   const [answers, setAnswers] = useState<string[]>([]);
   const step = answers.length;                 // 0…7; 7 = result screen
   const done = step === QUESTIONS.length;
@@ -63,7 +65,7 @@ export function Quiz({ onClose, onApply, onDish }: Props) {
           <h2 id="quiz-title" className="quiz__q" key={QUESTIONS[step].id}>{QUESTIONS[step].text}</h2>
           <div className="quiz__answers">
             {QUESTIONS[step].answers.map((a, i) => (
-              <button key={a.id} className="quiz__a" onClick={() => setAnswers((prev) => [...prev, a.id])}>
+              <button key={a.id} className="quiz__a" onClick={() => { const next = [...answers, a.id]; setAnswers(next); if (next.length === QUESTIONS.length) onResult(next); }}>
                 <span className="quiz__letter">{"აბგდ"[i]}</span>
                 {a.label}
               </button>

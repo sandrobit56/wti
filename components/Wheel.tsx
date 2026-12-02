@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v10.5 — Figma 211:8: caustic-shader plate, bigger pointer; v10.4 — group mode: seats are numbered busts on the rim only; their names, dishes
+ * Version:     v10.6 — long names shrink to fit their slice (9–13px, squeezed below 9) instead of being hidden; was v10.5 — Figma 211:8: caustic-shader plate, bigger pointer; v10.4 — group mode: seats are numbered busts on the rim only; their names, dishes
  *              and remove buttons moved to one list under the wheel (was: pills and × all around);
  *              v10.3 — Figma 191:615: dark wine plate (colour in CSS), cream band, coral hub;
  *              v10.2 — labels in Mkhedruli as in Figma v8;
@@ -40,7 +40,16 @@ const HALF = 210;                // viewBox is (−HALF … HALF)²
 const PLATE = 176, R = 166;      // plate rim, slices
 const BAND = 28;                 // cream name band at the rim
 const HUB_R = 44;                // photos start just outside the hub
-const LABEL_R = R - BAND / 2 - 4, LABEL_MAX = 11;
+const LABEL_R = R - BAND / 2 - 4;
+const LABEL_FS = 13, LABEL_FS_MIN = 9, GLYPH_EM = 0.58;   // 13px label; condensed bold ≈ 0.58em per Georgian glyph
+
+/** Font size that fits a name on its slice's arc; `squeeze` when even the minimum size is too wide. */
+export function labelFit(name: string, sliceDeg: number): { fs: number; squeeze: number | null } {
+  const room = LABEL_R * (sliceDeg * Math.PI / 180) * 0.86;          // arc length minus breathing room at the dividers
+  const fs = Math.min(LABEL_FS, room / (name.length * GLYPH_EM));
+  if (fs >= LABEL_FS_MIN) return { fs, squeeze: null };
+  return { fs: LABEL_FS_MIN, squeeze: room };                        // squeeze the glyphs into the arc, never hide the name
+}
 const SEAT_R = 0.53;             // diner distance from the centre, in box widths
 const BOX: CSSProperties = { aspectRatio: "1" };
 
@@ -193,14 +202,18 @@ export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedO
                 <clipPath id={`c${uid}-${i}`}><path d={ringSeg(a, HUB_R - 6, R - BAND)} /></clipPath>
                 <image href={photoOf(d.slug)} x={-w / 2} y={top} width={w} height={h} preserveAspectRatio="xMidYMid slice" clipPath={`url(#c${uid}-${i})`} />
                 <path className="wheel__band" d={ringSeg(a, R - BAND, R)} />
-                {d.name.length <= LABEL_MAX && (
-                  <>
-                    <path id={arcId} d={labelArc(n, flip)} fill="none" />
-                    <text className="wheel__label" dy={flip ? "0.7em" : "0.3em"}>
-                      <textPath href={`#${arcId}`} startOffset="50%" textAnchor="middle">{d.name}</textPath>
-                    </text>
-                  </>
-                )}
+                {(() => {
+                  const f = labelFit(d.name, a);
+                  return (
+                    <>
+                      <path id={arcId} d={labelArc(n, flip)} fill="none" />
+                      <text className="wheel__label" dy={flip ? "0.7em" : "0.3em"} style={{ ["--fs" as string]: `${f.fs.toFixed(1)}px` }}>
+                        <textPath href={`#${arcId}`} startOffset="50%" textAnchor="middle"
+                          {...(f.squeeze ? { textLength: f.squeeze.toFixed(1), lengthAdjust: "spacingAndGlyphs" } : {})}>{d.name}</textPath>
+                      </text>
+                    </>
+                  );
+                })()}
               </g>
             );
           })}

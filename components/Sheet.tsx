@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-21
- * Version:     v2.0 — three fixed zones: BAR (handle · `top` slot · ×) / BODY (the only
+ * Version:     v2.1 — rendered into <body> through a portal (opening it deep in the page scrolled to the top); v2.0 — three fixed zones: BAR (handle · `top` slot · ×) / BODY (the only
  *              scrolling part, thin neutral scrollbar inset from the corners) / FOOT
  *              (actions, never covering content). Sheet owns the × button.
  *              v1.0 — dialog + Motion spring, mobile drag-to-close
@@ -16,6 +16,7 @@
  */
 "use client";
 
+import { createPortal } from "react-dom";
 import { motion, useDragControls, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 
@@ -55,7 +56,8 @@ export function Sheet({ className, labelledBy, onClose, top, footer, children }:
 
   const initial = reduce ? false : mobile ? { y: "100%" } : { rotateY: -75, scale: 0.85, y: 30 };
 
-  return (
+  // portal into <body>: nested deep in a section, opening the dialog scrolled the page back to the top
+  return createPortal(
     <dialog
       ref={ref}
       className={`modal bsheet${className ? ` ${className}` : ""}`}
@@ -86,6 +88,7 @@ export function Sheet({ className, labelledBy, onClose, top, footer, children }:
         <div className="bs__body" ref={body} tabIndex={-1}>{children}</div>
         {footer && <div className="bs__foot">{footer}</div>}
       </motion.div>
-    </dialog>
+    </dialog>,
+    document.body,
   );
 }

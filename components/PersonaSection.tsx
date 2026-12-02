@@ -58,7 +58,7 @@ export function PersonaSection({ persona, onStart, onGallery }: Props) {
     <section className={persona ? "persona9 persona9--done sect" : "persona9 sect"} id="persona" aria-labelledby="persona-title">
       <Lines kind="card" />
       <Clouds />
-      {persona ? <PersonaResult persona={persona} onStart={onStart} onGallery={onGallery} /> : (
+      {persona ? <PersonaResult key={persona.id} persona={persona} onStart={onStart} onGallery={onGallery} /> : (
         <div className="persona9__card">
           <div className="persona9__text">
             <p className="persona9__eyebrow">ტესტი · 1 წუთი</p>

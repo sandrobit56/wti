@@ -4,7 +4,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v2.3 — step descriptions removed (icon + name only); the whole block is centred. v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
+ * Version:     v2.4 — the sign-up form opens in a pop-up (Sheet) instead of growing the section. v2.3 — step descriptions removed (icon + name only); the whole block is centred. v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
  *              steps on the right; discobolus with sushi; v2.1 — stickers instead of 01/02/03, no kicker; v2.0 — editorial: kicker + title stay on the left (sticky), drop-cap manifesto and
  *              ruled numbered rows on the right, on cream paper; chapter label + how-it-works steps; one-strip title; v1.4 — word-mosaic pomegranate (collage) replaces the flat badge; v1.3 — flat critic badge (logo style, arc lettering) instead of the 3D kit; was v1.1 — "კრიტიკოსი" (not "მსაჯი"), no 3D jury figures, one button style
  * Description: The closing section's one action: "გახდი კრიტიკოსი" (become a critic).
@@ -20,11 +20,13 @@ import { checkSignup, DISTRICTS, LIMITS } from "@/lib/critics.ts";
 import Image from "next/image";
 import { Lines } from "./Lines";
 import { Sticker9 } from "./Stickers9";
+import { Sheet } from "./Sheet";
 
 type Status = { kind: "closed" } | { kind: "open"; error: string | null; field: string | null } | { kind: "sending" } | { kind: "done"; already: boolean } | { kind: "down" };
 
 export function JoinCritics() {
   const [status, setStatus] = useState<Status>({ kind: "closed" });
+  const [open, setOpen] = useState(false);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,9 +53,9 @@ export function JoinCritics() {
         <div className="join9__side">
           <h2 id="join-title" className="join9__q">ჭამ, აკვირდები, გული გწყდება ცუდ ხინკალზე<em>?</em></h2>
           <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
-          {status.kind === "closed" && (
-            <button className="btn9 join9__cta" onClick={() => setStatus({ kind: "open", error: null, field: null })}>გახდი კრიტიკოსი</button>
-          )}
+          {status.kind === "done"
+            ? <p className="join__done join9__cta" role="status">{status.already ? "უკვე სიაში ხარ — დაგიკავშირდებით." : "მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ."}</p>
+            : <button className="btn9 join9__cta" onClick={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }}>გახდი კრიტიკოსი</button>}
         </div>
         <div className="join9__body">
           <ol className="rows9x">
@@ -62,33 +64,39 @@ export function JoinCritics() {
             <li><Sticker9 kind="write" /><b>დაწერე პირდაპირ</b></li>
           </ol>
 
-        {(status.kind === "open" || status.kind === "sending") && (
-          <form className="join__form" onSubmit={submit} noValidate>
-            <label>სახელი<input name="name" autoComplete="given-name" maxLength={LIMITS.name} required aria-invalid={bad("name")} /></label>
-            <label>ელფოსტა<input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} required aria-invalid={bad("email")} /></label>
-            <label>უბანი <small>(არასავალდებულო)</small>
-              <select name="district" defaultValue="" aria-invalid={bad("district")}>
-                <option value="">—</option>
-                {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
-              </select>
-            </label>
-            <label>რა გიყვარს ყველაზე? <small>(არასავალდებულო)</small><input name="loves" maxLength={LIMITS.loves} placeholder="მაგ. ხინკალი, რომელიც არ იღვრება" aria-invalid={bad("loves")} /></label>
-            <input className="join__hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <label className="join__consent">
-              <input type="checkbox" name="consent" aria-invalid={bad("consent")} />
-              <span>ვეთანხმები, რომ ეს მონაცემები შეინახოთ მხოლოდ კრიტიკოსების შესარჩევად. <Link href="/privacy#critics">დეტალები</Link></span>
-            </label>
-            {status.kind === "open" && status.error && <p className="join__error" role="alert">{status.error}</p>}
-            <button className="btn9" type="submit" disabled={status.kind === "sending"}>{status.kind === "sending" ? "იგზავნება…" : "გაგზავნა"}</button>
-          </form>
-        )}
-
-        {status.kind === "done" && (
-          <p className="join__done" role="status">{status.already ? "უკვე სიაში ხარ — დაგიკავშირდებით." : "მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ."}</p>
-        )}
-        {status.kind === "down" && <p className="join__done" role="status">ფორმა ჯერ არ არის ჩართული — ცოტა ხანში დაბრუნდი.</p>}
         </div>
       </div>
+      {open && (
+        <Sheet className="join-sheet" labelledBy="join-form-title" onClose={() => setOpen(false)}
+          top={<div className="fsheet__top"><h2 id="join-form-title">გახდი კრიტიკოსი</h2></div>}>
+        {(status.kind === "open" || status.kind === "sending") && (
+            <form className="join__form" onSubmit={submit} noValidate>
+              <label>სახელი<input name="name" autoComplete="given-name" maxLength={LIMITS.name} required aria-invalid={bad("name")} /></label>
+              <label>ელფოსტა<input name="email" type="email" autoComplete="email" maxLength={LIMITS.email} required aria-invalid={bad("email")} /></label>
+              <label>უბანი <small>(არასავალდებულო)</small>
+                <select name="district" defaultValue="" aria-invalid={bad("district")}>
+                  <option value="">—</option>
+                  {DISTRICTS.map((d) => <option key={d}>{d}</option>)}
+                </select>
+              </label>
+              <label>რა გიყვარს ყველაზე? <small>(არასავალდებულო)</small><input name="loves" maxLength={LIMITS.loves} placeholder="მაგ. ხინკალი, რომელიც არ იღვრება" aria-invalid={bad("loves")} /></label>
+              <input className="join__hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <label className="join__consent">
+                <input type="checkbox" name="consent" aria-invalid={bad("consent")} />
+                <span>ვეთანხმები, რომ ეს მონაცემები შეინახოთ მხოლოდ კრიტიკოსების შესარჩევად. <Link href="/privacy#critics">დეტალები</Link></span>
+              </label>
+              {status.kind === "open" && status.error && <p className="join__error" role="alert">{status.error}</p>}
+              <button className="btn9" type="submit" disabled={status.kind === "sending"}>{status.kind === "sending" ? "იგზავნება…" : "გაგზავნა"}</button>
+            </form>
+          )}
+
+          {status.kind === "done" && (
+            <p className="join__done" role="status">{status.already ? "უკვე სიაში ხარ — დაგიკავშირდებით." : "მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ."}</p>
+          )}
+          {status.kind === "down" && <p className="join__done" role="status">ფორმა ჯერ არ არის ჩართული — ცოტა ხანში დაბრუნდი.</p>}
+          {status.kind === "done" && <button className="btn9 join-sheet__close" onClick={() => setOpen(false)}>დახურვა</button>}
+        </Sheet>
+      )}
     </section>
   );
 }
