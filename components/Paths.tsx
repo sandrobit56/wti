@@ -71,12 +71,13 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
     const ctrl = new AbortController();
     const q = new URLSearchParams({ dish: dish.slug, lat: String(place.center.lat), lng: String(place.center.lng), r: String(radius), limit: String(limit) });
     fetch(`/api/venues?${q}`, { signal: ctrl.signal })
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.json()).error}`);
+      .then((res) => {
+        // the user sees a sentence, the console keeps the code
+        if (!res.ok) { console.warn("[venues]", res.status); throw new Error(res.status === 429 ? "ბევრი მოთხოვნაა — სცადე ერთ წუთში" : "სცადე ცოტა ხანში"); }
         return res.json();
       })
       .then((j) => setFetched({ key, state: { kind: "ready", venues: j.venues } }))
-      .catch((e: Error) => { if (e.name !== "AbortError") setFetched({ key, state: { kind: "error", message: e.message } }); });
+      .catch((e: Error) => { if (e.name !== "AbortError") setFetched({ key, state: { kind: "error", message: e instanceof TypeError ? "კავშირი ვერ დამყარდა" : e.message } }); });
     return () => ctrl.abort();
   }, [key, dish, place, radius, limit]);
   return !place ? { kind: "no-place" } : fetched?.key === key ? fetched.state : { kind: "loading" };
@@ -162,7 +163,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                     <li className="rows9__note"><button className="link" onClick={onPickPlace}>აირჩიე უბანი</button> — და ახლომახლო ადგილებს გაჩვენებ.</li>
                   )}
                   {way === "go" && venues.kind === "loading" && <li className="rows9__note">ვეძებ ახლოს…</li>}
-                  {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა ({venues.message})</li>}
+                  {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა — {venues.message}</li>}
                   {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="rows9__note">{radius} კმ-ში ვერ ვიპოვე — სცადე რუკაზე.</li>}
                   {way === "go" && near.map((v, i) => (
                     <li key={v.id}>{view === "map"

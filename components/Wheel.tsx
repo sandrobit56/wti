@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v10.6 — long names shrink to fit their slice (9–13px, squeezed below 9) instead of being hidden; was v10.5 — Figma 211:8: caustic-shader plate, bigger pointer; v10.4 — group mode: seats are numbered busts on the rim only; their names, dishes
+ * Version:     v10.7 — review: removed the dead group-seat code (busts, numbers, a hidden "+ სტუმარი"
+ *              button); the table lives in TablePanel. v10.6 — long names shrink to fit their slice (9–13px, squeezed below 9) instead of being hidden; was v10.5 — Figma 211:8: caustic-shader plate, bigger pointer; v10.4 — group mode: seats are numbered busts on the rim only; their names, dishes
  *              and remove buttons moved to one list under the wheel (was: pills and × all around);
  *              v10.3 — Figma 191:615: dark wine plate (colour in CSS), cream band, coral hub;
  *              v10.2 — labels in Mkhedruli as in Figma v8;
@@ -28,11 +29,9 @@
 "use client";
 
 import { FigmaFill } from "./FigmaShaders";
-import Image from "next/image";
 import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { Dish } from "@/lib/catalog.ts";
 import { typePhoto } from "@/lib/photos.ts";
-import { MAX_DINERS, seatAngles } from "@/lib/seats.ts";
 import { stickerSrc } from "@/lib/stickers.ts";
 
 export const FLING_MIN = 0.35;   // deg/ms
@@ -50,7 +49,6 @@ export function labelFit(name: string, sliceDeg: number): { fs: number; squeeze:
   if (fs >= LABEL_FS_MIN) return { fs, squeeze: null };
   return { fs: LABEL_FS_MIN, squeeze: room };                        // squeeze the glyphs into the arc, never hide the name
 }
-const SEAT_R = 0.53;             // diner distance from the centre, in box widths
 const BOX: CSSProperties = { aspectRatio: "1" };
 
 type Props = {
@@ -66,13 +64,6 @@ type Props = {
   /** velocity: deg/ms, signed (clockwise > 0). offset: how far the plate was dragged, in degrees. */
   onFling: (velocity: number, offset: number) => void;
   onLanded: () => void;
-  /** Group mode: how many diners sit at the table (1 = just you). */
-  diners: number;
-  /** After landing: the dish name in front of each diner (index = diner). */
-  seatDishes: string[] | null;
-  onSeat: (diner: number) => void;
-  onAddDiner: () => void;
-  onRemoveDiner: (diner: number) => void;
   /** overrides the idle hub text (table "each" mode: the next spin is someone else's) */
   hubText?: string;
 };
@@ -117,7 +108,7 @@ function Defs({ uid }: { uid: string }) {
   );
 }
 
-export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedOnce, onSpin, onFling, onLanded, diners, seatDishes, onSeat, onAddDiner, hubText }: Props) {
+export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedOnce, onSpin, onFling, onLanded, hubText }: Props) {
   const n = dishes.length;
   const a = 360 / n;
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -171,10 +162,6 @@ export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedO
   const discStyle = { transform: `rotate(${turn}deg)`, ["--spin-ms" as string]: `${spinMs}ms` } as CSSProperties;
   const hubLabel = spinning ? "…" : dragging ? "გაუშვი!" : hubText ?? (landedOnce ? "კიდევ!" : "დაატრიალე");
 
-  const seats = diners > 1 ? seatAngles(diners).map((deg, i) => {
-    const s = Math.sin(rad(deg)), c = Math.cos(rad(deg));
-    return { i, deg, dish: seatDishes?.[i] ?? null, x: 50 + s * SEAT_R * 100, y: 50 - c * SEAT_R * 100 };
-  }) : [];
 
   return (
     <div className={dragging ? "wheel wheel--paper wheel--dragging" : "wheel wheel--paper"} style={BOX}>
@@ -228,18 +215,6 @@ export function Wheel({ dishes, rotation, spinning, spinMs, winnerIndex, landedO
         <span aria-hidden="true">{hubLabel}</span>
       </button>
 
-      {seats.map((t) => (
-        <div key={t.i} className={`seat seat--paper${t.deg > 0 ? " seat--r" : ""}`} style={{ left: `${t.x}%`, top: `${t.y}%` }}>
-          <button className="seat__who" onClick={() => t.dish && onSeat(t.i)} disabled={!t.dish} tabIndex={-1} aria-hidden="true">
-            <Image src={`/illustrations/people/diner-${t.i + 1}.webp`} alt="" width={96} height={96} />
-          </button>
-          {/* v10.4: only a number here; names, dishes and "×" live in the tidy list under the wheel */}
-          <span className="seat__n" aria-hidden="true">{t.i + 1}</span>
-        </div>
-      ))}
-      {diners < MAX_DINERS && !spinning && (
-        <button className="wheel__add" onClick={onAddDiner} aria-label={`დაამატე სტუმარი (${diners} / ${MAX_DINERS})`}>+ სტუმარი <span>{diners}/{MAX_DINERS}</span></button>
-      )}
     </div>
   );
 }

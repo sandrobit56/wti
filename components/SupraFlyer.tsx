@@ -20,6 +20,7 @@
  *              screens, so the page doesn't re-render 60×/s. Pointer (mouse/touch) steers;
  *              ↑ ↓ work when the stage is focused.
  */
+import { STORAGE_PREFIX } from "./ClearData";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { COURSES, POINTS, START, gapOf, hits, nextCourse, onCatch, spawn, speedOf, type Spawn, type State } from "@/lib/flyer.ts";
@@ -39,7 +40,7 @@ const MASCOT_R = 34, ITEM_R = 28, TOAST_MS = 1900;
 const NAME = new Map(DISHES.map((d) => [d.slug, d.name]));
 
 /** Best score lives in this browser only (no account yet). Storage can throw (private mode) → 0. */
-const BEST_KEY = "wti.flyer.best";
+const BEST_KEY = `${STORAGE_PREFIX}flyer.best`;
 const noop = () => () => {};
 function readBest(): number { try { return Number(localStorage.getItem(BEST_KEY)) || 0; } catch { return 0; } }
 function writeBest(n: number) { try { localStorage.setItem(BEST_KEY, String(n)); } catch { /* storage blocked: best is just not kept */ } }

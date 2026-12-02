@@ -16,6 +16,7 @@
  */
 "use client";
 
+import { STORAGE_PREFIX } from "./ClearData";
 import { DEFAULT_FILTERS } from "@/lib/spin.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DISHES, type Dish } from "@/lib/catalog.ts";
@@ -35,9 +36,9 @@ import { Sheet } from "./Sheet";
 import Image from "next/image";
 import { HeroTitle } from "./HeroTitle";
 import { JoinCritics } from "./JoinCritics";
-import { TABLE_MAX, addGuest, alignPicks, nextTurn, takenByOthers, type TableMode } from "@/lib/table.ts";
+import { TABLE_MAX, alignPicks, nextTurn, takenByOthers, type TableMode } from "@/lib/table.ts";
 import { TablePanel } from "./TablePanel";
-const TABLE_KEY = "wti.table.names";
+const TABLE_KEY = `${STORAGE_PREFIX}table.names`;
 import { ResultModal } from "./ResultModal";
 import { Wheel } from "./Wheel";
 
@@ -111,7 +112,7 @@ export function Randomizer() {
   // group mode: the people at the table (left panel). 1 name = just you. Kept in this browser only.
   const [names, setNamesState] = useState<string[]>(["შენ"]);
   useEffect(() => {
-    try { const v = JSON.parse(localStorage.getItem(TABLE_KEY) ?? "null"); if (Array.isArray(v) && v.length && v.length <= TABLE_MAX && v.every((x) => typeof x === "string")) setNamesState(v); } catch { /* storage blocked */ }
+    try { const v = JSON.parse(localStorage.getItem(TABLE_KEY) ?? "null"); if (Array.isArray(v) && v.length && v.length <= TABLE_MAX && v.every((x) => typeof x === "string" && x.length > 0 && x.length <= 20)) setNamesState(v); } catch { /* storage blocked */ }
   }, []);
   // "each": everyone spins in turn and gets their own dish; "shared": one dish for the table
   const [mode, setModeState] = useState<TableMode>("each");
@@ -341,7 +342,6 @@ export function Randomizer() {
     />
   );
 
-  const addDiner = () => { if (names.length < TABLE_MAX) setNames(addGuest(names)); };
 
   return (
     <>
@@ -356,7 +356,7 @@ export function Randomizer() {
               ? <Wheel
                   dishes={wheel} rotation={rotation} spinning={spinning} spinMs={spinMs} winnerIndex={winner} landedOnce={Boolean(spun?.landed)}
                   onSpin={(o) => doSpin(false, [], { ...DEFAULT_SPIN, offset: o })} onFling={onFling} onLanded={onLanded}
-                  diners={1} seatDishes={null} hubText={eachMode ? (turn === -1 ? "თავიდან" : "დაატრიალე") : undefined} onSeat={() => {}} onAddDiner={addDiner} onRemoveDiner={() => {}}
+                  hubText={eachMode ? (turn === -1 ? "თავიდან" : "დაატრიალე") : undefined}
                 />
               : <div className="wheel wheel--empty"><p>ფილტრებს მხოლოდ {matching} კერძი ერგება.<br />შეარბილე ბიუჯეტი, დიეტა ან გაზარდე რადიუსი.</p></div>}
             {/* Figma: "+ 1/5" sits at the wheel's lower right */}

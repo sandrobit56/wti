@@ -2,8 +2,9 @@
  * File:        app/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-18
- * Version:     v1.1 — critic sign-up (the only personal data we keep, and only on request)
+ * Date:        2026-12-03
+ * Version:     v1.2 — review: lists the table names kept in the browser and the map tile server
+ *              (OpenFreeMap) that sees the visitor's IP; v1.1 — critic sign-up
  * Description: Privacy page — what the app processes, where, and for how long, in
  *              plain Georgian; plus a button that deletes everything stored in this
  *              browser. Must stay in sync with lib/security.ts, components/Randomizer.tsx
@@ -35,7 +36,7 @@ export default function PrivacyPage() {
 
       <section>
         <h2>რას ინახავს შენი ბრაუზერი</h2>
-        <p>ფილტრები, არჩეული უბანი, ტესტის პასუხები, ბოლო დატრიალებები, „დღეს არა“ და „არ მიყვარს“ სიები, თამაშის რეკორდი. ეს მხოლოდ ამ მოწყობილობაზეა — ჩვენს სერვერზე არ იგზავნება.</p>
+        <p>ფილტრები, არჩეული უბანი, ტესტის პასუხები, ბოლო დატრიალებები, „დღეს არა“ და „არ მიყვარს“ სიები, სუფრაზე დამატებული სახელები, თამაშის რეკორდი. ეს მხოლოდ ამ მოწყობილობაზეა — ჩვენს სერვერზე არ იგზავნება. ქვემოთ ღილაკი ყველაფერს ერთად შლის.</p>
         <ClearData />
       </section>
 
@@ -53,6 +54,7 @@ export default function PrivacyPage() {
         <h2>სხვა სერვისები</h2>
         <ul>
           <li><b>Google Maps</b> — რუკა და ადგილების ძებნა. Google-ის წესები: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">policies.google.com/privacy</a></li>
+          <li><b>OpenFreeMap</b> — „რუკა“ ხედის ფილები. რუკის გახსნისას შენი ბრაუზერი მათ სერვერს მიმართავს, ამიტომ მათ ხედავენ შენს IP მისამართს; ლოკაციას და კერძს — არა. ქუქი-ფაილები და თვალთვალი არ აქვთ.</li>
           <li><b>Wolt, Glovo, Bolt Food</b> — მხოლოდ ბმულები; მათ გვერდზე გადასვლისას მათი წესები მოქმედებს.</li>
           <li><b>Vercel</b> (ჰოსტინგი) — როგორც ნებისმიერ საიტს, ტექნიკური ჟურნალი აქვს (IP, მოთხოვნის დრო) უსაფრთხოებისთვის.</li>
         </ul>

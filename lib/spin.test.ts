@@ -291,16 +291,17 @@ test("every Google Maps search is pinned to Tbilisi, Georgia (no London results)
   assert.throws(() => mapsSearchUrl("  "));
 });
 
-test("Google: embed URL pinned to Tbilisi; parsePlaces drops non-Tbilisi and incomplete results", () => {
+test("Google: embed URL pinned to Tbilisi; parsePlaces drops non-Tbilisi, incomplete and non-http(s) results", () => {
   const u = new URL(embedSearchUrl("k", "ხინკალი", "ვაკე", { lat: 41.71, lng: 44.756 }));
   assert.equal(u.searchParams.get("q"), "ხინკალი, ვაკე, Tbilisi, Georgia");
   assert.equal(u.searchParams.get("region"), "GE");
   assert.throws(() => embedSearchUrl("", "x", null, TBILISI));
   const raw = { places: [
-    { id: "a", displayName: { text: "Far" }, googleMapsUri: "u", location: { latitude: 41.73, longitude: 44.78 } },
-    { id: "b", displayName: { text: "Near" }, googleMapsUri: "u", location: { latitude: 41.694, longitude: 44.802 } },
-    { id: "c", displayName: { text: "London" }, googleMapsUri: "u", location: { latitude: 51.5, longitude: -0.12 } },
-    { id: "d", displayName: { text: "No location" }, googleMapsUri: "u" },
+    { id: "a", displayName: { text: "Far" }, googleMapsUri: "https://maps.google.com/?cid=1", location: { latitude: 41.73, longitude: 44.78 } },
+    { id: "b", displayName: { text: "Near" }, googleMapsUri: "https://maps.google.com/?cid=2", location: { latitude: 41.694, longitude: 44.802 } },
+    { id: "c", displayName: { text: "London" }, googleMapsUri: "https://maps.google.com/?cid=3", location: { latitude: 51.5, longitude: -0.12 } },
+    { id: "d", displayName: { text: "No location" }, googleMapsUri: "https://maps.google.com/?cid=4" },
+    { id: "e", displayName: { text: "Bad link" }, googleMapsUri: "javascript:alert(1)", location: { latitude: 41.694, longitude: 44.802 } },
   ] };
   assert.deepEqual(parsePlaces(raw, TBILISI).map((p) => p.name), ["Near", "Far"]);
 });

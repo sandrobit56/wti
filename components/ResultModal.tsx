@@ -156,7 +156,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
             </div>
           )}
           {venues.kind === "loading" && <div className="row-card row-card--empty"><span>ვეძებ…</span></div>}
-          {venues.kind === "error" && <div className="row-card row-card--empty"><span>ვერ ჩაიტვირთა: {venues.message}</span></div>}
+          {venues.kind === "error" && <div className="row-card row-card--empty"><span>ადგილები ვერ ჩაიტვირთა — {venues.message}</span></div>}
           {venues.kind === "ready" && venues.venues.length === 0 && (
             <div className="row-card row-card--empty"><span>ამ რადიუსში ვერ ვიპოვე — გაზარდე რადიუსი ან მოძებნე Google Maps-ზე.</span></div>
           )}

@@ -13,6 +13,7 @@
  *      Google terms: results are shown live and never stored (only place IDs may
  *      be cached), and they are labelled as Google Maps data.
  */
+import { safeHttpUrl } from "./security.ts";
 import { distanceKm, MAPS_CITY, type LatLng } from "./places.ts";
 
 /** Tbilisi city center (Freedom Square) — default bias when no neighborhood is chosen. */
@@ -44,9 +45,10 @@ export function parsePlaces(json: { places?: RawPlace[] }, origin: LatLng): Goog
   return (json.places ?? [])
     .flatMap((p): GooglePlace[] => {
       const lat = p.location?.latitude, lng = p.location?.longitude;
-      if (!p.id || !p.displayName?.text || !p.googleMapsUri || lat == null || lng == null) return [];
+      const mapsUrl = safeHttpUrl(p.googleMapsUri);   // third-party URL: http(s) only before it becomes an href
+      if (!p.id || !p.displayName?.text || !mapsUrl || lat == null || lng == null) return [];
       if (lat < BOUNDS.south || lat > BOUNDS.north || lng < BOUNDS.west || lng > BOUNDS.east) return [];
-      return [{ id: p.id, name: p.displayName.text, address: p.formattedAddress ?? null, distanceKm: distanceKm(origin, { lat, lng }), mapsUrl: p.googleMapsUri }];
+      return [{ id: p.id, name: p.displayName.text, address: p.formattedAddress ?? null, distanceKm: distanceKm(origin, { lat, lng }), mapsUrl }];
     })
     .sort((a, b) => a.distanceKm - b.distanceKm)
     .slice(0, RESULTS_MAX);

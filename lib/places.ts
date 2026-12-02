@@ -11,6 +11,7 @@
  *     stored) — that is our legal "every restaurant in town" path.
  *   - Delivery apps have no public API; we link to their Tbilisi pages, no scraping.
  */
+import { safeHttpUrl } from "./security.ts";
 import type { Dish } from "./catalog.ts";
 
 export type LatLng = { lat: number; lng: number };
@@ -86,13 +87,21 @@ export function countByDish(venues: Venue[], dishes: Dish[], origin: LatLng, rad
  * A name hit ("Khinkali House") ranks above a category hit ("georgian_restaurant"),
  * then nearer first. Category matching is a heuristic — the UI says "probably".
  */
+const BARE_DOMAIN = /^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}(\/\S*)?$/i;
+
+/** Dataset website → a safe href: http(s) as-is, a bare domain ("dwc.ge") gets https://, anything else → null. */
+export function venueSite(raw: string | null): string | null {
+  if (!raw) return null;
+  return safeHttpUrl(BARE_DOMAIN.test(raw) ? `https://${raw}` : raw);
+}
+
 export function matchVenues(venues: Venue[], dish: Dish, origin: LatLng, radiusKm: number, limit = 6): VenueMatch[] {
   const out: VenueMatch[] = [];
   for (const v of venues) {
     const d = distanceKm(origin, v);
     if (d > radiusKm) continue;
     const hit = serves(v, dish);
-    if (hit) out.push({ ...v, distanceKm: d, byName: hit.byName });
+    if (hit) out.push({ ...v, website: venueSite(v.website), distanceKm: d, byName: hit.byName });
   }
   out.sort((a, b) => Number(b.byName) - Number(a.byName) || a.distanceKm - b.distanceKm);
   return out.slice(0, limit);
