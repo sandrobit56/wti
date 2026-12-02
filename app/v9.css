@@ -1090,3 +1090,8 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
   .row9__more { padding-bottom: 10px !important; gap: 4px !important; }
 }
 @media (min-width: 1100px) and (max-height: 820px) { .paths9__courier { display: none !important; } }   /* decoration yields on short screens */
+/* left column has a fixed measure: ≥ 64px of air before the plate/map at any scale */
+@media (min-width: 1100px) {
+  .paths9__how { width: 480px !important; max-width: 480px !important; flex: none !important; }
+  .paths9__how .seg9, .paths9__act, .paths9__tablebox { width: 100% !important; max-width: 100% !important; }
+}
