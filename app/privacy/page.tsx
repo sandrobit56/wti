@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-03
- * Version:     v1.2 — review: lists the table names kept in the browser and the map tile server
+ * Version:     v1.3 — referral parameters on delivery links explained; v1.2 — review: lists the table names kept in the browser and the map tile server
  *              (OpenFreeMap) that sees the visitor's IP; v1.1 — critic sign-up
  * Description: Privacy page — what the app processes, where, and for how long, in
  *              plain Georgian; plus a button that deletes everything stored in this
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
         <ul>
           <li><b>Google Maps</b> — რუკა და ადგილების ძებნა. Google-ის წესები: <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">policies.google.com/privacy</a></li>
           <li><b>OpenFreeMap</b> — „რუკა“ ხედის ფილები. რუკის გახსნისას შენი ბრაუზერი მათ სერვერს მიმართავს, ამიტომ მათ ხედავენ შენს IP მისამართს; ლოკაციას და კერძს — არა. ქუქი-ფაილები და თვალთვალი არ აქვთ.</li>
-          <li><b>Wolt, Glovo, Bolt Food</b> — მხოლოდ ბმულები; მათ გვერდზე გადასვლისას მათი წესები მოქმედებს.</li>
+          <li><b>Wolt, Glovo, Bolt Food</b> — მხოლოდ ბმულები; მათ გვერდზე გადასვლისას მათი წესები მოქმედებს. ბმულს ემატება მხოლოდ ის, რომ ჩვენი საიტიდან მიხვედი (utm პარამეტრი) — შენს შესახებ არაფერი.</li>
           <li><b>Vercel</b> (ჰოსტინგი) — როგორც ნებისმიერ საიტს, ტექნიკური ჟურნალი აქვს (IP, მოთხოვნის დრო) უსაფრთხოებისთვის.</li>
         </ul>
       </section>

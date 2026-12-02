@@ -15,12 +15,13 @@
  */
 "use client";
 
+import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import Image from "next/image";
 import { useState } from "react";
 import { priceBand, type Dish } from "@/lib/catalog.ts";
 import type { Variant } from "@/lib/variants.ts";
 import { typePhoto, variantPhoto, UNSPLASH_HOME, type Photo } from "@/lib/photos.ts";
-import { deliveryLinks, mapsDirectionsUrl, mapsSearchUrl, type RadiusKm } from "@/lib/places.ts";
+import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
 import { km, useNearbyVenues } from "./Paths";
 import { GoogleNearby } from "./GoogleNearby";
@@ -74,7 +75,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
   const venues = useNearbyVenues(dish, place, radius);
   const area = place && place.label !== MY_LOCATION ? place.label : "თბილისი";
   const nearArea = place && place.label !== MY_LOCATION ? place.label : null;
-  const delivery = deliveryLinks(place?.wolt ?? null);
+  const delivery = deliveryLinks({ district: place?.wolt ?? null, surface: "result" });
 
   return (
     <Sheet

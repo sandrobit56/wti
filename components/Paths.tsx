@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
+ * Version:     v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
  *              the same 5 venues in list and map; the picked venue opens inside its row; calendar
@@ -25,6 +26,8 @@
  */
 "use client";
 
+import { deliveryLinks } from "@/lib/integrations/delivery.ts";
+import { mergePlacements, type Placement } from "@/lib/offers.ts";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
@@ -33,13 +36,14 @@ import type { Dish } from "@/lib/catalog.ts";
 import { stickerSrc } from "@/lib/stickers.ts";
 import { typePhoto } from "@/lib/photos.ts";
 import { Lines } from "./Lines";
-import { deliveryLinks, mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
+import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
 
 // WebGL map: client-only and loaded on demand, so the page's first paint doesn't pay for it
 const VenueMap = dynamic(() => import("./VenueMap"), { ssr: false, loading: () => <div className="map9 map9--loading">რუკა იტვირთება…</div> });
 
 type View = "plate" | "map";
+const NO_OFFERS: Placement<VenueMatch>[] = [];   // filled from the offers API once partners exist (roadmap v12)
 const TBILISI = { lat: 41.6938, lng: 44.8015 };   // Freedom Square — the map's centre before a neighbourhood is chosen
 
 async function share(text: string, url: string): Promise<"shared" | "copied"> {
@@ -111,9 +115,12 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
   const venues = useNearbyVenues(dish, place, radius, 5);
   const nearArea = place && place.label !== MY_LOCATION ? place.label : null;
   const term = group?.searchTerm ?? dish?.search ?? "";
-  const delivery = deliveryLinks(place?.wolt ?? null);
+  const delivery = deliveryLinks({ district: place?.wolt ?? null, surface: "paths" });
   const all = venues.kind === "ready" ? venues.venues : [];
-  const near = view === "map" ? all : all.slice(0, 3);   // list and map show the same venues, same numbers
+  const organic = view === "map" ? all : all.slice(0, 3);
+  // paid placements go through one rule set (lib/offers.ts); none are sold yet, so this is the organic list
+  const ranked = mergePlacements(organic, NO_OFFERS, (v) => v.id, () => true);
+  const near = ranked.map((r) => r.item);   // list and map show the same venues, same numbers
   const chosen = near.find((v) => v.id === picked) ?? null;
   const mapOn = view === "map" && !!dish && way === "go";
 
@@ -165,11 +172,11 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                   {way === "go" && venues.kind === "loading" && <li className="rows9__note">ვეძებ ახლოს…</li>}
                   {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა — {venues.message}</li>}
                   {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="rows9__note">{radius} კმ-ში ვერ ვიპოვე — სცადე რუკაზე.</li>}
-                  {way === "go" && near.map((v, i) => (
+                  {way === "go" && ranked.map(({ item: v, sponsor }, i) => (
                     <li key={v.id}>{view === "map"
                       ? <div className={v.id === picked ? "row9 row9--pick is-on" : "row9 row9--pick"}>
                           <button className="row9__main" onClick={() => setPicked(v.id === picked ? null : v.id)} aria-expanded={v.id === picked}>
-                            <span><b className="row9__n">{i + 1}</b>{v.name}</span><span>{km(v.distanceKm)}</span>
+                            <span><b className="row9__n">{i + 1}</b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span>
                           </button>
                           {v.id === picked && (
                             <div className="row9__more">
@@ -181,7 +188,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                             </div>
                           )}
                         </div>
-                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}</span><span>{km(v.distanceKm)}</span></a>}</li>
+                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
                   ))}
                   {way === "order" && delivery.slice(1).map((d) => (
                     <li key={d.id}><a className="row9" href={d.url} target="_blank" rel="noreferrer"><span><i style={{ background: d.dot }} />{d.name}</span><span>↗</span></a></li>

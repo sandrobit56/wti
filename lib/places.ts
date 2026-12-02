@@ -129,22 +129,4 @@ export function mapsDirectionsUrl(v: Venue): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${v.lat}%2C${v.lng}`;
 }
 
-export type DeliveryLink = { id: "wolt" | "glovo" | "bolt"; name: string; url: string; dot: string };
-
-/**
- * Delivery apps publish no search deep-link format, so we open the closest page
- * that exists: Wolt's district restaurant list (city list without a district),
- * Glovo's Tbilisi restaurant list, Bolt Food's Georgia page.
- * District pages verified 2026-11-15: vake, saburtalo, gldani, old-tbilisi,
- * sololaki, chugureti, didube, isani, varketili (nadzaladevi listed by Wolt).
- */
-export function deliveryLinks(woltDistrict: string | null): DeliveryLink[] {
-  const wolt = woltDistrict
-    ? `https://wolt.com/ka/geo/tbilisi/district/${woltDistrict}`
-    : "https://wolt.com/ka/geo/tbilisi/restaurants";
-  return [
-    { id: "wolt", name: "Wolt", url: wolt, dot: "#009de0" },
-    { id: "glovo", name: "Glovo", url: "https://glovoapp.com/ge/en/tbilisi/restaurants_1/", dot: "#ffc244" },
-    { id: "bolt", name: "Bolt Food", url: "https://bolt.eu/ka-ge/food/", dot: "#34d186" },
-  ];
-}
+// Delivery links moved to lib/integrations/delivery.ts (provider adapters, v10.13).

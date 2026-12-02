@@ -1095,3 +1095,7 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
   .paths9__how { width: 480px !important; max-width: 480px !important; flex: none !important; }
   .paths9__how .seg9, .paths9__act, .paths9__tablebox { width: 100% !important; max-width: 100% !important; }
 }
+
+/* sponsored marker — always visible, never styled to look like part of the name (lib/offers.ts rule 1) */
+.ad9 { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--c9-line); background: #fff;
+  font: 600 11px/1.5 var(--font); font-style: normal; color: #6b6466; vertical-align: 1px; }
