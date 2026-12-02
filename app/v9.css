@@ -923,7 +923,7 @@
   grid-template-columns: 460px auto !important; gap: 96px !important; align-items: center !important; }
 .rows9x li { grid-template-columns: 70px auto !important; gap: 20px !important; }
 .join9__body { justify-content: center; }
-@media (max-width: 1199px) { .join9__inner { width: auto !important; max-width: 640px !important; padding: 0 24px !important; grid-template-columns: 1fr !important; gap: 40px !important; } }
+@media (max-width: 1099px) { .join9__inner { width: auto !important; max-width: 640px !important; padding: 0 24px !important; grid-template-columns: 1fr !important; gap: 40px !important; } }
 
 /* ── v9.17 · persona result: centred flippable card, name as title, two actions ── */
 .persona9--done { padding: 120px 0 160px !important; height: auto !important; min-height: 900px; }
@@ -1008,3 +1008,85 @@
 .join-sheet__close { width: 100%; }
 @media (min-width: 641px) { .join-sheet .modal__card { width: min(560px, calc(100vw - 48px)) !important; } }
 p.join9__cta { margin-top: 32px !important; font-size: 16px; color: var(--c-ink); }
+
+/* ════ v9.21 (2026-12-02): one palette for every state ════
+   coral = action / selected, blush #fde3e7 = selected surface, #ece7e1 = resting border.
+   Hover never turns black; links carry no underline. */
+:root { --c9-blush: #fde3e7; --c9-line: #ece7e1; --c9-coral-deep: #c22a45; }
+
+/* links: colour, not underline */
+a, .link, .table9p__reset, .row9__go a, .mapcard9__go a, .join__consent a, .map9__credit a { text-decoration: none !important; }
+.link, .table9p__reset { color: var(--c-action) !important; font-weight: 700; }
+.link:hover, .table9p__reset:hover, .row9__go a:hover, .join__consent a:hover { color: var(--c9-coral-deep) !important; }
+
+/* filter tokens on the wheel: same resting/selected look as everything else */
+.token.token:hover { border-color: rgba(241, 67, 94, .55) !important; }
+.token.token.on { background: var(--c9-blush) !important; border-color: var(--c9-coral) !important; }
+
+/* "სად შეჭამ?" rows: hover/selected in coral, rounded keyboard ring, long names on one line */
+.paths9 .row9:hover, .paths9 .row9--pick:hover { border-color: rgba(241, 67, 94, .55) !important; background: #fff6f7 !important; }
+.paths9 .row9 > span:first-child, .row9__main > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row9__main > span:last-child { flex: none; white-space: nowrap; }
+.row9__main { border-radius: 999px; }
+.row9__main:focus, .paths9 .row9:focus { outline: none; }
+.row9__main:focus-visible, .paths9 a.row9:focus-visible { outline: 2px solid var(--c9-coral); outline-offset: 2px; }
+.row9--pick.is-on { border-radius: 24px !important; }
+.row9__more { padding-top: 2px !important; }
+
+/* pop-ups (filters, quiz, result, critic sign-up): v9 palette instead of the old ink/brand */
+.bsheet .pill--dark, .bsheet .btn, .modal__actions .pill--dark, .bsheet .btn9:not(.btn9--light) {
+  background: var(--c9-coral) !important; color: #fff !important; border: 0 !important; border-radius: 999px !important; box-shadow: 0 3px 0 var(--c9-coral-deep) !important; }
+.bsheet .pill--dark:hover, .modal__actions .pill--dark:hover { background: #e8364f !important; }
+.bsheet .pill--outline { background: #fff !important; color: var(--c-ink) !important; border: 1.5px solid var(--c9-line) !important; border-radius: 999px !important; box-shadow: none !important; }
+.bsheet .pill--outline:hover { border-color: rgba(241, 67, 94, .55) !important; }
+.bsheet .chip { background: #fff !important; border: 1.5px solid var(--c9-line) !important; color: var(--c-ink) !important; box-shadow: none !important; }
+.bsheet .chip:hover { border-color: rgba(241, 67, 94, .55) !important; }
+.bsheet .chip.on { background: var(--c9-blush) !important; border-color: var(--c9-coral) !important; color: var(--c-ink) !important; }
+.bsheet .chip.on svg, .bsheet .chip.on .check { color: var(--c9-coral) !important; stroke: var(--c9-coral); }
+.bsheet .segmented { background: #f4f1ed !important; border: 0 !important; }
+.bsheet .segmented button { color: var(--c-ink) !important; }
+.bsheet .segmented button.on { background: var(--c9-coral) !important; color: #fff !important; box-shadow: none !important; }
+.bsheet .quiz__a:hover, .bsheet .row-card:hover { border-color: rgba(241, 67, 94, .55) !important; background: #fff6f7 !important; }
+.bsheet .quiz__bar span { background: var(--c9-coral) !important; }
+.bsheet input:focus-visible, .bsheet select:focus-visible { outline: 2px solid var(--c9-coral); outline-offset: 1px; border-color: transparent; }
+.bsheet .bs__close:hover { background: var(--c9-blush) !important; }
+
+/* one screen = one section: from 1100px every section fills the viewport, content centred,
+   so jumping to a section never shows the start of the next one */
+@media (min-width: 1100px) {
+  .hero.hero { min-height: 100svh; }
+  .paths9.sect, .game9.sect, .persona9.sect, .join9.sect { min-height: 100svh !important; height: auto !important; box-sizing: border-box; display: grid; align-content: center; }
+}
+/* jumps land exactly on the section top (the old 104px scroll margin showed the previous section's end);
+   each section pads for the floating header itself */
+html { scroll-padding-top: 0 !important; }
+section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
+@media (min-width: 1100px) {
+  .hero.hero { min-height: 100svh !important; height: auto !important; }
+  .hero__inner.hero__inner { min-height: 100svh !important; }
+  .game9.sect, .persona9.sect, .join9.sect { padding-top: 88px !important; padding-bottom: 48px !important; }
+}
+@media (min-width: 1100px) {
+  /* game: the canvas reads its own size every frame, so the stage can follow the viewport */
+  .game9 .title9 { font-size: clamp(48px, 9vh, 80px) !important; }
+  .game9__inner { gap: 16px !important; }
+  .game9__stage { height: clamp(360px, calc(100svh - 300px), 583px) !important; margin-top: 8px !important; }
+  .game9__card { top: 50% !important; translate: -50% -50% !important; height: auto !important; max-height: calc(100% - 24px); gap: 16px !important; padding: 20px 24px !important; overflow: hidden; }
+  .paths9.sect { padding-bottom: 24px !important; padding-top: 88px !important; }
+}
+@media (min-width: 1100px) and (max-height: 760px) {
+  .game9 .lead9 { display: none !important; }
+  .game9__stage { height: clamp(360px, calc(100svh - 245px), 583px) !important; }
+}
+/* the old ".modal .link { underline !important }" and ".pill--outline { underline }" out-rank the plain rule */
+.modal.modal .link, .pill.pill--outline, .pill.pill--white, .bsheet .bsheet .link { text-decoration: none !important; }
+.modal.modal .link { color: var(--c-action) !important; }
+.modal.modal .link:hover { color: var(--c9-coral-deep) !important; }
+@media (min-width: 1100px) {
+  .paths9__act { width: 100% !important; gap: 16px !important; }       /* list and buttons as wide as the switch above */
+  .paths9__how { gap: 20px !important; }
+  .paths9__how .title9 { margin: 0 !important; }
+  .paths9__cta { margin-top: 4px; }
+  .row9__more { padding-bottom: 10px !important; gap: 4px !important; }
+}
+@media (min-width: 1100px) and (max-height: 820px) { .paths9__courier { display: none !important; } }   /* decoration yields on short screens */
