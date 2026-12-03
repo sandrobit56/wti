@@ -1104,3 +1104,12 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 .row9__ok { font-style: normal; color: var(--c9-green, #2f7a4a); font-weight: 700; }
 .row9__why { display: block; font-size: 12px; opacity: .7; margin-top: 2px; }
 .rows9 .rows9__src { font-size: 12px !important; opacity: .65; padding-top: 6px; }
+
+/* ── v9.23 "რამე არასწორია?" report link + form ─────────────────────────── */
+.report9__row { margin: 10px 0 0 !important; text-align: right; }
+.link.report9 { font-size: 12px !important; opacity: .7; background: none; border: 0; padding: 0; cursor: pointer; }
+.link.report9:hover { opacity: 1; }
+.report9__about { font-size: 13px; opacity: .7; margin: 0 0 4px; }
+.report9__claims { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.report9__claim { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; font-size: 14px; }
+.join__form textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--c9-line); resize: vertical; }

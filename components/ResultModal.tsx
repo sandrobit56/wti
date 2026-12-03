@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-03
- * Version:     v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
+ * Version:     v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;
  *              v2.1 — live Google map + on-tap Google Places nearby;
  *              v2.0 — 4–5 real versions of the dish (photo + credit, description,
@@ -26,6 +26,7 @@ import { MY_LOCATION, type Place } from "./FilterPanel";
 import { km, useNearbyVenues } from "./Paths";
 import { GoogleNearby } from "./GoogleNearby";
 import { Sheet } from "./Sheet";
+import { ReportButton } from "./ReportButton";
 
 type Props = {
   dish: Dish;
@@ -158,6 +159,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
               );
             })}
           </ul>
+          <p className="report9__row"><ReportButton dish={dish.slug} dishName={dish.name} /></p>
         </section>
 
         <section className="modal__section">
