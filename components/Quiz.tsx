@@ -2,8 +2,8 @@
  * File:        components/Quiz.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-16
- * Version:     v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
+ * Date:        2026-12-03
+ * Version:     v3.0.2 — vegetarian examples via dietOf(); was v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
  *              v1.0
  * Description: The persona quiz: 7 questions × 4 answers, one per screen, then
  *              the persona card with what it will change on the wheel.
@@ -20,6 +20,7 @@ import { Sheet } from "./Sheet";
 import { TarotCard } from "./TarotCard";
 import { DISHES, priceBand } from "@/lib/catalog.ts";
 import { PERSONAS } from "@/lib/personas.ts";
+import { dietOf } from "@/lib/variants.ts";
 import { QUESTIONS, applyQuiz, scoreQuiz } from "@/lib/quiz.ts";
 
 type Props = {
@@ -91,7 +92,7 @@ function ResultView({ answers, onDish }: { answers: string[]; onDish: (slug: str
   // Examples must respect the filters this result sets (a vegetarian never sees შაურმა).
   const veg = applied.filters.diet.length > 0;
   const examples = DISHES
-    .filter((d) => p.matches(d) && priceBand(d) <= applied.filters.priceMax && (!veg || d.vegetarian))
+    .filter((d) => p.matches(d) && priceBand(d) <= applied.filters.priceMax && (!veg || dietOf(d.slug).vegetarian !== "none"))
     .sort((a, b) => b.baseWeight - a.baseWeight)
     .slice(0, 3);
   const changes = [

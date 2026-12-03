@@ -2,8 +2,8 @@
  * File:        lib/personas.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-18
- * Version:     v1.4 — final 12 names + lines (Sandro, "საბოლოო 12 პერსონაჟი");
+ * Date:        2026-12-03
+ * Version:     v1.5 — "green" matches via dietOf(); was v1.4 — final 12 names + lines (Sandro, "საბოლოო 12 პერსონაჟი");
  *              v1.3 — Sandro's names: ჭამის ოსტატი, კუჭების მთვლელი, ცომის მოტრფიალე,
  *              წიწაკის რისხვა, შამფურის კაცი, შაურმის ხულიგანი, გემოებზე მონადირე;
  *              v1.1 — 8 persona names localized (კუდების მთვლელი, თონის სტუმარი, …);
@@ -13,6 +13,7 @@
  *              built on Georgian eating habits, 4 on non-Georgian ones.
  */
 import type { Dish, IconName } from "./catalog.ts";
+import { dietOf } from "./variants.ts";
 import type { PersonaId } from "./quiz.ts";
 
 export type Persona = {
@@ -36,7 +37,7 @@ export const PERSONAS: Record<PersonaId, Persona> = {
   grandma: { id: "grandma", name: "ბებიას გაზრდილი", line: "შენთვის საუკეთესო რესტორანი მაინც ბებიას სამზარეულოა. თან იქ ულუფებიც დიდია.", icon: "soup", georgianHabit: true,
     matches: (d) => d.tags.includes("homestyle") || d.tags.includes("regional") },
   green: { id: "green", name: "ბადრიჯნის ერთგული", line: "სხვები მწვადს ეძებენ, შენ — ნიგვზიან ბადრიჯანს. და არც ნანობ.", icon: "salad", georgianHabit: true,
-    matches: (d) => d.vegan || d.tags.includes("lenten") },
+    matches: (d) => dietOf(d.slug).vegan === "all" || d.tags.includes("lenten") },
   spice: { id: "spice", name: "წიწაკის რისხვა", line: "სხვები წყალს ეძებენ, შენ კიდევ აჯიკას ამატებ.", icon: "soup", georgianHabit: true,
     matches: (d) => d.spicy >= 1 },
   mtsvadi: { id: "mtsvadi", name: "მწვადის მაესტრო", line: "მწვადს შენ წვავ. სხვებს მაქსიმუმ შამფურების მოტანის უფლება აქვთ.", icon: "mtsvadi", georgianHabit: true,

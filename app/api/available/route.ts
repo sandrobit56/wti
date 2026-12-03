@@ -2,8 +2,8 @@
  * File:        app/api/available/route.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-15
- * Version:     v1.0
+ * Date:        2026-12-03
+ * Version:     v1.2 — reads corrected venues (lib/venue-data.ts); was v1.0
  * Description: GET /api/available?lat=41.71&lng=44.75&r=2
  *              → { counts: { khinkali: 12, … }, venuesInRadius: 214 }
  *              The wheel only offers dishes that appear in `counts`, so changing
@@ -11,10 +11,10 @@
  */
 import { DISHES } from "@/lib/catalog.ts";
 import { clientIp, rateLimiter } from "@/lib/security.ts";
-import { countByDish, RADII_KM, type VenueFile } from "@/lib/places.ts";
-import data from "@/data/venues.json";
+import { countByDish, RADII_KM } from "@/lib/places.ts";
+import { VENUE_FILE } from "@/lib/venue-data.ts";
 
-const file = data as VenueFile;
+const file = VENUE_FILE;
 
 const tooMany = rateLimiter(60); // per IP per minute — data is public, this only stops floods
 

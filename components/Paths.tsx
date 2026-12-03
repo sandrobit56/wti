@@ -2,8 +2,8 @@
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-27
- * Version:     v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ * Date:        2026-12-03
+ * Version:     v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
  *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
@@ -176,11 +176,12 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                     <li key={v.id}>{view === "map"
                       ? <div className={v.id === picked ? "row9 row9--pick is-on" : "row9 row9--pick"}>
                           <button className="row9__main" onClick={() => setPicked(v.id === picked ? null : v.id)} aria-expanded={v.id === picked}>
-                            <span><b className="row9__n">{i + 1}</b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span>
+                            <span><b className="row9__n">{i + 1}</b>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span>
                           </button>
                           {v.id === picked && (
                             <div className="row9__more">
                               {v.address && <span>{v.address}</span>}
+                              <span className="row9__why">{v.byName ? "სახელში ჩანს ეს კერძი" : "შერჩეულია კატეგორიით — მენიუ ადგილზე დააზუსტე"} · წყარო: {v.source}</span>
                               <span className="row9__go">
                                 <a href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer">მარშრუტი ↗</a>
                                 {v.website && <a href={v.website} target="_blank" rel="noreferrer">საიტი ↗</a>}
@@ -188,8 +189,11 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                             </div>
                           )}
                         </div>
-                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
+                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
                   ))}
+                  {way === "go" && ranked.length > 0 && (
+                    <li className="rows9__note rows9__src">ადგილები: Overture Maps. ✓ = სახელში ჩანს კერძი; დანარჩენი კატეგორიით არის შერჩეული.</li>
+                  )}
                   {way === "order" && delivery.slice(1).map((d) => (
                     <li key={d.id}><a className="row9" href={d.url} target="_blank" rel="noreferrer"><span><i style={{ background: d.dot }} />{d.name}</span><span>↗</span></a></li>
                   ))}

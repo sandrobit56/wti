@@ -2,8 +2,8 @@
  * File:        lib/spin.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-16
- * Version:     v5.1 — "მეტი ფილტრი": cuisine / category / meal time are hard type filters (OR within a group)
+ * Date:        2026-12-03
+ * Version:     v5.2 — diet claims via dietOf() (no hand-typed type flags); was v5.1 — "მეტი ფილტრი": cuisine / category / meal time are hard type filters (OR within a group)
  *              v5.0 — taste chips are hard filters (OR); displayName() for honest labels;
  *              v4.0 — variant-aware: a type passes hard filters if one of its
  *              real variants does; pickVariants() chooses 4–5 for the popup
@@ -19,7 +19,7 @@
  */
 import { DISHES, priceBand, type Category, type Cuisine, type Dish, type MealTime } from "./catalog.ts";
 import { PERSONA_BOOST, PERSONAS } from "./personas.ts";
-import { variantsOf, type Variant } from "./variants.ts";
+import { dietOf, variantsOf, type Variant } from "./variants.ts";
 import type { PersonaId } from "./quiz.ts";
 
 export type Taste = "spicy" | "light" | "georgian" | "sweet" | "fast" | "healthy";
@@ -169,7 +169,8 @@ export function allowedVariants(d: Dish, ctx: SpinContext): Variant[] {
 export function displayName(d: Dish, ctx: SpinContext): string {
   if (ctx.random) return d.name;
   const f = ctx.filters;
-  const typeFits = (!f.diet.includes("vegan") || d.vegan) && (!f.diet.includes("vegetarian") || d.vegetarian)
+  const diet = dietOf(d.slug);
+  const typeFits = (!f.diet.includes("vegan") || diet.vegan === "all") && (!f.diet.includes("vegetarian") || diet.vegetarian === "all")
     && (!f.tastes.length || f.tastes.some((t) => TASTE_MATCH[t](d)));
   if (typeFits) return d.name;
   const v = allowedVariants(d, ctx)[0];
@@ -223,7 +224,7 @@ export function weightOf(d: Dish, ctx: SpinContext): number {
   let w: number = p.novelty ? 2 : d.baseWeight;
   if (p.persona && PERSONAS[p.persona].matches(d)) w *= PERSONA_BOOST;
   if (p.spiceAvoid && d.spicy === 2) w *= 0.3;
-  if (p.lenten && (d.vegan || d.tags.includes("lenten"))) w *= 1.5;
+  if (p.lenten && (dietOf(d.slug).vegan === "all" || d.tags.includes("lenten"))) w *= 1.5;
   if (p.novelty && d.cuisine !== "ქართული") w *= 1.3;
   if (!d.meals.includes(slot)) w *= 0.3;
   else if (slot === "საუზმე" || slot === "ღამე") w *= 2;
@@ -294,7 +295,7 @@ export function explain(d: Dish, ctx: SpinContext, personaName: string | null): 
   if (ctx.mood === "new" && !ctx.history.some((w) => w.slug === d.slug)) out.push("ჯერ არ ამოგსვლია");
   const tastes = ctx.filters.tastes.filter((t) => TASTE_MATCH[t](d)).map((t) => TASTE_LABEL[t]);
   if (tastes.length) out.push(`ემთხვევა: ${tastes.join(", ")}`);
-  if (ctx.prefs.lenten && (d.vegan || d.tags.includes("lenten"))) out.push("მარხვის კერძია");
+  if (ctx.prefs.lenten && (dietOf(d.slug).vegan === "all" || d.tags.includes("lenten"))) out.push("მარხვის კერძია");
   const slot = mealTimeAt(ctx.now);
   if (slot === "საუზმე" && d.meals.includes(slot)) out.push("დილისთვის კარგია");
   if (slot === "ღამე" && d.meals.includes(slot)) out.push("ღამითაც ღიაა მსგავსი ადგილები");

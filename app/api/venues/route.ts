@@ -2,8 +2,8 @@
  * File:        app/api/venues/route.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-01
- * Version:     v1.1 — optional &limit=1…30 for the map (default 6)
+ * Date:        2026-12-03
+ * Version:     v1.2 — reads corrected venues (lib/venue-data.ts); was v1.1 — optional &limit=1…30 for the map (default 6)
  * Description: GET /api/venues?dish=khinkali&lat=41.71&lng=44.75&r=2
  *              Returns nearby venues that probably serve the dish. The full
  *              dataset stays on the server (thousands of rows), the client gets ≤6.
@@ -11,10 +11,10 @@
  */
 import { DISHES } from "@/lib/catalog.ts";
 import { clientIp, rateLimiter } from "@/lib/security.ts";
-import { matchVenues, RADII_KM, type VenueFile } from "@/lib/places.ts";
-import data from "@/data/venues.json";
+import { matchVenues, RADII_KM } from "@/lib/places.ts";
+import { VENUE_FILE } from "@/lib/venue-data.ts";
 
-const file = data as VenueFile;
+const file = VENUE_FILE;
 
 const tooMany = rateLimiter(60); // per IP per minute — data is public, this only stops floods
 

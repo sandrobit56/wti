@@ -1099,3 +1099,8 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 /* sponsored marker — always visible, never styled to look like part of the name (lib/offers.ts rule 1) */
 .ad9 { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--c9-line); background: #fff;
   font: 600 11px/1.5 var(--font); font-style: normal; color: #6b6466; vertical-align: 1px; }
+
+/* ── v9.22 data honesty: match basis + source ─────────────────────────────── */
+.row9__ok { font-style: normal; color: var(--c9-green, #2f7a4a); font-weight: 700; }
+.row9__why { display: block; font-size: 12px; opacity: .7; margin-top: 2px; }
+.rows9 .rows9__src { font-size: 12px !important; opacity: .65; padding-top: 6px; }

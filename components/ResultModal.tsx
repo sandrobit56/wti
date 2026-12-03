@@ -2,8 +2,8 @@
  * File:        components/ResultModal.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-16
- * Version:     no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
+ * Date:        2026-12-03
+ * Version:     v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;
  *              v2.1 — live Google map + on-tap Google Places nearby;
  *              v2.0 — 4–5 real versions of the dish (photo + credit, description,
@@ -19,7 +19,7 @@ import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import Image from "next/image";
 import { useState } from "react";
 import { priceBand, type Dish } from "@/lib/catalog.ts";
-import type { Variant } from "@/lib/variants.ts";
+import { dietOf, type Variant } from "@/lib/variants.ts";
 import { typePhoto, variantPhoto, UNSPLASH_HOME, type Photo } from "@/lib/photos.ts";
 import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
@@ -69,6 +69,15 @@ function Credit({ p }: { p: Photo }) {
   );
 }
 
+/** Type-level diet text: a claim only when EVERY version meets it (see dietOf). */
+function dietLabel(dish: Dish): string {
+  const d = dietOf(dish.slug);
+  if (d.vegan === "all") return " · ვეგანური";
+  if (d.vegetarian === "all") return " · ვეგეტარიანული";
+  if (d.vegetarian === "some") return " · აქვს ვეგეტარიანული ვერსიაც";
+  return "";
+}
+
 export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday, onNever, onPickPlace, why, pickVersions }: Props) {
   const [versions, setVersions] = useState(() => pickVersions(VERSIONS));
   const hero = typePhoto(dish.slug);
@@ -104,8 +113,8 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           <p className="caps">დღეს ჭამ</p>
           <h2 id="modal-title" className="modal__name">{dish.name}</h2>
           <p className="modal__meta">
-            ≈ {dish.priceGel[0]}–{dish.priceGel[1]} ₾ · {"₾".repeat(priceBand(dish))} · {dish.cuisine}
-            {dish.spicy ? " · ცხარე" : ""}{dish.vegan ? " · ვეგანური" : dish.vegetarian ? " · ვეგეტარიანული" : ""}
+            სავარაუდოდ {dish.priceGel[0]}–{dish.priceGel[1]} ₾ · {"₾".repeat(priceBand(dish))} · {dish.cuisine}
+            {dish.spicy ? " · ცხარე" : ""}{dietLabel(dish)}
           </p>
           {why.length > 0 && (
             <ul className="why" aria-label="რატომ ეს კერძი">
@@ -122,6 +131,9 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
             )}
           </h3>
           {versions.length === 0 && <p className="modal__hint">შენს ფილტრებს ვერსია არ ერგება.</p>}
+          {versions.some((v) => v.vegetarian) && (
+            <p className="modal__hint">ვეგეტარიანული/ვეგანური ნიშანი ჩვეულ რეცეპტს ეხება — ცომში კარაქი, მაწონი ან ქონი შეიძლება იყოს, ადგილზე დააზუსტე.</p>
+          )}
           <ul className="versions">
             {versions.map((v) => {
               const p = variantPhoto(v);

@@ -2,8 +2,8 @@
  * File:        lib/variants.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-16
- * Version:     v1.0 — real variants for every dish type (wheel = types, popup = variants)
+ * Date:        2026-12-03
+ * Version:     v1.1 — dietOf(): type diet derived from variants (all/some/none); sourced fixes to lobiani & açaí; was v1.0 — real variants for every dish type (wheel = types, popup = variants)
  * Description: Each wheel slice is a dish TYPE (lib/catalog.ts). When it lands,
  *              the popup shows 4–5 of its real VARIANTS from this file.
  *              Content rules (legal + honest):
@@ -75,10 +75,10 @@ const ROWS: Record<string, Row[]> = {
     ["achma", "აჩმა", "მოხარშული ცომის ფენები ყველით, ლაზანიასავით", 10, 18, "vh"],
   ],
   lobiani: [
-    ["classic", "ლობიანი", "მოხარშული ლობიოს გული, საცხობის კლასიკა", 4, 10, "V"],
+    ["classic", "ლობიანი", "მოხარშული ლობიოს გული, საცხობის კლასიკა", 4, 10, "v"],
     ["rachuli", "რაჭული ლობიანი", "ლობიო შებოლილი ლორით", 6, 14, "h"],
-    ["penovani", "ფენოვანი ლობიანი", "ფენოვან ცომში გამომცხვარი", 4, 9, "V"],
-    ["kada-lobiani", "ლობიანი თონეში", "თონის ცეცხლზე გამომცხვარი, ცხელ-ცხელი", 4, 9, "V"],
+    ["penovani", "ფენოვანი ლობიანი", "ფენოვან (კარაქიან) ცომში გამომცხვარი", 4, 9, "v"],
+    ["kada-lobiani", "ლობიანი თონეში", "თონის ცეცხლზე გამომცხვარი, ცხელ-ცხელი", 4, 9, "v"],
   ],
   kubdari: [
     ["beef", "სვანური კუბდარი", "საქონლის ხორცი სვანური მარილით და ძირა-ქინძით", 15, 28, "sh"],
@@ -502,7 +502,7 @@ const ROWS: Record<string, Row[]> = {
     ["turkey-bulgur", "ინდაური ბულგურით", "მსუბუქი, ცილით მდიდარი", 18, 28, "lH"],
   ],
   "smoothie-bowl": [
-    ["acai", "აკაი ბოული", "აკაი, ბანანი, გრანოლა", 16, 25, "VlH", "Açaí na tigela"],
+    ["acai", "აკაი ბოული", "აკაი, ბანანი, გრანოლა (ხშირად თაფლით)", 16, 25, "vlH", "Açaí na tigela"],
     ["berry", "კენკრის ბოული", "მოცხარი, მარწყვი, იოგურტი", 14, 22, "vlH"],
     ["green", "მწვანე ბოული", "ისპანახი, ბანანი, ვაშლი", 14, 22, "VlH"],
     ["chia", "ჩიას პუდინგი", "ჩია ქოქოსის რძეში, ხილით", 12, 20, "VlH", "Chia pudding"],
@@ -583,6 +583,30 @@ if (new Set(VARIANTS.map((v) => v.slug)).size !== VARIANTS.length) throw new Err
 
 const BY_TYPE = new Map<string, Variant[]>();
 for (const v of VARIANTS) BY_TYPE.set(v.type, [...(BY_TYPE.get(v.type) ?? []), v]);
+
+/**
+ * Diet of a dish TYPE, derived from its variants — never typed by hand, so the
+ * type can't claim "vegan" while one of its versions has ham (რაჭული ლობიანი).
+ *   all  — every listed version qualifies
+ *   some — at least one version does (the filter then shows only those)
+ *   none — no version does
+ * Even "all" is a claim about the usual recipe; venues vary (butter, lard,
+ * matsoni in dough) — the UI tells people to confirm on site.
+ */
+export type Diet = "all" | "some" | "none";
+export type DishDiet = { vegetarian: Diet; vegan: Diet };
+const share = (vs: Variant[], k: "vegetarian" | "vegan"): Diet => {
+  const n = vs.filter((v) => v[k]).length;
+  return n === vs.length ? "all" : n > 0 ? "some" : "none";
+};
+const DIET = new Map<string, DishDiet>();
+for (const [t, vs] of BY_TYPE) DIET.set(t, { vegetarian: share(vs, "vegetarian"), vegan: share(vs, "vegan") });
+
+export function dietOf(typeSlug: string): DishDiet {
+  const d = DIET.get(typeSlug);
+  if (!d) throw new Error(`variants: unknown type ${typeSlug}`);
+  return d;
+}
 
 export function variantsOf(typeSlug: string): Variant[] {
   const list = BY_TYPE.get(typeSlug);
