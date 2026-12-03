@@ -76,13 +76,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Barbacoa_(en_Hidalgo).JPG"
  },
- "Berliner (doughnut)": {
-  "src": "/photos/Berliner_doughnut_.jpg",
-  "author": "User Rainer Zenz on de.wikipedia",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "source": "https://commons.wikimedia.org/wiki/File:Berliner-Pfannkuchen.jpg"
- },
  "Bibimbap": {
   "src": "/photos/Bibimbap.jpg",
   "author": "Sous Chef",
@@ -202,13 +195,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Carne_asada_(4472586086).jpg"
  },
- "Carrot cake": {
-  "src": "/photos/Carrot_cake.jpg",
-  "author": "Elitre",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Carrot_cake_at_America_Graffiti_(cropped).jpg"
- },
  "Chakapuli": {
   "src": "/photos/Chakapuli.jpg",
   "author": "Temur888",
@@ -293,13 +279,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chili_dog_with_fries.jpg"
  },
- "Chocolate brownie": {
-  "src": "/photos/Chocolate_brownie.jpg",
-  "author": "Ɱ",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG"
- },
  "Chocolate lava cake": {
   "src": "/photos/Chocolate_lava_cake.jpg",
   "author": "FotoosVanRobin from Netherlands",
@@ -334,13 +313,6 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
- },
- "Croissant": {
-  "src": "/photos/Croissant.jpg",
-  "author": "Petr Kratochvil",
-  "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg"
  },
  "Dal": {
   "src": "/photos/Dal.png",
@@ -390,13 +362,6 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg"
- },
- "Éclair": {
-  "src": "/photos/E_clair.jpg",
-  "author": "Willis Lam",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Two_Safeway_Chocolate_Eclairs_(19043880936).jpg"
  },
  "Eggs Benedict": {
   "src": "/photos/Eggs_Benedict.jpg",
@@ -474,13 +439,6 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg"
- },
- "Frozen yogurt": {
-  "src": "/photos/Frozen_yogurt.webp",
-  "author": "Oxytousc",
-  "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Yogurtland_Yogurt_High_Res_blue_gradient_bg_2.webp"
  },
  "Full breakfast": {
   "src": "/photos/Full_breakfast.jpg",
@@ -713,13 +671,6 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lobio_with_summer_savory_and_ajika.jpg"
  },
- "Macaron": {
-  "src": "/photos/Macaron.jpg",
-  "author": "Michelle Naherny",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg"
- },
  "Mango sticky rice": {
   "src": "/photos/Mango_sticky_rice.jpg",
   "author": "Dennis Wong from Hong Kong, Hong Kong",
@@ -761,13 +712,6 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Medovik.jpg"
- },
- "Milkshake": {
-  "src": "/photos/Milkshake.jpg",
-  "author": "Renee Comet (Photographer)",
-  "license": "Public domain",
-  "licenseUrl": null,
-  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake_(cropped).jpg"
  },
  "Mille-feuille": {
   "src": "/photos/Mille-feuille.jpg",
@@ -1062,13 +1006,6 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Soljanka_food_05.jpg"
- },
- "Sorbet": {
-  "src": "/photos/Sorbet.jpg",
-  "author": "star5112",
-  "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_sorbet_zoomed.jpg"
  },
  "Spaghetti aglio e olio": {
   "src": "/photos/Spaghetti_aglio_e_olio.jpg",
