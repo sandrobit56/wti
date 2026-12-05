@@ -8,7 +8,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCorrection, parseEmail, parseReportUpdate } from "./validate.ts";
+import { parseCorrection, parseEmail, parseNewPassword, parseReportUpdate } from "./validate.ts";
 
 const fd = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 const V = "bf049e0e-da5c-4961-91c1-2b1d13d5eaa7";
@@ -34,4 +34,10 @@ test("correction: venue must exist; recategorize needs clean categories", () => 
 test("email shape", () => {
   assert.equal(parseEmail(fd({ email: "Sandro@Example.com " })).ok, true);
   assert.equal(parseEmail(fd({ email: "nope" })).ok, false);
+});
+
+test("new password: 12+ chars, typed twice", () => {
+  assert.equal(parseNewPassword(fd({ password: "short", confirm: "short" })).ok, false);
+  assert.equal(parseNewPassword(fd({ password: "long-enough-pass", confirm: "long-enough-pasS" })).ok, false);
+  assert.equal(parseNewPassword(fd({ password: "long-enough-pass", confirm: "long-enough-pass" })).ok, true);
 });

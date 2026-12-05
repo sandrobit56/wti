@@ -25,6 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <Link href="/admin/critics">კრიტიკოსები</Link>
           <Link href="/admin/venues">ადგილები</Link>
           <Link href="/admin/audit">ჟურნალი</Link>
+          <Link href="/admin/account">ანგარიში</Link>
           <a href="/" target="_blank" rel="noreferrer">საიტი ↗</a>
         </nav>
         <form action={signOut}><button className="adm-ghost" type="submit">გასვლა</button></form>

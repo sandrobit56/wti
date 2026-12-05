@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-05
- * Version:     v1.0 — Admin v1 Server Actions
+ * Version:     v1.1 — password sign-in (no e-mail → no Supabase e-mail rate limit) + change password;
+ *              was v1.0 — magic link
  * Description: Every action: requireAdmin() first (Server Actions are public POST
  *              endpoints — the layout does not protect them), then validate, then
  *              write with the secret key, then audit. Errors come back as a Georgian
@@ -15,7 +16,8 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { refresh } from "next/cache";
 import { audit, requireAdmin } from "@/lib/admin/auth.ts";
-import { parseCorrection, parseEmail, parseId, parseReportUpdate, parseVenueId } from "@/lib/admin/validate.ts";
+import { parseCorrection, parseEmail, parseId, parseNewPassword, parseReportUpdate, parseVenueId } from "@/lib/admin/validate.ts";
+import { rateLimiter } from "@/lib/security.ts";
 import { authClient } from "@/lib/supabase/server.ts";
 import { serviceClient } from "@/lib/supabase/admin.ts";
 import { env } from "@/lib/supabase/env.ts";
@@ -26,19 +28,32 @@ const fail = (message: string): ActionState => ({ ok: false, message });
 const done = (message: string): ActionState => { refresh(); return { ok: true, message }; };
 const VENUE_IDS = new Set(VENUE_FILE.venues.map((v) => v.id));
 
-/* ── login / logout ─────────────────────────────────────────────────────── */
+/* ── sign-in / sign-out / password ───────────────────────────────────────── */
 
-export async function sendLoginLink(_: ActionState, f: FormData): Promise<ActionState> {
+const loginLimit = rateLimiter(5);   // per IP per minute, on top of Supabase's own limits
+
+export async function signInWithPassword(_: ActionState, f: FormData): Promise<ActionState> {
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (loginLimit(ip)) return fail("ბევრი მცდელობაა — სცადე ერთ წუთში");
   const email = parseEmail(f);
-  if (!email.ok) return fail(email.message);
-  const origin = (await headers()).get("origin");
-  if (!origin) return fail("ვერ გაიგზავნა");
+  const password = f.get("password");
+  if (!email.ok || typeof password !== "string" || !password) return fail("ჩაწერე ელფოსტა და პაროლი");
   const supabase = await authClient();
-  // shouldCreateUser:false — the link goes only to existing users; access is still decided by app_admins.
-  const { error } = await supabase.auth.signInWithOtp({ email: email.value, options: { shouldCreateUser: false, emailRedirectTo: `${origin}/admin/auth/callback` } });
-  if (error && error.status === 429) return fail("ბევრი მცდელობაა — სცადე რამდენიმე წუთში");
-  // Same answer whether or not the address exists: no account enumeration.
-  return { ok: true, message: "თუ ეს ელფოსტა ადმინისაა, შესვლის ბმული გამოგზავნილია. გახსენი იმავე ბრაუზერში." };
+  const { error } = await supabase.auth.signInWithPassword({ email: email.value, password });
+  // one message for every failure: don't reveal whether the e-mail exists
+  if (error) return fail(error.status === 429 ? "ბევრი მცდელობაა — სცადე რამდენიმე წუთში" : "ელფოსტა ან პაროლი არასწორია");
+  redirect("/admin");   // requireAdmin() on /admin decides whether this user is an admin
+}
+
+export async function changePassword(_: ActionState, f: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const p = parseNewPassword(f);
+  if (!p.ok) return fail(p.message);
+  const supabase = await authClient();
+  const { error } = await supabase.auth.updateUser({ password: p.value });
+  if (error) return fail(error.code === "same_password" ? "ახალი პაროლი ძველს ემთხვევა" : "ვერ შეიცვალა — სცადე თავიდან");
+  await audit(admin, "account.password", `user:${admin.id}`, {});   // never the password itself
+  return { ok: true, message: "პაროლი შეიცვალა" };
 }
 
 export async function signOut() {

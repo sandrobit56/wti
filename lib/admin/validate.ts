@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-05
- * Version:     v1.0
+ * Version:     v1.1 — parseNewPassword
  * Description: Pure validators for admin form input (FormData → typed values).
  *              Kept apart from the Server Actions so they are unit-tested. Each
  *              returns {ok:false, message} in Georgian — the admin sees why.
@@ -49,6 +49,16 @@ export function parseId(f: FormData): Result<number> {
 export function parseVenueId(f: FormData): Result<string> {
   const id = str(f.get("venue_id")).toLowerCase();
   return UUID.test(id) ? { ok: true, value: id } : { ok: false, message: "არასწორი id" };
+}
+
+/** New admin password: 12–72 chars (bcrypt uses at most 72 bytes), typed twice. */
+export function parseNewPassword(f: FormData): Result<string> {
+  const a = f.get("password"), b = f.get("confirm");
+  if (typeof a !== "string" || typeof b !== "string") return { ok: false, message: "ჩაწერე პაროლი ორჯერ" };
+  if (a !== b) return { ok: false, message: "პაროლები არ ემთხვევა" };
+  if (a.length < 12) return { ok: false, message: "მინიმუმ 12 სიმბოლო" };
+  if (new TextEncoder().encode(a).length > 72) return { ok: false, message: "ძალიან გრძელია (72 ბაიტამდე)" };
+  return { ok: true, value: a };
 }
 
 /** A login e-mail: shape only — whether it's an admin is decided by Supabase + app_admins. */
