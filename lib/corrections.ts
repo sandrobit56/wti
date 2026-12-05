@@ -2,30 +2,36 @@
  * File:        lib/corrections.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-03
- * Version:     v1.0 — editorial corrections log for Overture venue data
+ * Date:        2026-12-05
+ * Version:     v2.0 — corrections come from Supabase venue_corrections (edited in /admin),
+ *              pulled at build into data/venue-corrections.json; was v1.0 — hard-coded list
  * Description: Overture Maps is crowd/partner-sourced and has real errors (a
  *              Vietnamese construction firm tagged "hot_dog_restaurant"; a Georgian
  *              chain tagged "chinese_restaurant"). We never edit data/venues.json by
  *              hand — a re-import would silently undo it. Instead every fix lives
- *              here with WHY, WHEN and WHO, and is applied when the data loads.
+ *              in the log with WHY, WHEN and WHO, and is applied when the data loads.
  *              Fail fast: a correction whose id no longer exists throws, so a new
  *              import forces someone to re-check the log instead of drifting.
  */
 import type { Venue } from "./places.ts";
+import file from "../data/venue-corrections.json" with { type: "json" };
 
 export type Correction =
   | { id: string; action: "exclude"; reason: string; checked: string; by: string }
   | { id: string; action: "recategorize"; cats: string[]; reason: string; checked: string; by: string };
 
-export const CORRECTIONS: Correction[] = [
-  { id: "bf049e0e-da5c-4961-91c1-2b1d13d5eaa7", action: "exclude",
-    reason: "KiTo Home — Vietnamese architecture/construction company, not a food venue (tagged hot_dog_restaurant)",
-    checked: "2026-12-03", by: "audit" },
-  { id: "3bf729d8-b6da-4ddb-b078-82f425db4412", action: "recategorize", cats: ["food_and_drink", "georgian_restaurant"],
-    reason: "სამიკიტნო მაჭახელა — Georgian chain, tagged chinese/east_asian (other branches are georgian_restaurant)",
-    checked: "2026-12-03", by: "audit" },
-];
+/** A row of Supabase `venue_corrections`, as scripts/pull-corrections.mjs writes it. */
+export type CorrectionRow = { venue_id: string; action: string; cats: string[] | null; reason: string; checked: string; checked_by: string };
+
+export function fromRows(rows: CorrectionRow[]): Correction[] {
+  return rows.map((r) => {
+    if (r.action === "exclude") return { id: r.venue_id, action: "exclude", reason: r.reason, checked: r.checked, by: r.checked_by };
+    if (r.action === "recategorize" && r.cats?.length) return { id: r.venue_id, action: "recategorize", cats: r.cats, reason: r.reason, checked: r.checked, by: r.checked_by };
+    throw new Error(`corrections: bad row ${r.venue_id}`);
+  });
+}
+
+export const CORRECTIONS: Correction[] = fromRows((file as { corrections: CorrectionRow[] }).corrections);
 
 export function applyCorrections(venues: Venue[], log: Correction[] = CORRECTIONS): Venue[] {
   const byId = new Map(log.map((c) => [c.id, c]));

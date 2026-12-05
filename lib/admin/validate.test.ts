@@ -1,0 +1,37 @@
+/**
+ * File:        lib/admin/validate.test.ts
+ * Application: რა ვჭამოთ? (WTI)
+ * Author:      Sandro Germanishvili
+ * Date:        2026-12-05
+ * Version:     v1.0
+ * Description: Admin form validators accept only well-formed input.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { parseCorrection, parseEmail, parseReportUpdate } from "./validate.ts";
+
+const fd = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
+const V = "bf049e0e-da5c-4961-91c1-2b1d13d5eaa7";
+
+test("report update: closing needs a resolution", () => {
+  assert.equal(parseReportUpdate(fd({ id: "3", status: "fixed" })).ok, false);
+  assert.deepEqual(parseReportUpdate(fd({ id: "3", status: "fixed", resolution: " corrections.ts " })),
+    { ok: true, value: { id: 3, status: "fixed", resolution: "corrections.ts" } });
+  assert.equal(parseReportUpdate(fd({ id: "3", status: "deleted" })).ok, false);
+  assert.equal(parseReportUpdate(fd({ id: "-1", status: "new" })).ok, false);
+});
+
+test("correction: venue must exist; recategorize needs clean categories", () => {
+  const known = (id: string) => id === V;
+  assert.equal(parseCorrection(fd({ venue_id: "bf049e0e-0000-0000-0000-000000000000", action: "exclude", reason: "not food" }), known).ok, false);
+  assert.deepEqual(parseCorrection(fd({ venue_id: V.toUpperCase(), action: "exclude", reason: "not food" }), known),
+    { ok: true, value: { venue_id: V, action: "exclude", cats: null, reason: "not food" } });
+  assert.equal(parseCorrection(fd({ venue_id: V, action: "recategorize", reason: "wrong cat", cats: "Georgian Restaurant" }), known).ok, false);
+  const r = parseCorrection(fd({ venue_id: V, action: "recategorize", reason: "wrong cat", cats: "food_and_drink, georgian_restaurant" }), known);
+  assert.ok(r.ok && r.value.cats?.length === 2);
+});
+
+test("email shape", () => {
+  assert.equal(parseEmail(fd({ email: "Sandro@Example.com " })).ok, true);
+  assert.equal(parseEmail(fd({ email: "nope" })).ok, false);
+});

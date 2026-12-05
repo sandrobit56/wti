@@ -1,0 +1,8 @@
+{
+  "source": "supabase public.venue_corrections — snapshot for local dev/tests; the Vercel build always pulls fresh (scripts/pull-corrections.mjs)",
+  "pulledAt": "2026-12-05",
+  "corrections": [
+    { "venue_id": "bf049e0e-da5c-4961-91c1-2b1d13d5eaa7", "action": "exclude", "cats": null, "reason": "KiTo Home — Vietnamese architecture/construction company, not a food venue (tagged hot_dog_restaurant)", "checked": "2026-12-03", "checked_by": "audit" },
+    { "venue_id": "3bf729d8-b6da-4ddb-b078-82f425db4412", "action": "recategorize", "cats": ["food_and_drink", "georgian_restaurant"], "reason": "სამიკიტნო მაჭახელა — Georgian chain, tagged chinese/east_asian (other branches are georgian_restaurant)", "checked": "2026-12-03", "checked_by": "audit" }
+  ]
+}
