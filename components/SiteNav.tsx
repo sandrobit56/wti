@@ -2,8 +2,10 @@
  * File:        components/SiteNav.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-27
- * Version:     v2.1 — Figma 211:8: tab attached to the top edge, coral active pill, 3 links;
+ * Date:        2026-12-09
+ * Version:     v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
+ *              a disabled "მალე" button for now); scroll-spy follows the new order (persona before game).
+ *              v2.1 — Figma 211:8: tab attached to the top edge, coral active pill, 3 links;
  *              v2.0 — Figma 191:615: one centred floating pill (logo + 4 links); blog and
  *              profile placeholders removed from the header (the tab bar keeps profile).
  *              v1.4 — polished logo (bolder arc lettering, brand colours);
@@ -32,7 +34,7 @@ const NAV: { id: SectionId; label: string }[] = [
 ];
 
 /** Page order — the last section whose top passed the line wins. */
-const SECTIONS: SectionId[] = ["wheel", "paths", "game", "persona", "join"];
+const SECTIONS: SectionId[] = ["wheel", "paths", "persona", "game", "join"];
 
 /**
  * Which section is under the 45% line of the screen. Scroll-based on purpose: the
@@ -90,6 +92,10 @@ export function SiteHeader() {
             <a key={l.id} href={`#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
           ))}
         </nav>
+        {/* Profile: no accounts yet (v12a). Disabled on purpose — one honest "coming soon", not a dead link. */}
+        <button type="button" className="header9__me only-desktop" aria-disabled="true" title="პროფილი — მალე" aria-label="პროფილი — მალე">
+          <Image src="/icons/person-circle.svg" alt="" width={24} height={24} />
+        </button>
       </div>
     </header>
   );

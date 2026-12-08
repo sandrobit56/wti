@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-27
- * Version:     v9.0 — Sandro's simplified Figma frame 191:615 ("Frame 10")
+ * Version:     v10.17 — Sandro's frame 277:2 block at the end (rays shader, token column, persona stage, Mtavruli join title)
+ *              v9.0 — Sandro's simplified Figma frame 191:615 ("Frame 10")
  * Description: Loaded after every other stylesheet. Implements the simplified direction:
  *              white paper with a halftone dot grid, one floating header pill, titles in
  *              BPG SF DG, a dark-wine wheel plate, pink clouds + Hermes at the hero's foot,
@@ -1113,3 +1114,112 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 .report9__claims { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
 .report9__claim { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; font-size: 14px; }
 .join__form textarea { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--c9-line); resize: vertical; }
+
+/* ════ v10.17 (2026-12-09): Sandro's frame 277:2 ("Desktop 1440 · v10.16") ════════════════════════
+   Hero + "სად შეჭამ?" share one blush gradient; live "Light rays" shader behind the wheel; filters as a
+   pill column with ×; two clouds + Hermes under the wheel; persona on a marble column under a "Clouds"
+   shader sky, now before the game; Mtavruli join title. Desktop values are Figma's 1:1 (1440 frame). */
+
+/* ── shared shader layer (own class: the old ".hero .fx" / ".chapter--plain .fx" rules hide .fx) ── */
+.fx9 { position: absolute; z-index: 0; pointer-events: none; }
+.fx9__canvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; display: block; }
+
+/* ── header pill: logo · nav · profile ── */
+.header9__me { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: default; }
+.header9__me img { width: 24px; height: 24px; }
+@media (min-width: 761px) {
+  .header9__pill { width: 605px !important; height: 56px !important; padding: 8px 32px !important; justify-content: space-between !important;
+    background: rgba(255, 251, 252, .66) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 31.5px !important; }
+  .header9__logo { position: static !important; }
+  .header9__nav { gap: 8px !important; }
+  .header9__nav a { padding: 10px 16px !important; color: var(--c9-coral) !important; }
+  .header9__nav a.on { background: var(--c9-coral) !important; color: #fffaf2 !important; }
+}
+
+/* ── hero: blush gradient (Figma "Frame 2" spans hero + paths); rays are the shader now ── */
+.hero.hero { background: linear-gradient(180deg, #ffeaee 104px, #fcf3f4 905px, #f9f4f5 1593px) !important; }
+.no-webgpu .hero.hero { background: #efeaee url("/fig/hero-rays.webp") center center / cover no-repeat !important; }   /* baked still, same light */
+.chapter.chapter--blush9 { background: linear-gradient(180deg, #faf3f4 0, #f9f4f5 365px) !important; }
+.hero9__stage { position: relative; }
+.hero9__stage > .wheel { position: relative; z-index: 1; }
+/* Figma 289:580: a 1451×971 layer at (-486, -206) of the 560 wheel → the same box in wheel units */
+.hero9__rays { left: -86.79%; top: -36.79%; width: 259.11%; height: 173.39%; }
+
+/* ── filter pills ── */
+.tokens.tokens9 { display: flex; flex-flow: row wrap; justify-content: center; align-items: center; gap: 13px; }
+.tokens9__row { display: flex; align-items: center; gap: 17px; }
+.tok9 { display: inline-flex; align-items: center; gap: 10px; min-height: 53px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid #ece7e1; border-radius: 55px;
+  background: #fff; color: #1c1a17; font: 600 16px/normal var(--font); white-space: nowrap; transition: border-color .15s ease, translate .15s ease; }
+.tok9:hover { border-color: rgba(241, 67, 94, .55); translate: 0 -1px; }
+.tok9.on { padding: 0 14px; background: #fde3e7; border-color: #f1435e; font-weight: 700; }
+.tok9__main, .tok9__x { display: inline-flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.tok9__main { min-height: 50px; }
+.tok9__main img, .tok9__x img { display: block; flex: none; }
+.tok9__x { width: 24px; height: 24px; justify-content: center; border-radius: 50%; }
+.tok9__x:hover { background: rgba(241, 67, 94, .12); }
+.tok9__main:focus-visible, .tok9__x:focus-visible, .tok9--more:focus-visible { outline: 2px solid var(--c-action); outline-offset: 3px; border-radius: 55px; }
+.tok9--more { justify-content: center; gap: 4px; width: 56px; min-height: 56px; padding: 0; cursor: pointer; }
+.tok9--more b { font-size: 13px; }
+.tok9--more.on { width: auto; padding: 0 14px; }
+
+@media (min-width: 1100px) {
+  /* grid: [სუფრა 280] 57 [wheel 560] 70 [filters]; title 129px from the top; 418px of sky under the wheel */
+  .hero { --D: 560px !important; }
+  .hero.hero { overflow-x: clip !important; overflow-y: visible !important; z-index: 2; }
+  .hero__inner.hero__inner { min-height: 0 !important; padding: 129px 24px 377px !important; row-gap: 27px !important; column-gap: 57px !important;
+    grid-template-columns: 280px var(--D) 223px !important; align-content: start !important; }
+  .hero__inner .title9--hero { font-size: 78px !important; }
+  .hero__controls.hero__controls { width: 223px !important; margin: 75px 0 0 13px !important; align-self: start !important; }
+  .hero__controls .tokens.tokens9 { flex-direction: column !important; align-items: flex-start !important; width: auto !important; gap: 13px !important; }
+  .hero__status { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; }   /* still read out (aria-live) */
+
+  /* Figma 285:460 (left) and 285:454 (right): mirrored clouds, contained in their boxes, hanging off the hero's bottom */
+  .hero.hero .hero9__clouds { left: calc(50% - 1453px) !important; right: auto !important; top: auto !important; bottom: -81px !important;
+    width: 1326px !important; height: 527px !important; z-index: 0 !important; transform: scaleX(-1); }
+  .hero.hero .hero9__clouds--r { display: block; left: calc(50% + 301px) !important; bottom: -270px !important; width: 1017px !important; height: 553px !important; }
+  .hero9__clouds img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+  /* Figma 279:3: 265×374 box, rotated -21.6°, centred 103px right of the middle and 125px above the hero's bottom */
+  .hero.hero .hero9__hermes { left: calc(50% - 29px) !important; right: auto !important; top: auto !important; bottom: -62px !important;
+    width: 265px !important; height: 374px !important; object-fit: contain !important; rotate: -21.61deg; z-index: 1 !important; }
+
+  /* "სად შეჭამ?": the frame runs 1091px so the cloud and courier get their own floor */
+  .paths9.sect { min-height: 1091px !important; align-content: start !important; padding-top: 154px !important; padding-bottom: 0 !important; overflow: clip; }
+  .paths9 > .paths9__clouds { position: absolute !important; z-index: 0 !important; left: calc(50% - 1158px); bottom: -197px; width: 1017px; height: 553px; transform: scaleX(-1); pointer-events: none; }
+  .paths9__clouds img { width: 100%; height: 100%; object-fit: contain; }
+  .paths9 > .paths9__courier { display: block !important; left: calc(50% - 392px) !important; top: auto !important; bottom: 132px !important; width: 164px !important; height: 164px !important;
+    object-fit: contain; rotate: -5.46deg; z-index: 1 !important; }
+}
+.hero9__clouds--r { display: none; }
+.paths9__clouds { display: none; }
+@media (min-width: 1100px) { .paths9__clouds { display: block; } }
+
+/* ── persona: sky shader + marble column; card on top, buttons on the capital (Figma 277:6, 1052px) ── */
+.chapter.chapter--dots:has(> .persona9--stage) { background: #fde3e7 !important; overflow: clip !important; }
+.persona9.persona9--stage { display: block !important; align-content: start !important; position: relative; box-sizing: border-box; height: auto !important; min-height: 1052px !important; padding: 190px 0 0 !important; overflow: clip !important; }
+.persona9--stage > .persona9__sky { position: absolute !important; z-index: 0 !important; left: calc(50% - 1098px); top: -115px; width: 1971px; height: 1167px; opacity: .2; }
+.persona9--stage > .persona9__column { position: absolute !important; z-index: 1 !important; left: calc(50% - 192px); bottom: 0; width: 388px !important; height: 411px !important; pointer-events: none; }
+.persona9--stage > .persona9__result { position: relative; z-index: 2; padding: 0 !important; translate: 4px 0; }
+.persona9--stage .pcard9 { width: 300px; height: 431px; }
+.persona9--stage .persona9__art { box-shadow: none !important; }
+.persona9--stage .persona9__btns { margin: 24px 0 0 !important; gap: 16px !important; align-items: flex-end; justify-content: center; }
+.persona9--stage .persona9__btns .btn9 { width: auto !important; min-width: 151px; padding: 14px 16px !important; font-size: 14px; }
+.persona9--stage .persona9__btns .btn9--light { background: #fffaf2 !important; filter: none !important; font-size: 15px; }
+/* before the test: a short heading in the 190px above the card, so the card and buttons keep Figma's lines */
+.persona9--stage .persona9__eyebrow, .persona9--stage .persona9__intro { position: absolute; left: 50%; translate: -50% 0; white-space: nowrap; }
+.persona9--stage .persona9__eyebrow { top: -104px; }
+.persona9--stage .persona9__intro { top: -78px; margin: 0 !important; font-size: 44px !important; line-height: 1.1 !important; color: var(--c9-coral); }
+@media (max-width: 760px) {
+  .persona9.persona9--stage { min-height: 820px; padding-top: 96px !important; }
+  .persona9--stage > .persona9__column { left: calc(50% - 150px); width: 300px !important; height: 318px !important; }
+  .persona9--stage .pcard9 { width: 240px; height: 345px; }
+  .persona9--stage .persona9__intro { font-size: 30px !important; top: -62px; }
+  .persona9--stage .persona9__eyebrow { top: -84px; }
+}
+
+/* ── join: Mtavruli headline (Figma 281:30: 55px ExtraBold, coral, "?" in action red), vertical blush ── */
+.join9__q { width: 591px !important; max-width: 100%; font: 800 55px/1.29 var(--font) !important; color: #f1435e !important; letter-spacing: 0 !important; }
+.join9__q em { color: #d92f4c !important; }
+@media (min-width: 1100px) { .join9__inner { grid-template-columns: 591px auto !important; gap: 13px !important; } }
+.chapter.chapter--paper { background: linear-gradient(0deg, #f5f2eb 0%, #f9ebea 60%, #ffe3e8 100%) !important; }
+@media (max-width: 760px) { .join9__q { font-size: 32px !important; } }
+@media (min-width: 1100px) { .hero__inner > .table9p, .hero__inner > .hero__controls { position: relative; z-index: 4; } }   /* above the rays canvas */

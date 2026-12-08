@@ -3,8 +3,9 @@
  * File:        components/JoinCritics.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-27
- * Version:     v2.5 — network failure no longer leaves the form stuck on "sending"; server codes are
+ * Date:        2026-12-09
+ * Version:     v2.6 — Figma 277:2: the question in Mtavruli capitals (lib/mtavruli), 55px ExtraBold.
+ *              v2.5 — network failure no longer leaves the form stuck on "sending"; server codes are
  *              never shown raw; one thank-you for new and already-listed e-mails. v2.4 — the sign-up form opens in a pop-up (Sheet) instead of growing the section. v2.3 — step descriptions removed (icon + name only); the whole block is centred. v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
  *              steps on the right; discobolus with sushi; v2.1 — stickers instead of 01/02/03, no kicker; v2.0 — editorial: kicker + title stay on the left (sticky), drop-cap manifesto and
  *              ruled numbered rows on the right, on cream paper; chapter label + how-it-works steps; one-strip title; v1.4 — word-mosaic pomegranate (collage) replaces the flat badge; v1.3 — flat critic badge (logo style, arc lettering) instead of the 3D kit; was v1.1 — "კრიტიკოსი" (not "მსაჯი"), no 3D jury figures, one button style
@@ -15,6 +16,7 @@
  *              consent box linked to /privacy. Same validator as the server (lib/critics.ts).
  *              Honeypot field "website" is hidden from people and screen readers.
  */
+import { toMtavruli } from "@/lib/mtavruli.ts";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { checkSignup, DISTRICTS, LIMITS } from "@/lib/critics.ts";
@@ -22,6 +24,8 @@ import Image from "next/image";
 import { Lines } from "./Lines";
 import { Sticker9 } from "./Stickers9";
 import { Sheet } from "./Sheet";
+
+const JOIN_Q = "ჭამ, აკვირდები, გული გწყდება ცუდ ხინკალზე";
 
 type Status = { kind: "closed" } | { kind: "open"; error: string | null; field: string | null } | { kind: "sending" } | { kind: "done" } | { kind: "down" };
 
@@ -60,7 +64,9 @@ export function JoinCritics() {
       <div className="join9__inner">
         {/* editorial layout: the title + action stay put on the left while the manifesto reads on the right */}
         <div className="join9__side">
-          <h2 id="join-title" className="join9__q">ჭამ, აკვირდები, გული გწყდება ცუდ ხინკალზე<em>?</em></h2>
+          {/* Figma 281:30: Mtavruli capitals. Browsers leave Georgian alone under text-transform, so convert in code;
+              the plain sentence stays the accessible name. */}
+          <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{toMtavruli(JOIN_Q)}<em>?</em></span></h2>
           <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
           {status.kind === "done"
             ? <p className="join__done join9__cta" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>
