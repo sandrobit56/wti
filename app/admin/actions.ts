@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-05
- * Version:     v1.1 — password sign-in (no e-mail → no Supabase e-mail rate limit) + change password;
+ * Version:     v1.2 — users (v12a): role, block/unblock, delete — never on an admin account;
+ *              v1.1 — password sign-in (no e-mail → no Supabase e-mail rate limit) + change password;
  *              was v1.0 — magic link
  * Description: Every action: requireAdmin() first (Server Actions are public POST
  *              endpoints — the layout does not protect them), then validate, then
@@ -16,7 +17,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { refresh } from "next/cache";
 import { audit, requireAdmin } from "@/lib/admin/auth.ts";
-import { parseCorrection, parseEmail, parseId, parseNewPassword, parseReportUpdate, parseVenueId } from "@/lib/admin/validate.ts";
+import { parseCorrection, parseEmail, parseId, parseNewPassword, parseReportUpdate, parseRole, parseUserId, parseVenueId } from "@/lib/admin/validate.ts";
 import { rateLimiter } from "@/lib/security.ts";
 import { authClient } from "@/lib/supabase/server.ts";
 import { serviceClient } from "@/lib/supabase/admin.ts";
@@ -131,4 +132,66 @@ export async function publishCorrections(): Promise<ActionState> {
   if (!res.ok) return fail("გამოქვეყნება ვერ დაიწყო");
   await audit(admin, "corrections.publish", "vercel", {});
   return done("გამოქვეყნება დაიწყო — ~1 წუთში საიტზე იქნება");
+}
+
+/* ── users (v12a) ─────────────────────────────────────────────────────────── */
+
+/** Admin accounts are managed in Supabase directly: this page never blocks, demotes or deletes one. */
+async function targetUser(f: FormData): Promise<{ id: string; email: string } | string> {
+  const id = parseUserId(f);
+  if (!id.ok) return id.message;
+  const db = serviceClient();
+  const [{ data: adm, error: aErr }, { data: u, error: uErr }] = await Promise.all([
+    db.from("app_admins").select("user_id").eq("user_id", id.value).maybeSingle(),
+    db.auth.admin.getUserById(id.value),
+  ]);
+  if (aErr || uErr || !u?.user) return "მომხმარებელი ვერ მოიძებნა";
+  if (adm) return "ადმინის ანგარიშს აქედან ვერ შეცვლი";
+  return { id: id.value, email: u.user.email ?? "" };
+}
+
+export async function setUserRole(_: ActionState, f: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const t = await targetUser(f);
+  if (typeof t === "string") return fail(t);
+  const role = parseRole(f);
+  if (!role.ok) return fail(role.message);
+  const db = serviceClient();
+  const { data: before } = await db.from("profiles").select("role").eq("user_id", t.id).maybeSingle();
+  const { error } = await db.from("profiles").update({ role: role.value }).eq("user_id", t.id);
+  if (error) return fail("ვერ შეინახა");
+  await audit(admin, "user.role", `user:${t.id}`, { before: before?.role ?? null, after: role.value });
+  return done("როლი შეიცვალა");
+}
+
+/**
+ * Block = Supabase ban (no sign-in, no token refresh) + profiles.blocked_at (RLS refuses new writes,
+ * even with an access token issued before the ban — those live up to an hour).
+ */
+export async function setUserBlocked(_: ActionState, f: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const t = await targetUser(f);
+  if (typeof t === "string") return fail(t);
+  const block = f.get("block") === "1";
+  const db = serviceClient();
+  const { error: banError } = await db.auth.admin.updateUserById(t.id, { ban_duration: block ? "876000h" : "none" });
+  if (banError) return fail("ვერ შეიცვალა");
+  const { error } = await db.from("profiles").update({ blocked_at: block ? new Date().toISOString() : null }).eq("user_id", t.id);
+  if (error) return fail("ბანი დაედო, მაგრამ პროფილი ვერ განახლდა — სცადე თავიდან");
+  await audit(admin, block ? "user.block" : "user.unblock", `user:${t.id}`, {});
+  return done(block ? "დაიბლოკა" : "განიბლოკა");
+}
+
+/** Erasure on request: the auth user cascades to every owned row; the critic sign-up (by e-mail) goes too. */
+export async function deleteUserAccount(_: ActionState, f: FormData): Promise<ActionState> {
+  const admin = await requireAdmin();
+  const t = await targetUser(f);
+  if (typeof t === "string") return fail(t);
+  const db = serviceClient();
+  const { error: cError } = await db.from("critic_signups").delete().eq("email", t.email);
+  if (cError) return fail("ვერ წაიშალა");
+  const { error } = await db.auth.admin.deleteUser(t.id);
+  if (error) return fail("ვერ წაიშალა");
+  await audit(admin, "user.delete", `user:${t.id}`, {});   // no e-mail in the log: the person asked to be forgotten
+  redirect("/admin/users?deleted=1");
 }

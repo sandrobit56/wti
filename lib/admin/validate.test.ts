@@ -8,7 +8,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseCorrection, parseEmail, parseNewPassword, parseReportUpdate } from "./validate.ts";
+import { parseCorrection, parseEmail, parseNewPassword, parseReportUpdate, parseRole, parseUserId, parseUserSearch } from "./validate.ts";
 
 const fd = (o: Record<string, string>) => { const f = new FormData(); for (const [k, v] of Object.entries(o)) f.set(k, v); return f; };
 const V = "bf049e0e-da5c-4961-91c1-2b1d13d5eaa7";
@@ -40,4 +40,15 @@ test("new password: 12+ chars, typed twice", () => {
   assert.equal(parseNewPassword(fd({ password: "short", confirm: "short" })).ok, false);
   assert.equal(parseNewPassword(fd({ password: "long-enough-pass", confirm: "long-enough-pasS" })).ok, false);
   assert.equal(parseNewPassword(fd({ password: "long-enough-pass", confirm: "long-enough-pass" })).ok, true);
+});
+
+test("users: id is a uuid, role is one of three, search is bounded", () => {
+  const f = (o: Record<string, string>) => { const x = new FormData(); for (const [k, v] of Object.entries(o)) x.set(k, v); return x; };
+  assert.equal(parseUserId(f({ user_id: "0b7c7c8e-1f2a-4b3c-9d4e-5f6a7b8c9d0e" })).ok, true);
+  assert.equal(parseUserId(f({ user_id: "1; drop table" })).ok, false);
+  assert.equal(parseRole(f({ role: "critic" })).ok, true);
+  assert.equal(parseRole(f({ role: "admin" })).ok, false);   // admin is app_admins, never a profile role
+  assert.deepEqual(parseUserSearch({ q: "  nino ", p: "2" }), { q: "nino", page: 2 });
+  assert.deepEqual(parseUserSearch({ p: "-1" }), { q: "", page: 0 });
+  assert.equal(parseUserSearch({ q: "x".repeat(200) }).q.length, 80);
 });

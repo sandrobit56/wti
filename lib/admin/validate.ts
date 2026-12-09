@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-05
- * Version:     v1.1 — parseNewPassword
+ * Version:     v1.2 — user management (parseUserId, parseRole, parseUserSearch); v1.1 — parseNewPassword
  * Description: Pure validators for admin form input (FormData → typed values).
  *              Kept apart from the Server Actions so they are unit-tested. Each
  *              returns {ok:false, message} in Georgian — the admin sees why.
@@ -65,4 +65,26 @@ export function parseNewPassword(f: FormData): Result<string> {
 export function parseEmail(f: FormData): Result<string> {
   const e = str(f.get("email")).toLowerCase();
   return e.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? { ok: true, value: e } : { ok: false, message: "ჩაწერე სწორი ელფოსტა" };
+}
+
+/* ── users (v12a) ── */
+export const USER_ROLES = ["user", "critic", "partner"] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+
+/** Supabase auth user id (uuid v4 from GoTrue). */
+export function parseUserId(f: FormData): Result<string> {
+  const id = str(f.get("user_id")).toLowerCase();
+  return UUID.test(id) ? { ok: true, value: id } : { ok: false, message: "არასწორი მომხმარებელი" };
+}
+
+export function parseRole(f: FormData): Result<UserRole> {
+  const r = str(f.get("role"));
+  return (USER_ROLES as readonly string[]).includes(r) ? { ok: true, value: r as UserRole } : { ok: false, message: "უცნობი როლი" };
+}
+
+/** List page query: search text (≤80 chars) and a 0-based page. */
+export function parseUserSearch(sp: { q?: string | string[]; p?: string | string[] }): { q: string; page: number } {
+  const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+  const page = Number.parseInt(one(sp.p), 10);
+  return { q: one(sp.q).trim().slice(0, 80), page: Number.isFinite(page) && page > 0 && page < 10_000 ? page : 0 };
 }

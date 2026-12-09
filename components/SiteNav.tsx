@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
+ * Version:     v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
+ *              v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
  *              a disabled "მალე" button for now); scroll-spy follows the new order (persona before game).
  *              v2.1 — Figma 211:8: tab attached to the top edge, coral active pill, 3 links;
  *              v2.0 — Figma 191:615: one centred floating pill (logo + 4 links); blog and
@@ -22,6 +23,7 @@
  */
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -92,10 +94,9 @@ export function SiteHeader() {
             <a key={l.id} href={`#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
           ))}
         </nav>
-        {/* Profile: no accounts yet (v12a). Disabled on purpose — one honest "coming soon", not a dead link. */}
-        <button type="button" className="header9__me only-desktop" aria-disabled="true" title="პროფილი — მალე" aria-label="პროფილი — მალე">
+        <Link href="/account" className="header9__me only-desktop" aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში">
           <Image src="/icons/person-circle.svg" alt="" width={24} height={24} />
-        </button>
+        </Link>
       </div>
     </header>
   );
@@ -115,7 +116,7 @@ export function SiteTabbar() {
       {tab("paths", "ადგილები", <PinIcon />)}
       {tab("game", "თამაში", <GameIcon />)}
       {tab("persona", "ტესტი", <SparkIcon />)}
-      <span aria-disabled="true"><span className="tabbar__ico"><UserIcon /></span>პროფილი</span>
+      <Link href="/account"><span className="tabbar__ico"><UserIcon /></span>პროფილი</Link>
     </nav>
   );
 }

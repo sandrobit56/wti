@@ -22,6 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <nav className="adm-nav" aria-label="ადმინის მენიუ">
           <Link href="/admin">მიმოხილვა</Link>
           <Link href="/admin/reports">რეპორტები</Link>
+          <Link href="/admin/users">მომხმარებლები</Link>
           <Link href="/admin/critics">კრიტიკოსები</Link>
           <Link href="/admin/venues">ადგილები</Link>
           <Link href="/admin/audit">ჟურნალი</Link>

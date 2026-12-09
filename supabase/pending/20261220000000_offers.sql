@@ -1,71 +1,15 @@
--- File:        supabase/migrations/20261203000000_accounts_offers.sql
+-- File:        supabase/pending/20261220000000_offers.sql (move to migrations/ when v12b starts)
 -- Application: რა ვჭამოთ? (WTI)
 -- Author:      Sandro Germanishvili
--- Date:        2026-12-03
--- Version:     v1.0 — NOT APPLIED. Review, then run in Supabase (SQL editor or `supabase db push`).
--- Description: Accounts, consent, partner offers, promo codes and aggregate stats.
---   Principles (see claude/architecture-v12.md):
---   * every user-owned row cascades away with the account (one-click deletion);
---   * personal history is written only with an explicit 'personalization' consent;
+-- Date:        2026-12-09
+-- Version:     v1.1 — NOT APPLIED (v12b, waits for a first partner contract). Accounts moved to
+--              20261209000000_accounts.sql; this file now holds only partners, offers, promo codes, stats.
+--              v1.0 (2026-12-03) — accounts + offers in one file.
+-- Description: Partner offers, promo codes and aggregate stats.
 --   * offers are targeted by context (district, dish) — never by health/diet answers;
 --   * ad statistics are aggregates per offer per day — no per-user tracking;
 --   * promo codes are stored hashed and redeemed only through one locked server function;
 --   * browser access only where a policy says so (RLS on every table).
-
--- ─────────────────────────── accounts ───────────────────────────
-create table public.profiles (
-  user_id      uuid primary key references auth.users (id) on delete cascade,
-  display_name text check (char_length(display_name) <= 40),
-  created_at   timestamptz not null default now()
-);
-alter table public.profiles enable row level security;
-create policy "own profile: read"   on public.profiles for select using (auth.uid() = user_id);
-create policy "own profile: update" on public.profiles for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
-
--- a profile row appears with the account
-create function public.handle_new_user() returns trigger
-language plpgsql security definer set search_path = '' as $$
-begin
-  insert into public.profiles (user_id) values (new.id);
-  return new;
-end $$;
-create trigger on_auth_user_created after insert on auth.users
-  for each row execute function public.handle_new_user();
-
--- ─────────────────────────── consent ───────────────────────────
-create type public.consent_purpose as enum ('personalization', 'offers_email');
-create table public.user_consents (
-  user_id    uuid not null references auth.users (id) on delete cascade,
-  purpose    public.consent_purpose not null,
-  granted    boolean not null,
-  updated_at timestamptz not null default now(),
-  primary key (user_id, purpose)
-);
-alter table public.user_consents enable row level security;
-create policy "own consents: read"   on public.user_consents for select using (auth.uid() = user_id);
-create policy "own consents: insert" on public.user_consents for insert with check (auth.uid() = user_id);
-create policy "own consents: update" on public.user_consents for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
-
-create function public.has_consent(p public.consent_purpose) returns boolean
-language sql stable security definer set search_path = '' as $$
-  select coalesce((select granted from public.user_consents where user_id = auth.uid() and purpose = p), false)
-$$;
-
--- ─────────────────────────── personal history (v11 sync) ───────────────────────────
-create type public.dish_event_kind as enum ('pick', 'skip', 'never');
-create table public.dish_events (
-  id        bigint generated always as identity primary key,
-  user_id   uuid not null references auth.users (id) on delete cascade,
-  dish_slug text not null check (dish_slug ~ '^[a-z0-9-]{1,40}$'),
-  kind      public.dish_event_kind not null,
-  at        timestamptz not null default now()
-);
-create index dish_events_user_at on public.dish_events (user_id, at desc);
-alter table public.dish_events enable row level security;
-create policy "own history: read"   on public.dish_events for select using (auth.uid() = user_id);
-create policy "own history: delete" on public.dish_events for delete using (auth.uid() = user_id);
-create policy "own history: insert with consent" on public.dish_events for insert
-  with check (auth.uid() = user_id and public.has_consent('personalization'));
 
 -- ─────────────────────────── partners & offers ───────────────────────────
 create type public.partner_kind as enum ('venue', 'platform', 'brand');

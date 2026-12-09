@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
+ * Version:     v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
+ *              the account's persona fills in on a new device; v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
  *              v3.4 — clouds over the first seam, floating food cut-outs;
  *              v3.3 — collage bridges between chapters (was torn seams), hero doodles removed;
  *              v3.2 — flick-to-spin: a fast drag on the plate spins it (strength → turns and
@@ -33,6 +34,7 @@ import { PersonaGallery } from "./PersonaGallery";
 import { SupraFlyer } from "./SupraFlyer";
 import { FilterTokens } from "./FilterTokens";
 import { HeroRays } from "./FigmaShaders";
+import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { Sheet } from "./Sheet";
 import Image from "next/image";
 import { HeroTitle } from "./HeroTitle";
@@ -87,7 +89,13 @@ function prefsFrom(answers: string[] | null | undefined): Prefs {
 const nameOf = (slug: string) => DISHES.find((d) => d.slug === slug)?.name ?? slug;
 const placeKey = (p: Place | null, r: RadiusKm) => (p ? `${p.center.lat},${p.center.lng},${r}` : null);
 
+/** The account context wraps the whole app tree (wheel, paths, persona all read it). */
 export function Randomizer() {
+  return <AccountProvider><App /></AccountProvider>;
+}
+
+function App() {
+  const account = useAccount();
   const [init] = useState(initial);
   const [filters, setFilters] = useState<Filters>(init.filters);
   const [place, setPlace] = useState<Place | null>(init.place);
@@ -105,6 +113,9 @@ export function Randomizer() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<string[] | null>(init.quizAnswers ?? null);
   const prefs = useMemo(() => prefsFrom(quizAnswers), [quizAnswers]);
+  // a new device: the account's quiz answers stand in for the missing local ones (local wins if both exist)
+  const serverPersona = account.state?.persona ?? null;
+  useEffect(() => { if (serverPersona && !quizAnswers) setQuizAnswers(serverPersona); }, [serverPersona]);   // eslint-disable-line react-hooks/exhaustive-deps
   const persona = prefs.persona ? PERSONAS[prefs.persona] : null;
   const [pendingSpin, setPendingSpin] = useState(0);
   const [never, setNever] = useState<string[]>(init.never ?? []);
@@ -229,6 +240,7 @@ export function Randomizer() {
     setSpun((s) => (s ? { ...s, landed: true } : s));
     const slug = spun.wheel[spun.winner].slug;
     setHistory((h) => [...h, { slug, at: Date.now() }].slice(-HISTORY_MAX));
+    account.record([{ slug, kind: "pick", at: Date.now() }]);
     const seat = spun.seat;
     if (seat !== null) {   // "each": the dish goes to that person's row; the wheel moves on, no modal
       setPicks((p) => alignPicks(p, names.length).map((x, i) => (i === seat ? slug : x)));
@@ -248,6 +260,7 @@ export function Randomizer() {
     const slug = spun.wheel[spun.winner].slug;
     setModalOpen(false);
     setNotToday({ ...notToday, [slug]: Date.now() + DAY_MS });
+    account.record([{ slug, kind: "skip", at: Date.now() }]);
     heroRef.current?.scrollIntoView({ behavior: "smooth" });
     window.setTimeout(() => doSpin(false, [slug]), 400);
   }
@@ -257,6 +270,7 @@ export function Randomizer() {
     const slug = spun.wheel[spun.winner].slug;
     setModalOpen(false);
     setNever((n) => (n.includes(slug) ? n : [...n, slug]));
+    account.record([{ slug, kind: "never", at: Date.now() }]);
     heroRef.current?.scrollIntoView({ behavior: "smooth" });
     window.setTimeout(() => doSpin(false, [slug]), 400);
   }
@@ -284,6 +298,7 @@ export function Randomizer() {
     const a = applyQuiz(scoreQuiz(answers));
     setFilters(normalizeFilters({ ...a.filters, diet: [...a.filters.diet] }));
     setQuizAnswers(answers);
+    account.persona(answers);
     changed();
     setQuizOpen(false);
     heroRef.current?.scrollIntoView({ behavior: "smooth" });

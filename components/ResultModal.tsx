@@ -15,6 +15,7 @@
  */
 "use client";
 
+import { FavButton } from "./account/FavButton";
 import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import Image from "next/image";
 import { useState } from "react";
@@ -113,6 +114,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           )}
           <p className="caps">დღეს ჭამ</p>
           <h2 id="modal-title" className="modal__name">{dish.name}</h2>
+          <FavButton kind="dish" id={dish.slug} name={dish.name} />
           <p className="modal__meta">
             სავარაუდოდ {dish.priceGel[0]}–{dish.priceGel[1]} ₾ · {"₾".repeat(priceBand(dish))} · {dish.cuisine}
             {dish.spicy ? " · ცხარე" : ""}{dietLabel(dish)}

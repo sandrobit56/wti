@@ -1250,3 +1250,17 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 }
 /* the reveal animation owns `translate` on .title9, so centre the intro with a margin instead */
 .persona9--stage .persona9__intro { translate: none !important; margin-left: calc(min(92vw, 760px) / -2) !important; }
+
+/* ════ v12a (2026-12-09): ♥ favourite toggle on the result sheet and on a venue's details ════ */
+.header9__me { cursor: pointer; }
+.header9__me:hover { background: rgba(241, 67, 94, .1); }
+.fav9__wrap { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fav9 { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 1.5px solid #f1435e; border-radius: 18px;
+  background: #fff; color: #d92f4c; font: 700 13px/1 var(--font); text-decoration: none; cursor: pointer; transition: background .15s ease, scale .15s ease; }
+.fav9 svg { fill: none; stroke: currentColor; stroke-width: 2; }
+.fav9.on { background: #f1435e; color: #fff; }
+.fav9.on svg { fill: currentColor; }
+.fav9:active { scale: .96; }
+.fav9:focus-visible { outline: 2px solid var(--c-action); outline-offset: 2px; }
+.fav9__msg { font-size: 12px; color: #c4243f; }
+.modal__hero .fav9 { margin: 6px auto 0; }

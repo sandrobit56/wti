@@ -7,7 +7,7 @@
  * Description: Server-only. API routes import VENUES from here instead of the raw
  *              JSON, so every route sees the same corrected data.
  */
-import data from "../data/venues.json";
+import data from "../data/venues.json" with { type: "json" };
 import { applyCorrections } from "./corrections.ts";
 import type { VenueFile } from "./places.ts";
 

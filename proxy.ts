@@ -2,10 +2,10 @@
  * File:        proxy.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-05
- * Version:     v1.0 — refresh the admin's Supabase session
- * Description: Next 16 Proxy (was middleware.ts). Runs ONLY on /admin — the public
- *              site has no login and stays untouched. It refreshes the auth token
+ * Date:        2026-12-09
+ * Version:     v1.1 — also refreshes the session on /account (v12a user accounts); v1.0 — /admin
+ * Description: Next 16 Proxy (was middleware.ts). Runs ONLY on /admin and /account — the
+ *              wheel itself stays untouched. It refreshes the auth token
  *              cookie (Server Components can't write cookies). It does NOT decide
  *              access: every admin page and action calls requireAdmin() itself.
  */
@@ -32,4 +32,4 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin/:path*"] };
+export const config = { matcher: ["/admin/:path*", "/account/:path*"] };
