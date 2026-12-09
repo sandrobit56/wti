@@ -1223,3 +1223,30 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 .chapter.chapter--paper { background: linear-gradient(0deg, #f5f2eb 0%, #f9ebea 60%, #ffe3e8 100%) !important; }
 @media (max-width: 760px) { .join9__q { font-size: 32px !important; } }
 @media (min-width: 1100px) { .hero__inner > .table9p, .hero__inner > .hero__controls { position: relative; z-index: 4; } }   /* above the rays canvas */
+
+/* ════ v10.18 (2026-12-09): the 277:2 design on tablet (761–1099) and phone (≤760) ════
+   Desktop is Figma 1:1; below 1100 the hero stays one column (wheel → filters → სუფრა). */
+.persona9--stage .persona9__intro { white-space: normal; width: min(92vw, 760px); text-align: center; }
+@media (max-width: 1099px) {
+  .join9__q { width: auto !important; }
+  .hero__controls .tokens.tokens9 { flex-wrap: wrap !important; max-width: min(720px, 92vw) !important; }
+  .hero__controls.hero__controls { width: auto !important; }
+}
+@media (pointer: coarse) { .tok9__x { width: 32px; height: 32px; margin-right: -6px; } }   /* 32px touch target for × */
+
+@media (max-width: 760px) {
+  /* card 240×345 from 120px; the buttons sit on the capital, the column runs to the section's bottom */
+  .persona9.persona9--stage { min-height: 807px !important; padding-top: 120px !important; }
+  .persona9--stage .persona9__eyebrow { top: -92px; }
+  .persona9--stage .persona9__intro { top: -70px; font-size: 26px !important; }
+  .persona9--stage .persona9__btns { flex-direction: row !important; flex-wrap: nowrap; width: auto !important; margin-left: 0 !important; gap: 12px !important; }
+  .persona9--stage .persona9__btns .btn9 { width: auto !important; min-width: 0; flex: 0 0 auto; }
+  .persona9--stage > .persona9__column { left: calc(50% - 150px); width: 300px !important; height: 318px !important; }
+  .persona9--stage > .persona9__result { translate: none; }
+  .tokens.tokens9 { gap: 10px; }
+  .tok9 { min-height: 46px; padding: 0 14px; font-size: 15px; }
+  .tok9__main { min-height: 44px; }
+  .tok9--more { width: 46px; min-height: 46px; }
+}
+/* the reveal animation owns `translate` on .title9, so centre the intro with a margin instead */
+.persona9--stage .persona9__intro { translate: none !important; margin-left: calc(min(92vw, 760px) / -2) !important; }
