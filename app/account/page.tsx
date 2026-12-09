@@ -85,7 +85,7 @@ async function Dashboard({ searchParams }: { searchParams: PageProps<"/account">
       <section className="acc-card">
         <h2>ისტორია</h2>
         <AccountForm action={setPersonalization} className="acc-form acc-form--row">
-          <label className="acc-check"><input type="checkbox" name="granted" defaultChecked={on} /> შეინახე ჩემი ისტორია და ტესტის შედეგი</label>
+          <label className="acc-check"><input type="checkbox" name="granted" defaultChecked={on} /><span>შეინახე ჩემი ისტორია და ტესტის შედეგი</span></label>
           <button className="acc-btn acc-btn--sm" type="submit">შენახვა</button>
         </AccountForm>
         <p className="acc-muted">გამორთვისას შენახული ისტორია და პერსონა მაშინვე იშლება.</p>

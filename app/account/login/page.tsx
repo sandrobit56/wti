@@ -30,13 +30,13 @@ async function Forms({ searchParams }: { searchParams: PageProps<"/account/login
           <h1>ანგარიშის შექმნა</h1>
           <p className="acc-lead">ფავორიტები, ტესტის შედეგი და ისტორია ყველა მოწყობილობაზე. ანგარიშის გარეშეც ყველაფერი მუშაობს.</p>
           <AccountForm action={signUp} className="acc-form">
-            <label>სახელი <span className="acc-muted">(არასავალდებულო)</span><input name="name" maxLength={40} autoComplete="nickname" /></label>
+            <label><span>სახელი <span className="acc-muted">(არასავალდებულო)</span></span><input name="name" maxLength={40} autoComplete="nickname" /></label>
             <label>ელფოსტა<input type="email" name="email" autoComplete="email" required /></label>
-            <label>პაროლი <span className="acc-muted">(მინ. 12 სიმბოლო)</span><input type="password" name="password" minLength={12} autoComplete="new-password" required /></label>
+            <label><span>პაროლი <span className="acc-muted">(მინ. 12 სიმბოლო)</span></span><input type="password" name="password" minLength={12} autoComplete="new-password" required /></label>
             <label>გაიმეორე პაროლი<input type="password" name="confirm" minLength={12} autoComplete="new-password" required /></label>
             <input className="acc-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <label className="acc-check"><input type="checkbox" name="personalization" /> შეინახე ჩემი ისტორია და ტესტის შედეგი, რომ ბორბალმა უკეთ შემარჩიოს. <span className="acc-muted">ნებისმიერ დროს გამორთავ — წაიშლება.</span></label>
-            <label className="acc-check"><input type="checkbox" name="terms" required /> გავეცანი <Link href="/privacy" target="_blank">კონფიდენციალურობის წესებს</Link></label>
+            <label className="acc-check"><input type="checkbox" name="personalization" /><span>შეინახე ჩემი ისტორია და ტესტის შედეგი, რომ ბორბალმა უკეთ შემარჩიოს. <span className="acc-muted">ნებისმიერ დროს გამორთავ — წაიშლება.</span></span></label>
+            <label className="acc-check"><input type="checkbox" name="terms" required /><span>გავეცანი <Link href="/privacy" target="_blank" className="acc-link">კონფიდენციალურობის წესებს</Link></span></label>
             <button className="acc-btn" type="submit">შექმნა</button>
           </AccountForm>
         </section>
