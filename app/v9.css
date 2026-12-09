@@ -1127,7 +1127,7 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 /* ── header pill: logo · nav · profile ── */
 .header9__me { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: default; }
 .header9__me img { width: 24px; height: 24px; }
-@media (min-width: 761px) {
+@media (min-width: 1024px) {   /* same breakpoint as .only-desktop: below it the tab bar is the navigation */
   .header9__pill { width: 605px !important; height: 56px !important; padding: 8px 32px !important; justify-content: space-between !important;
     background: rgba(255, 251, 252, .66) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 31.5px !important; }
   .header9__logo { position: static !important; }
@@ -1264,3 +1264,110 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 .fav9:focus-visible { outline: 2px solid var(--c-action); outline-offset: 2px; }
 .fav9__msg { font-size: 12px; color: #c4243f; }
 .modal__hero .fav9 { margin: 6px auto 0; }
+
+/* ════ v10.19 (2026-12-09): ONE type scale, ONE spacing rhythm, true centring ═══════════════════════
+   Source: Sandro's frame 277:2. Every section uses these tokens; nothing below sets a raw size.
+   Families: BPG SF DG = display + section titles (the join question stays Noto Mtavruli, Figma 281:30);
+   Noto Sans Georgian = everything else. Buttons/pills follow art-direction B1/B2/C1. */
+:root {
+  /* type */
+  --t-display: 78px;   /* hero title */
+  --t-h2: 56px;        /* every section title */
+  --t-h3: 22px;        /* sub-titles: steps, card titles inside sections */
+  --t-lead: 18px;      /* the one sentence under a section title */
+  --t-body: 16px;
+  --t-small: 14px;     /* eyebrows, hints, meta */
+  --t-caption: 12px;
+  --lh-title: 1.15; --lh-body: 1.55;
+  --ls-title: 2px;
+  /* spacing (4-pt scale) */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+  --sect-top: 144px;     /* section edge → its title */
+  --sect-bottom: 128px;
+  --title-gap: var(--sp-5);   /* title → lead */
+  --block-gap: var(--sp-6);   /* lead → the section's main block */
+  /* controls */
+  --btn-h: 47px; --btn-fs: 15px; --btn-px: 24px;
+  --pill-h: 53px; --pill-fs: 16px;
+  --page-top: 104px;     /* fixed header pill (56) + 48 */
+}
+@media (max-width: 1099px) { :root { --t-display: 64px; --t-h2: 48px; --sect-top: 112px; --sect-bottom: 104px; } }
+@media (max-width: 760px)  { :root { --t-display: 42px; --t-h2: 36px; --t-h3: 20px; --t-lead: 16px; --ls-title: 1px; --sect-top: 80px; --sect-bottom: 88px; --block-gap: var(--sp-5); --page-top: 88px; } }
+
+/* ── titles ── */
+.title9.title9--hero { font-size: var(--t-display) !important; line-height: 1.383 !important; letter-spacing: var(--ls-title) !important; }
+:is(#paths, #persona, #game) h2.title9, .privacy h1.title9 { font-size: var(--t-h2) !important; line-height: var(--lh-title) !important; letter-spacing: var(--ls-title) !important; }
+#join .join9__q { font-size: var(--t-h2) !important; line-height: var(--lh-title) !important; }
+@media (max-width: 760px) { #join .join9__q { font-size: 32px !important; } }   /* Mtavruli is wider than BPG: one step down keeps 3 lines */
+
+/* ── body text: one lead style, one small style ── */
+.paths9__hint, .join9__body-text, #game .lead9, .game9__card > p:not([class]), .privacy__lead {
+  font-size: var(--t-lead) !important; font-weight: 400 !important; line-height: var(--lh-body) !important; letter-spacing: 0 !important; }
+.persona9__eyebrow, .hero__status.hero__status { font-size: var(--t-small) !important; line-height: 1.45 !important; }
+.table9p__hint { font-size: var(--t-caption) !important; line-height: 1.45 !important; }
+.join9 .step9 b, .join9 b.step9__name, #join li b { font-size: var(--t-h3) !important; line-height: 1.2 !important; }
+
+/* ── buttons: B1/B2 one height, one size, width from content ── */
+.btn9 { min-height: var(--btn-h) !important; height: auto !important; padding: 0 var(--btn-px) !important; font-size: var(--btn-fs) !important; font-weight: 700 !important; line-height: 1.2 !important; }
+@media (min-width: 761px) { .paths9 .btn9, #join .btn9 { width: auto !important; min-width: 224px; } }
+@media (max-width: 760px) { .paths9 .btn9, #join .btn9 { width: 100% !important; max-width: 400px; } }
+.persona9--stage .persona9__btns .btn9 { font-size: var(--btn-fs) !important; padding: 0 var(--btn-px) !important; }
+
+/* ── section rhythm: same distance from every section's edge to its title ── */
+@media (min-width: 761px) {
+  .paths9.sect { padding-top: var(--sect-top) !important; }
+  #game.sect, #game { padding-top: var(--sect-top) !important; padding-bottom: var(--sect-bottom) !important; }
+  #join.sect, #join { padding-top: var(--sect-top) !important; padding-bottom: var(--sect-bottom) !important; align-content: start !important; min-height: 0 !important; }
+}
+@media (max-width: 760px) {
+  .paths9.sect, #game, #join { padding-top: var(--sect-top) !important; padding-bottom: var(--sect-bottom) !important; }
+  #join { align-content: start !important; min-height: 0 !important; }
+}
+#game h2.title9 + .lead9, .paths9__how .title9 + .paths9__hint { margin-top: var(--title-gap) !important; }
+
+/* ── hero: the wheel sits exactly under the centred title; side columns mirror each other ── */
+@media (min-width: 1100px) {
+  .hero__inner.hero__inner { grid-template-columns: minmax(0, 1fr) var(--D) minmax(0, 1fr) !important; column-gap: 57px !important; max-width: none !important; width: 100% !important; }
+  .hero__inner > .table9p { justify-self: end !important; }
+  .hero__controls.hero__controls { justify-self: start !important; margin-left: 13px !important; }
+}
+
+/* ── subpages (account, privacy): same header pill, same top offset, same title scale ── */
+.privacy { padding-top: var(--page-top) !important; }
+.privacy h1.title9 { margin: 0 0 var(--sp-2); color: var(--c-ink); text-align: left; }
+.privacy h2 { font-size: var(--t-h3) !important; line-height: 1.2; }
+.privacy section { border-radius: 22px !important; padding: var(--sp-5) !important; gap: var(--sp-3) !important; }
+@media (max-width: 760px) { .privacy { padding-bottom: 120px !important; } }   /* clear the tab bar */
+.header9__me.on { background: rgba(241, 67, 94, .12); }
+.join9__side.join9__side { padding-top: 0 !important; }   /* the title starts on the shared --sect-top line */
+@media (min-width: 761px) and (max-width: 1099px) { .paths9.sect { padding-bottom: var(--sect-bottom) !important; } }
+@media (min-width: 761px) { .paths9 .btn9, #join .btn9 { align-self: flex-start !important; justify-self: start !important; } }   /* flex/grid parents stretched them */
+@media (min-width: 761px) and (max-width: 1099px) { .paths9 .btn9 { align-self: center !important; justify-self: center !important; } }   /* tablet: the paths column is centred */
+
+/* tablet + phone: every section is one centred column, so its text is centred too */
+@media (max-width: 1099px) {
+  .paths9__how, .paths9__hint { text-align: center !important; margin-left: auto !important; margin-right: auto !important; }
+  .join9__side { align-items: center !important; text-align: center !important; }
+  .join9__side .join9__q, .join9__body-text { margin-left: auto !important; margin-right: auto !important; text-align: center !important; }
+  #join .btn9 { align-self: center !important; justify-self: center !important; }
+  .join9__body { align-items: center !important; }
+}
+.btn9 { display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center; }   /* label always vertically centred */
+@media (max-width: 760px) {
+  /* the 36px intro wraps to two lines on a phone: give it its own 168px band above the card */
+  .persona9.persona9--stage { min-height: 855px !important; padding-top: 168px !important; }
+  .persona9--stage .persona9__eyebrow { top: -140px; }
+  .persona9--stage .persona9__intro { top: -116px; }
+}
+/* title → lead → action: the same three distances in every section (24 / 32) */
+.paths9__how, .game9__inner, .join9__side { row-gap: 0 !important; gap: 0 !important; }
+:is(.paths9__how, .game9__inner) > h2.title9, .join9__side > .join9__q { margin-bottom: 0 !important; }
+.paths9__how > .paths9__hint, .game9__inner > .lead9, .join9__side > .join9__body-text { margin-top: var(--title-gap) !important; margin-bottom: 0 !important; }
+.paths9__how > .btn9, .join9__side > .btn9, .join9__side > a.btn9 { margin-top: var(--block-gap) !important; }
+.game9__inner > .lead9 + * { margin-top: var(--block-gap) !important; }
+
+/* privacy: one long word as the title — scale it to the column, never past it; same page background as /account */
+.privacy h1.title9 { font-size: clamp(22px, 6.2vw, 44px) !important; overflow-wrap: anywhere; min-width: 0; }
+.privacy { min-width: 0; }
+body:has(> .privacy), body:has(main.privacy) { background: linear-gradient(180deg, #ffeaee 0, #fcf3f4 420px, #f9f4f5 100%) !important; }
+.privacy section { background: rgba(255, 255, 255, .86) !important; border: 1px solid rgba(28, 26, 23, .06); }

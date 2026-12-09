@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
+ * Version:     v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
+ *              nav and tabs follow the page order (ტესტი before თამაში). v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
  *              v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
  *              a disabled "მალე" button for now); scroll-spy follows the new order (persona before game).
  *              v2.1 — Figma 211:8: tab attached to the top edge, coral active pill, 3 links;
@@ -31,8 +32,8 @@ type SectionId = "wheel" | "paths" | "game" | "persona" | "join";
 /** Figma 211:8 header: logo + these three, in a tab hanging from the top edge. */
 const NAV: { id: SectionId; label: string }[] = [
   { id: "wheel", label: "ბორბალი" },
+  { id: "persona", label: "ტესტი" },   // page order: the quiz now comes before the game
   { id: "game", label: "თამაში" },
-  { id: "persona", label: "ტესტი" },
 ];
 
 /** Page order — the last section whose top passed the line wins. */
@@ -77,24 +78,30 @@ function useScrolled(): boolean {
   return scrolled;
 }
 
-export function SiteHeader() {
+/**
+ * page: on /account and /privacy the same pill is used; anchors point back to "/#…" and
+ * nothing is lit except the profile icon on /account. One navigation, every page.
+ */
+export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
   const active = useActiveSection();
   const scrolled = useScrolled();
+  const base = page ? "/" : "";
 
   // "ადგილები" has no link in the pill any more — it belongs to the wheel's story
-  const lit: SectionId = active === "paths" ? "wheel" : active;
+  const lit: SectionId | null = page ? null : active === "paths" ? "wheel" : active;
   return (
-    <header className={scrolled ? "header9 header9--scrolled" : "header9"} data-on={active}>
+    <header className={scrolled || page ? "header9 header9--scrolled" : "header9"} data-on={page ?? active}>
       <div className="header9__pill">
-        <a href="#wheel" className="header9__logo" aria-label="რა ვჭამოთ? — მთავარი">
+        <a href={`${base}#wheel`} className="header9__logo" aria-label="რა ვჭამოთ? — მთავარი">
           <Image src="/logo.svg" alt="რა ვჭამოთ?" width={52} height={47} priority />
         </a>
         <nav className="header9__nav only-desktop" aria-label="მთავარი">
           {NAV.map((l) => (
-            <a key={l.id} href={`#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
+            <a key={l.id} href={`${base}#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
           ))}
         </nav>
-        <Link href="/account" className="header9__me only-desktop" aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში">
+        <Link href="/account" className={page === "account" ? "header9__me only-desktop on" : "header9__me only-desktop"} aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში"
+          aria-current={page === "account" ? "page" : undefined}>
           <Image src="/icons/person-circle.svg" alt="" width={24} height={24} />
         </Link>
       </div>
@@ -102,10 +109,12 @@ export function SiteHeader() {
   );
 }
 
-export function SiteTabbar() {
+/** Tabs follow the page order: wheel → places → quiz → game → account. */
+export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
   const active = useActiveSection();
+  const base = page ? "/" : "";
   const tab = (id: SectionId, label: string, icon: ReactNode) => (
-    <a href={`#${id}`} className={active === id ? "on" : undefined} aria-current={active === id ? "true" : undefined}>
+    <a href={`${base}#${id}`} className={!page && active === id ? "on" : undefined} aria-current={!page && active === id ? "true" : undefined}>
       <span className="tabbar__ico">{icon}</span>
       {label}
     </a>
@@ -114,9 +123,9 @@ export function SiteTabbar() {
     <nav className="tabbar only-mobile" aria-label="ნავიგაცია">
       {tab("wheel", "ბორბალი", <HomeIcon />)}
       {tab("paths", "ადგილები", <PinIcon />)}
-      {tab("game", "თამაში", <GameIcon />)}
       {tab("persona", "ტესტი", <SparkIcon />)}
-      <Link href="/account"><span className="tabbar__ico"><UserIcon /></span>პროფილი</Link>
+      {tab("game", "თამაში", <GameIcon />)}
+      <Link href="/account" className={page === "account" ? "on" : undefined} aria-current={page === "account" ? "page" : undefined}><span className="tabbar__ico"><UserIcon /></span>პროფილი</Link>
     </nav>
   );
 }

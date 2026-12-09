@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-03
- * Version:     v1.5 — accounts (v12a): what an account stores, consent, export and deletion;
+ * Version:     v1.6 — site header + tab bar, title on the shared type scale; v1.5 — accounts (v12a): what an account stores, consent, export and deletion;
  *              v1.4 — data reports section; was v1.3 — referral parameters on delivery links explained; v1.2 — review: lists the table names kept in the browser and the map tile server
  *              (OpenFreeMap) that sees the visitor's IP; v1.1 — critic sign-up
  * Description: Privacy page — what the app processes, where, and for how long, in
@@ -12,16 +12,17 @@
  *              (storage) and the API routes. Update this page whenever data handling changes.
  */
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ClearData } from "@/components/ClearData";
+import { SiteHeader, SiteTabbar } from "@/components/SiteNav";
 
 export const metadata: Metadata = { title: "კონფიდენციალურობა", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   return (
+    <>
+    <SiteHeader page="privacy" />
     <main className="container privacy">
-      <Link href="/" className="link">← მთავარზე</Link>
-      <h1>კონფიდენციალურობა</h1>
+      <h1 className="title9">კონფიდენციალურობა</h1>
       <p className="privacy__lead">მოკლედ: ანგარიში არასავალდებულოა — ბორბალი მის გარეშეც სრულად მუშაობს. რეკლამა და თვალთვალი არ არის. ელფოსტას ვინახავთ მხოლოდ მაშინ, თუ თავად შექმნი ანგარიშს ან შეავსებ „გახდი კრიტიკოსი“ ფორმას.</p>
 
       <section>
@@ -83,5 +84,7 @@ export default function PrivacyPage() {
         </ul>
       </section>
     </main>
+    <SiteTabbar page="privacy" />
+    </>
   );
 }
