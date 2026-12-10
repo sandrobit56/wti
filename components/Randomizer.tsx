@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
+ * Version:     v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
  *              the account's persona fills in on a new device; v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
  *              v3.4 — clouds over the first seam, floating food cut-outs;
  *              v3.3 — collage bridges between chapters (was torn seams), hero doodles removed;
@@ -114,6 +114,14 @@ function App() {
   const [quizAnswers, setQuizAnswers] = useState<string[] | null>(init.quizAnswers ?? null);
   const prefs = useMemo(() => prefsFrom(quizAnswers), [quizAnswers]);
   // a new device: the account's quiz answers stand in for the missing local ones (local wins if both exist)
+  // "/#game" from another page: the sections render client-side, after the browser already looked
+  // for the anchor and found nothing — so look again once they exist.
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }));
+    return () => cancelAnimationFrame(raf);
+  }, []);
   const serverPersona = account.state?.persona ?? null;
   useEffect(() => { if (serverPersona && !quizAnswers) setQuizAnswers(serverPersona); }, [serverPersona]);   // eslint-disable-line react-hooks/exhaustive-deps
   const persona = prefs.persona ? PERSONAS[prefs.persona] : null;

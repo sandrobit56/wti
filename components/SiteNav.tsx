@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
+ * Version:     v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
+ *              item is exactly the section on screen. v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
  *              nav and tabs follow the page order (ტესტი before თამაში). v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
  *              v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
  *              a disabled "მალე" button for now); scroll-spy follows the new order (persona before game).
@@ -32,8 +33,10 @@ type SectionId = "wheel" | "paths" | "game" | "persona" | "join";
 /** Figma 211:8 header: logo + these three, in a tab hanging from the top edge. */
 const NAV: { id: SectionId; label: string }[] = [
   { id: "wheel", label: "ბორბალი" },
-  { id: "persona", label: "ტესტი" },   // page order: the quiz now comes before the game
+  { id: "paths", label: "ადგილები" },
+  { id: "persona", label: "ტესტი" },
   { id: "game", label: "თამაში" },
+  { id: "join", label: "კრიტიკოსი" },
 ];
 
 /** Page order — the last section whose top passed the line wins. */
@@ -87,10 +90,11 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
   const scrolled = useScrolled();
   const base = page ? "/" : "";
 
-  // "ადგილები" has no link in the pill any more — it belongs to the wheel's story
-  const lit: SectionId | null = page ? null : active === "paths" ? "wheel" : active;
+  // every section has its own link, so the lit one is exactly the section on screen
+  const lit: SectionId | null = page ? null : active;
   return (
     <header className={scrolled || page ? "header9 header9--scrolled" : "header9"} data-on={page ?? active}>
+      <div className="scroll9" aria-hidden="true" />
       <div className="header9__pill">
         <a href={`${base}#wheel`} className="header9__logo" aria-label="რა ვჭამოთ? — მთავარი">
           <Image src="/logo.svg" alt="რა ვჭამოთ?" width={52} height={47} priority />
@@ -109,7 +113,7 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
   );
 }
 
-/** Tabs follow the page order: wheel → places → quiz → game → account. */
+/** Tabs follow the page order: wheel → places → quiz → game → critics → account. */
 export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
   const active = useActiveSection();
   const base = page ? "/" : "";
@@ -125,11 +129,13 @@ export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
       {tab("paths", "ადგილები", <PinIcon />)}
       {tab("persona", "ტესტი", <SparkIcon />)}
       {tab("game", "თამაში", <GameIcon />)}
+      {tab("join", "კრიტიკა", <PenIcon />)}   {/* short label: six tabs share 390px */}
       <Link href="/account" className={page === "account" ? "on" : undefined} aria-current={page === "account" ? "page" : undefined}><span className="tabbar__ico"><UserIcon /></span>პროფილი</Link>
     </nav>
   );
 }
 
+const PenIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor" /></svg>;
 const HomeIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor" /></svg>;
 const PinIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="currentColor" /></svg>;
 const SparkIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor" /></svg>;

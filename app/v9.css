@@ -1371,3 +1371,65 @@ section[id], .sect, #wheel { scroll-margin-top: 0 !important; }
 .privacy { min-width: 0; }
 body:has(> .privacy), body:has(main.privacy) { background: linear-gradient(180deg, #ffeaee 0, #fcf3f4 420px, #f9f4f5 100%) !important; }
 .privacy section { background: rgba(255, 255, 255, .86) !important; border: 1px solid rgba(28, 26, 23, .06); }
+
+/* ════ v10.20 (2026-12-10): navigation you can trust + scroll effects — no layout change ════════════
+   Every section has a link (header ≥1024, tab bar below). Scroll-driven motion uses CSS
+   animation-timeline (Chrome/Edge/Safari 26); elsewhere the page is simply static. All motion
+   is off under prefers-reduced-motion. Decorations move with `translate` only — `rotate` and
+   `transform` stay owned by their layout rules. */
+
+/* ── header: five links fit; the lit pill slides between them ── */
+@media (min-width: 1024px) {
+  .header9__pill { width: auto !important; min-width: 605px; gap: 24px; }
+  .header9__nav { gap: 4px !important; }
+}
+.header9__nav a { transition: background-color .2s ease, color .2s ease; border-radius: 999px; }
+.header9__nav a:not(.on):hover { background: rgba(241, 67, 94, .1); }
+.header9__nav a:focus-visible, .tabbar a:focus-visible, .header9__me:focus-visible { outline: 2px solid var(--c-action); outline-offset: 2px; }
+
+/* ── tab bar: six equal cells, one coral pill marks the current one ── */
+.tabbar.tabbar { grid-template-columns: repeat(6, 1fr) !important; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important; }
+.tabbar a { position: relative; gap: 3px !important; padding: 6px 0 4px; font-size: 10.5px !important; letter-spacing: -.1px; white-space: nowrap; color: rgba(28, 26, 23, .55) !important; }
+.tabbar a .tabbar__ico { width: 44px; height: 28px; border-radius: 14px; transition: background-color .2s ease, color .2s ease; }
+.tabbar a.on { color: #d92f4c !important; }
+.tabbar a.on .tabbar__ico { background: rgba(241, 67, 94, .14); }
+.tabbar a:active .tabbar__ico { scale: .92; }
+
+/* ── landing: on a phone the persona eyebrow sat under the header pill ── */
+@media (max-width: 760px) {
+  .persona9.persona9--stage { min-height: 887px !important; padding-top: 200px !important; }
+  .persona9--stage .persona9__eyebrow { top: -132px; }
+  .persona9--stage .persona9__intro { top: -108px; }
+}
+
+/* ── where am I: a thin coral progress line under the header ── */
+.scroll9 { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; background: linear-gradient(90deg, #f1435e, #d92f4c);
+  transform-origin: 0 50%; transform: scaleX(0); }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll9 { animation: scroll9-grow linear both; animation-timeline: scroll(root); }
+
+    /* section blocks rise in as they enter (titles keep their own reveal; the plate and the game stage keep lift9) */
+    .paths9__how > .paths9__hint, .paths9__how > .btn9, .persona9__result > .pcard9, .persona9__btns,
+    .join9__side > .join9__body-text, .join9__side > .btn9, .join9__body li {
+      animation: rise9 linear both; animation-timeline: view(); animation-range: entry 5% entry 45%; }
+    .join9__body li:nth-child(2) { animation-range: entry 12% entry 52%; }
+    .join9__body li:nth-child(3) { animation-range: entry 19% entry 59%; }
+
+    /* decorations drift slower/faster than the page (parallax) */
+    .hero9__clouds, .paths9__clouds { animation: drift9-slow linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .hero9__clouds--r { animation-name: drift9-slow-r; }
+    .hero9__hermes, .paths9__courier, .game9__icarus, .join9__disco { animation: drift9-fly linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    .persona9--stage > .persona9__column { animation: drift9-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+    .persona9--stage > .persona9__sky { animation: drift9-sky linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes scroll9-grow { to { transform: scaleX(1); } }
+@keyframes rise9 { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
+@keyframes drift9-slow { from { translate: -24px 32px; } to { translate: 24px -32px; } }
+@keyframes drift9-slow-r { from { translate: 24px 40px; } to { translate: -24px -40px; } }
+@keyframes drift9-fly { from { translate: -18px 60px; } to { translate: 18px -60px; } }
+@keyframes drift9-rise { from { translate: 0 80px; } to { translate: 0 0; } }
+@keyframes drift9-sky { from { translate: 0 -40px; } to { translate: 0 40px; } }
+.tabbar .tabbar__ico { color: inherit !important; }   /* an old `.tabbar span` rule painted every icon cream on cream — invisible */
