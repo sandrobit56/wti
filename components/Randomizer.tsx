@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-09
- * Version:     v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
+ * Version:     v4.2 v11 editorial: hero hairline + turning badge; v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
  *              the account's persona fills in on a new device; v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
  *              v3.4 — clouds over the first seam, floating food cut-outs;
  *              v3.3 — collage bridges between chapters (was torn seams), hero doodles removed;
@@ -374,6 +374,15 @@ function App() {
         <div className="hero9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="(max-width: 1099px) 900px, 1332px" /></div>
         <div className="hero9__clouds hero9__clouds--r" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
         <Image className="hero9__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} priority sizes="(max-width: 760px) 40vw, 391px" />
+        {/* v11 editorial: one hairline through the wheel's centre, and a slowly turning badge that leads on */}
+        <div className="hero11__rule" aria-hidden="true" />
+        <a href="#paths" className="badge11" aria-label="ადგილები — სად შეჭამ">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="badge11-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
+            <text><textPath href="#badge11-path">დაატრიალე · აირჩიე · შეჭამე · </textPath></text>
+          </svg>
+          <span>↓</span>
+        </a>
         <div className="hero__inner container">
           <HeroTitle winner={spun?.landed && dish ? (spun.seat !== null ? (turn === -1 ? "სუფრა მზადაა" : `${names[spun.seat]} — ${dish.name}`) : dish.name) : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__stage hero9__stage">

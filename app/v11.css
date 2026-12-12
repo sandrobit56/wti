@@ -1,0 +1,241 @@
+/**
+ * File:        app/v11.css
+ * Application: რა ვჭამოთ? (WTI)
+ * Author:      Sandro Germanishvili
+ * Date:        2026-12-12
+ * Version:     v11.0 — editorial direction (approved mock 2026-12-12, after effepinnastudio.com)
+ * Description: The skin on top of v9: one family (FiraGO, OFL), one ink (action coral on paper),
+ *              hairline rules instead of boxes, an editorial grid with labels left and big running
+ *              text right, inverted coral blocks for emphasis, a wordmark footer. The collage art
+ *              direction stays: statues, clouds, the wheel, the shaders. Only techniques from the
+ *              reference — no copied layout, assets or wording. Loaded last.
+ */
+
+/* ── type: FiraGO (Georgian + Latin subset, public/fonts/firago, OFL) ─────────────────────── */
+@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+
+:root {
+  --font: "FiraGO", system-ui, sans-serif;
+  --title9: "FiraGO", system-ui, sans-serif;
+  --ink11: #d92f4c;          /* the one ink: every text, rule and icon */
+  --paper11: #fffaf2;
+  --blush11: #fde3e7;
+  --rule11: rgba(217, 47, 76, .5);
+  /* scale: 15 · 20 · 30 · 50 · display */
+  --f-xs: 15px; --f-s: 20px; --f-m: 30px; --f-l: 50px; --f-xl: clamp(56px, 9.3vw, 150px);
+  --m11: 32px;               /* page margin */
+  --t-h2: var(--f-l); --t-lead: var(--f-m); --t-small: var(--f-xs); --t-h3: var(--f-m);
+}
+@media (max-width: 1099px) { :root { --f-m: 24px; --f-l: 40px; --m11: 24px; } }
+@media (max-width: 760px)  { :root { --f-s: 17px; --f-m: 20px; --f-l: 32px; --f-xl: clamp(52px, 15vw, 72px); --m11: 16px; } }
+
+html body { font-family: var(--font); background: var(--paper11); color: var(--ink11); }
+html body :is(h1, h2, h3, h4, p, li, span, a, b, strong, small, label, button, input, select, textarea, dt, dd) { font-family: var(--font); }
+
+/* titles: bold, tight, left — one ink */
+html body .title9, html body .section-title { font-family: var(--font) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
+  line-height: 1.02 !important; color: var(--ink11) !important; }
+html body :is(#paths, #persona, #game) h2.title9, html body .privacy h1.title9 { font-size: var(--f-l) !important; text-align: left !important; }
+html body #join .join9__q { font-family: var(--font) !important; font-weight: 700 !important; font-size: var(--f-l) !important; line-height: 1.02 !important; color: var(--ink11) !important; }
+html body #join .join9__q em { color: inherit !important; }
+/* running text is big and plain: the reference's 30px editorial voice */
+html body :is(.paths9__hint, .join9__body-text, #game .lead9, .game9__card > p:not([class]), .privacy__lead) {
+  font-size: var(--f-m) !important; line-height: 1.18 !important; font-weight: 400 !important; color: var(--ink11) !important; }
+
+/* ── controls: flat coral, no lift; text links carry an arrow ─────────────────────────────── */
+html body .btn9 { background: var(--ink11) !important; color: var(--paper11) !important; box-shadow: none !important; border: 0 !important; font-family: var(--font) !important;
+  font-weight: 700 !important; transition: background-color .2s ease, translate .2s ease !important; }
+html body .btn9:hover { background: #b9213c !important; translate: 0 -1px; }
+html body .btn9.btn9--light, html body .btn9--light { background: transparent !important; color: var(--ink11) !important; border: 1px solid var(--ink11) !important; }
+html body .btn9.btn9--light:hover { background: rgba(217, 47, 76, .08) !important; }
+html body .seg9 { background: transparent !important; border: 1px solid var(--ink11) !important; box-shadow: none !important; }
+html body .seg9 button { color: var(--ink11) !important; font-family: var(--font) !important; }
+html body .seg9 button.on, html body .seg9 .on { background: var(--ink11) !important; color: var(--paper11) !important; }
+
+/* ── header: a bar, not a pill — logo left, five links right, profile as a coral square ────── */
+@media (min-width: 1024px) {
+  /* v9 centres the header with left: 50% + translate: -50% (and the CSS minifier drops a translate reset), so keep that centring and make it full width */
+  html body .header9 { top: 0 !important; left: 50% !important; right: auto !important; width: 100% !important; }
+  html body .header9__pill { width: 100% !important; max-width: none !important; min-width: 0 !important; height: auto !important; margin: 0 !important;
+    padding: 18px var(--m11) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; justify-content: flex-start !important; gap: 0 !important;
+    border-bottom: 1px solid transparent; transition: background-color .25s ease, border-color .25s ease; }
+  html body .header9--scrolled .header9__pill { background: rgba(255, 250, 242, .92) !important; border-bottom-color: var(--rule11); -webkit-backdrop-filter: blur(10px) !important; backdrop-filter: blur(10px) !important; }
+  html body .header9__logo { position: static !important; transform: none !important; translate: none !important; margin-right: auto; width: auto !important; height: auto !important; }
+  html body .header9__logo img { width: 56px !important; height: auto !important; }
+  html body .header9__nav { display: flex !important; align-items: center; gap: 22px !important; margin-right: 22px; }
+  html body .header9__nav a, html body .header9__nav a.on { padding: 4px 0 !important; background-color: transparent !important; color: var(--ink11) !important; font: 500 var(--f-xs)/1 var(--font) !important;
+    border-radius: 0 !important; background-image: linear-gradient(var(--ink11), var(--ink11)) !important; background-size: 0 1px !important;
+    background-position: 0 100% !important; background-repeat: no-repeat !important; transition: background-size .25s ease !important; }
+  html body .header9__nav a:hover, html body .header9__nav a.on { background-size: 100% 1px !important; }
+  html body .header9__me { width: 40px !important; height: 40px !important; border-radius: 0 !important; background: var(--ink11) !important; }
+  html body .header9__me img { filter: brightness(0) invert(1); width: 22px !important; height: 22px !important; }
+  html body .scroll9 { height: 2px; }
+}
+/* phone/tablet: the logo sits top-left, navigation is the tab bar */
+@media (max-width: 1023px) {
+  html body .header9__pill { background: transparent !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+    width: auto !important; margin: 0 !important; padding: 12px var(--m11) !important; justify-content: flex-start !important; }
+  html body .header9 { top: 0 !important; left: 50% !important; width: 100% !important; }
+}
+html body .tabbar.tabbar { background: var(--paper11) !important; box-shadow: none !important; border-top: 1px solid var(--rule11) !important; }
+html body .tabbar a { color: var(--ink11) !important; opacity: .62; font-family: var(--font) !important; font-weight: 500 !important; }
+html body .tabbar a.on { opacity: 1; }
+html body .tabbar a.on .tabbar__ico { background: transparent !important; }
+html body .tabbar a.on::after { content: ""; position: absolute; left: 50%; top: -6px; width: 24px; height: 2px; translate: -50% 0; background: var(--ink11); }
+
+/* ── hero: paper, one hairline through the wheel, wordmark bottom-left, filters bottom-right ── */
+html body .hero.hero { background: var(--paper11) !important; }
+.hero11__rule { position: absolute; left: 0; right: 0; top: var(--rule-y, 50%); height: 1px; background: var(--rule11); z-index: 0; pointer-events: none; transform-origin: 0 50%; }
+.hero11__sub { margin: 0; font: 500 var(--f-xs)/1.3 var(--font); color: var(--ink11); }
+.badge11 { position: absolute; z-index: 5; width: 132px; height: 132px; display: grid; place-items: center; border: 1px solid var(--ink11); border-radius: 50%;
+  color: var(--ink11); text-decoration: none; background: var(--paper11); transition: background-color .25s ease, color .25s ease; }
+.badge11 svg { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); overflow: visible; animation: badge11-turn 18s linear infinite; }
+.badge11 text { font: 500 12px var(--font); fill: currentColor; letter-spacing: .5px; }
+.badge11 span { font: 700 26px/1 var(--font); transition: translate .25s ease; }
+.badge11:hover { background: var(--ink11); color: var(--paper11); }
+.badge11:hover span { translate: 0 4px; }
+@keyframes badge11-turn { to { rotate: 360deg; } }
+
+@media (min-width: 1100px) {
+  html body .hero.hero { min-height: max(100svh, 900px); }
+  html body .hero__inner.hero__inner { position: relative; min-height: max(100svh, 900px) !important; max-width: none !important; width: 100% !important;
+    padding: 110px var(--m11) 32px !important; display: grid !important; column-gap: 24px !important; row-gap: 0 !important;
+    grid-template-columns: minmax(0, 1fr) var(--D) minmax(0, 1fr) !important;
+    grid-template-rows: auto 1fr auto auto !important;
+    grid-template-areas: "table wheel ." "table wheel controls" "title title title" "sub sub sub" !important; align-content: stretch !important; }
+  html body .hero { --D: min(520px, calc(100svh - 380px)) !important; --rule-y: calc(110px + var(--D) / 2); }
+  html body .hero9__head { display: contents !important; }
+  html body .title9.title9--hero { grid-area: title !important; justify-self: start !important; align-self: end !important; text-align: left !important;
+    font-size: var(--f-xl) !important; font-weight: 900 !important; line-height: .9 !important; letter-spacing: -.035em !important; margin: 24px 0 0 -.04em !important; z-index: 2; white-space: nowrap; }
+  html body .hero11__sub { grid-area: sub; justify-self: start; margin: 18px 0 0 2px; position: relative; z-index: 2; }
+  html body .hero9__winner { grid-area: wheel !important; align-self: end !important; justify-self: center !important; translate: 0 calc(100% + 12px); z-index: 3; }
+  html body .hero9__stage { grid-area: wheel !important; align-self: start !important; }
+  html body .hero__inner > .table9p { grid-area: table !important; justify-self: start !important; align-self: start !important; }
+  html body .hero__controls.hero__controls { grid-area: controls !important; justify-self: end !important; align-self: end !important; margin: 0 0 8px !important; width: auto !important; }
+  html body .hero__controls .tokens.tokens9 { align-items: flex-end !important; gap: 2px !important; }
+  html body .hero__controls .tokens9__row { flex-direction: row-reverse; gap: 14px; }
+  .badge11 { right: var(--m11); top: calc(var(--rule-y) - 66px); }
+  /* decorations keep their art; they sit on the new composition */
+  html body .hero.hero .hero9__hermes { left: calc(50% + var(--D) / 2 - 90px) !important; right: auto !important; top: calc(110px + var(--D) * .55) !important; bottom: auto !important;
+    width: 230px !important; height: auto !important; }
+  html body .hero.hero .hero9__clouds { left: -280px !important; bottom: 40px !important; top: auto !important; width: 980px !important; height: 420px !important; opacity: .75; }
+  html body .hero.hero .hero9__clouds--r { display: none !important; }
+}
+@media (max-width: 1099px) {
+  .badge11 { display: none; }
+  html body .title9.title9--hero { font-size: var(--f-xl) !important; font-weight: 900 !important; line-height: .95 !important; letter-spacing: -.03em !important; }
+  .hero11__sub { text-align: center; margin: 8px auto 0; }
+  .hero11__rule { display: none; }
+}
+
+/* sუფრა: text on paper, not a card */
+html body .table9p { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; width: 260px !important; }
+html body .table9p :is(h2, h3, .table9p__title, .table9p__head b) { font-family: var(--font) !important; font-stretch: 100% !important; font-weight: 700 !important; font-size: var(--f-m) !important; letter-spacing: 0 !important; color: var(--ink11) !important; }
+html body .table9p__row { background: transparent !important; border: 0 !important; border-top: 1px solid var(--rule11) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body .table9p__row.is-on, html body .table9p__row--on { border-top-color: var(--ink11) !important; }
+html body .table9p__mode { background: transparent !important; border: 1px solid var(--ink11) !important; }
+html body .table9p__mode .on { background: var(--ink11) !important; color: var(--paper11) !important; }
+html body .table9p__add { width: 100% !important; text-align: left !important; border: 0 !important; border-top: 1px solid var(--rule11) !important; border-radius: 0 !important; justify-content: flex-start !important; padding-left: 0 !important;
+  color: var(--ink11) !important; text-decoration: underline; text-underline-offset: 4px; }
+html body .table9p__pay { border-radius: 0 !important; }
+html body .table9p, html body .table9p * { color: var(--ink11); }
+html body .table9p .on, html body .table9p__pay, html body .table9p__pay * { color: var(--paper11) !important; }
+
+/* filters: a right-aligned list of words, × where a filter is set */
+html body .tok9 { background: transparent !important; border: 0 !important; min-height: 0 !important; padding: 2px 0 !important; color: var(--ink11) !important;
+  font: 400 var(--f-xs)/1.35 var(--font) !important; translate: none !important; }
+html body .tok9.on { font-weight: 700 !important; }
+html body .tok9__main { min-height: 26px !important; gap: 8px !important; }
+html body .tok9__main img { width: 16px !important; height: 16px !important; filter: invert(23%) sepia(74%) saturate(2738%) hue-rotate(337deg) brightness(88%); }
+html body .tok9__main span { background-image: linear-gradient(var(--ink11), var(--ink11)); background-size: 0 1px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .2s ease; }
+html body .tok9__main:hover span { background-size: 100% 1px; }
+html body .tok9--more { width: auto !important; min-height: 26px !important; border: 0 !important; }
+html body .tok9--more img { width: 18px !important; height: 18px !important; filter: invert(23%) sepia(74%) saturate(2738%) hue-rotate(337deg) brightness(88%); }
+html body .tok9__x img { filter: none; }
+@media (max-width: 1099px) { html body .hero__controls .tokens.tokens9 { justify-content: center !important; column-gap: 18px !important; } }
+
+/* ── "სად შეჭამ": label column + big plain text; venues as hairline rows ─────────────────────── */
+html body .paths9.sect, html body .chapter.chapter--blush9 { background: var(--paper11) !important; }
+html body .paths9__hint em, html body .paths9__hint b { font-style: normal; font-weight: 700; color: inherit; }
+html body .rows9 { border-top: 1px solid var(--ink11) !important; }
+html body .row9 { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--rule11) !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 16px 0 !important; transition: background-color .2s ease !important; }
+html body .row9:hover { background: rgba(217, 47, 76, .05) !important; }
+html body .row9__main b, html body .row9__name { font: 700 var(--f-s)/1.1 var(--font) !important; color: var(--ink11) !important; }
+html body .row9 :is(span, small, p) { color: var(--ink11) !important; }
+html body .row9__n { color: var(--ink11) !important; font-weight: 700 !important; }
+html body .row9--pick.is-on { background: rgba(217, 47, 76, .07) !important; }
+html body .rows9__note { color: var(--ink11) !important; opacity: .8; }
+html body .dish9__pill { background: var(--ink11) !important; box-shadow: none !important; }
+html body .lines9 path, html body .lines9 line, html body .lines9 circle { stroke: var(--ink11) !important; stroke-opacity: .45 !important; }
+
+/* ── persona: the sky stays (art direction), the words speak the new type ───────────────────── */
+html body .persona9__intro { color: var(--ink11) !important; font-weight: 700 !important; }
+html body .persona9__eyebrow { color: var(--ink11) !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
+
+/* ── game: the one inverted block — coral ground, paper words ──────────────────────────────── */
+html body .chapter.chapter--ink, html body .game9.sect { background: var(--ink11) !important; background-image: none !important; }
+html body #game h2.title9, html body #game .lead9, html body #game .lead9 * { color: var(--paper11) !important; }
+html body #game .lines9 path, html body #game .lines9 line { stroke: var(--paper11) !important; stroke-opacity: .35 !important; }
+html body .game9__stage { border: 8px solid var(--paper11) !important; border-radius: 0 !important; box-shadow: none !important; }
+html body .game9__card { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--ink11) !important; }
+@media (min-width: 1100px) {
+  html body .game9__inner { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: 24px !important; text-align: left !important;
+    max-width: none !important; width: 100% !important; padding: 0 var(--m11) !important; box-sizing: border-box; }
+  html body .game9__inner > h2.title9 { grid-column: 1 / 5 !important; text-align: left !important; margin: 0 !important; }
+  html body .game9__inner > .lead9 { grid-column: 6 / 12 !important; margin: 0 !important; text-align: left !important; max-width: none !important; }
+  html body .game9__inner > :not(h2):not(.lead9) { grid-column: 1 / -1 !important; justify-self: center; }
+}
+
+/* ── join: label left, steps as numbered hairline rows, outline circles ─────────────────────── */
+html body .chapter.chapter--paper, html body .join9.sect { background: var(--paper11) !important; background-image: none !important; }
+html body .join9 .lines9 { display: none !important; }
+html body .rows9x { list-style: none; margin: 0; padding: 0; counter-reset: step11; position: relative; }
+html body .rows9x::before, .footer11__row::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink11); transform-origin: 0 50%; }
+html body .rows9x li { counter-increment: step11; display: flex !important; align-items: center; gap: 20px; padding: 22px 0 !important; border-bottom: 1px solid var(--rule11);
+  background: transparent !important; transition: padding-left .25s ease; }
+html body .rows9x li::before { content: "0" counter(step11); font: 500 var(--f-xs)/1 var(--font); min-width: 28px; }
+html body .rows9x li:hover { padding-left: 8px !important; }
+html body .rows9x li b { font: 700 var(--f-m)/1.1 var(--font) !important; color: var(--ink11) !important; }
+html body .rows9x li :is(svg, img, .sticker9) { width: 48px !important; height: 48px !important; flex: none; }
+html body #join .btn9 { background: transparent !important; color: var(--ink11) !important; padding: 0 !important; min-height: 0 !important; min-width: 0 !important;
+  font: 700 var(--f-m)/1.1 var(--font) !important; }
+html body #join .btn9::after { content: " →"; display: inline-block; transition: translate .2s ease; }
+html body #join .btn9:hover { background: transparent !important; translate: none; }
+html body #join .btn9:hover::after { translate: 6px 0; }
+@media (min-width: 1100px) {
+  html body .join9__inner { grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: 24px !important; max-width: none !important; width: 100% !important;
+    padding: 0 var(--m11) !important; box-sizing: border-box; }
+  html body .join9__side { grid-column: 1 / 7 !important; }
+  html body .join9__body { grid-column: 8 / 13 !important; align-self: end; }
+}
+
+/* ── footer: wordmark band + one hairline row ──────────────────────────────────────────────── */
+html body .footer.footer11 { display: block !important; min-height: 0 !important; background: var(--paper11) !important; padding: 0 !important; border: 0 !important; color: var(--ink11); }
+.footer11__band { background: var(--ink11); color: var(--paper11); overflow: hidden; padding: 56px var(--m11) 24px; }
+.footer11__band span { display: block; font: 400 clamp(64px, 15.5vw, 240px)/.9 var(--font); letter-spacing: -.04em; white-space: nowrap; }
+.footer11__row { position: relative; display: flex; align-items: center; gap: 24px; justify-content: space-between; margin: 0 var(--m11); padding: 20px 0 28px;
+  font: 400 var(--f-xs)/1.3 var(--font); }
+.footer11__row .footer__link { color: var(--ink11) !important; text-decoration: underline; text-underline-offset: 4px; }
+html body .footer11__row, html body .footer11__row > span { color: var(--ink11) !important; opacity: 1 !important; }
+@media (max-width: 760px) { .footer11__row { flex-wrap: wrap; padding-bottom: 96px; } .footer11__row > span { order: 3; width: 100%; } }
+
+/* ── motion: lines draw, titles unmask, the wordmark slides — scroll-driven, reduced-motion off ── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero11__rule { animation: rule11-draw 1.1s .3s cubic-bezier(.2, .8, .2, 1) both; }
+    html body .rows9x::before, .footer11__row::before { animation: rule11-draw linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    html body :is(#paths, #game) h2.title9, html body #join .join9__q { animation: unmask11 linear both !important; animation-timeline: view() !important; animation-range: entry 10% entry 55% !important; }
+    .footer11__band span { animation: slide11 linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
+  }
+}
+@keyframes rule11-draw { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes unmask11 { from { clip-path: inset(0 0 100% 0); translate: 0 .4em; opacity: 1; } to { clip-path: inset(0 0 -10% 0); translate: 0 0; opacity: 1; } }
+@keyframes slide11 { from { translate: -18% 0; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .badge11 svg { animation: none; } }
+/* below 1100 the hero is a flex column; the subline follows the title, never precedes it */
+@media (max-width: 1099px) { html body .hero11__sub { order: 1; margin: 14px 0 0 !important; } }

@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-11-15
- * Version:     v2.1 — intro curtain (components/Intro.tsx) + pre-paint "seen" flag
+ * Version:     v2.2 — v11 editorial footer: wordmark band + one hairline row; v2.1 — intro curtain (components/Intro.tsx) + pre-paint "seen" flag
  *              v2.0 — Figma L1 (desktop) / L2 (mobile) structure
  * Description: Landing = the wheel. Header (nav · logo · nav), the interactive
  *              page body (client-only), footer with data attribution, and the
@@ -30,9 +30,12 @@ export default function Home() {
         <RandomizerClient />
       </main>
 
-      <footer className="footer">
-        <div className="footer__row container">
+      <footer className="footer footer11">
+        {/* v11 editorial: the name as a wordmark on one coral band, then one hairline row */}
+        <div className="footer11__band" aria-hidden="true"><span>რა ვჭამოთ?</span></div>
+        <div className="footer11__row">
           <Image src="/logo.svg" alt="რა ვჭამოთ?" width={48} height={45} />
+          <span>ბორბალი, რომელიც შენ მაგივრად გადაწყვეტს · თბილისი</span>
           <Link href="/privacy" className="footer__link">კონფიდენციალურობა</Link>
         </div>
       </footer>
