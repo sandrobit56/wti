@@ -2,8 +2,10 @@
  * File:        components/Randomizer.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v4.2 v11 editorial: hero hairline + turning badge; v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
+ * Date:        2026-12-13
+ * Version:     v4.3 situation chips (one tap = several filters), the time of day shown and switchable,
+ *              "არ მიყვარს" dishes visible under the wheel, the wheel visibly reshuffles when filters
+ *              change; the daily dish riddle replaces the Supra Flyer game. v4.2 v11 editorial: hero hairline + turning badge; v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
  *              the account's persona fills in on a new device; v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
  *              v3.4 — clouds over the first seam, floating food cut-outs;
  *              v3.3 — collage bridges between chapters (was torn seams), hero doodles removed;
@@ -20,18 +22,20 @@
 import { STORAGE_PREFIX } from "./ClearData";
 import { DEFAULT_FILTERS } from "@/lib/spin.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DISHES, type Dish } from "@/lib/catalog.ts";
+import { DISHES, type Dish, type MealTime } from "@/lib/catalog.ts";
 import type { RadiusKm } from "@/lib/places.ts";
 import { PERSONAS } from "@/lib/personas.ts";
 import { applyQuiz, scoreQuiz } from "@/lib/quiz.ts";
-import { NO_PREFS, normalizeFilters, SpinError, displayName, explain, pickVariants, seeded, spin, targetRotation, type Filters, type Mood, type Prefs, type SpinContext, type Win } from "@/lib/spin.ts";
+import { NO_PREFS, normalizeFilters, SpinError, displayName, explain, mealTimeAt, pickVariants, seeded, spin, targetRotation, type Filters, type Mood, type Prefs, type SpinContext, type Win } from "@/lib/spin.ts";
 import { FilterPanel, MY_LOCATION, type Place } from "./FilterPanel";
 import { coarse } from "@/lib/security.ts";
 import { Paths } from "./Paths";
 import { PersonaSection } from "./PersonaSection";
 import { Quiz } from "./Quiz";
 import { PersonaGallery } from "./PersonaGallery";
-import { SupraFlyer } from "./SupraFlyer";
+import { DishGuess } from "./DishGuess";
+import { SituationChips } from "./SituationChips";
+import { SITUATIONS, activeSituation, applySituation, type SituationId } from "@/lib/situations.ts";
 import { FilterTokens } from "./FilterTokens";
 import { HeroRays } from "./FigmaShaders";
 import { AccountProvider, useAccount } from "./account/AccountProvider";
@@ -86,6 +90,13 @@ function prefsFrom(answers: string[] | null | undefined): Prefs {
   if (!answers) return NO_PREFS;
   try { return applyQuiz(scoreQuiz(answers)).prefs; } catch { return NO_PREFS; }
 }
+/** What the time-of-day weighting is doing right now, in words. */
+const TIME_LINE: Record<MealTime, string> = {
+  "საუზმე": "დილაა: საუზმე წინაა",
+  "სადილი": "სადილის დროა: სადილი წინაა",
+  "ვახშამი": "საღამოა: ვახშამი წინაა",
+  "ღამე": "ღამეა: ღამის კერძები წინაა",
+};
 const nameOf = (slug: string) => DISHES.find((d) => d.slug === slug)?.name ?? slug;
 const placeKey = (p: Place | null, r: RadiusKm) => (p ? `${p.center.lat},${p.center.lng},${r}` : null);
 
@@ -129,6 +140,7 @@ function App() {
   const [never, setNever] = useState<string[]>(init.never ?? []);
   const [history, setHistory] = useState<Win[]>(init.history ?? []);
   const [mood, setMood] = useState<Mood | null>(null);
+  const [anyTime, setAnyTime] = useState(false);   // "ნებისმიერი დრო": time of day off (not saved)
   // group mode: the people at the table (left panel). 1 name = just you. Kept in this browser only.
   const [names, setNamesState] = useState<string[]>(["შენ"]);
   useEffect(() => {
@@ -155,6 +167,7 @@ function App() {
   const [locateError, setLocateError] = useState<string | null>(null);
   const pathsRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => { save({ filters, place, radius, notToday, quizAnswers, never, history }); }, [filters, place, radius, notToday, quizAnswers, never, history]);
 
@@ -179,17 +192,17 @@ function App() {
   const available = useMemo(() => (current && "counts" in current ? new Set(Object.keys(current.counts)) : null), [current]);
 
   const shareCount = names.length > 1 && mode === "shared" ? names.length : 1;   // only a shared dish must be shareable
-  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: shareCount });
+  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: shareCount, anyTime });
 
   // Live preview: recomputed on every filter / place / radius change.
   const preview = useMemo(() => {
     try {
-      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: shareCount }, seeded(seed)), error: null };
+      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: shareCount, anyTime }, seeded(seed)), error: null };
     } catch (e) {
       if (!(e instanceof SpinError)) throw e;
       return { result: null, error: e.matching };
     }
-  }, [filters, excluded, available, seed, init.now, prefs, mood, history, shareCount]);
+  }, [filters, excluded, available, seed, init.now, prefs, mood, history, shareCount, anyTime]);
 
   // Any input change drops the last result and reshuffles the preview.
   /** The ribbon game hands over the last dish the mascot ate — open it like a wheel result. */
@@ -283,6 +296,16 @@ function App() {
     window.setTimeout(() => doSpin(false, [slug]), 400);
   }
 
+  /** A situation chip: tap sets its filters + mood; tapping the lit chip clears back to the defaults. */
+  function pickSituation(id: SituationId) {
+    const s = SITUATIONS.find((x) => x.id === id);
+    if (!s) throw new Error(`pickSituation: unknown situation ${id}`);
+    const next = activeSituation(filters, mood) === id ? { filters: DEFAULT_FILTERS, mood: null } : applySituation(s);
+    setFilters(next.filters);
+    setMood(next.mood);
+    changed();
+  }
+
   function pickMood(m: Mood) {
     setMood((cur) => (cur === m ? null : m));
     changed();
@@ -347,6 +370,19 @@ function App() {
     : [];
 
   const dish = spun?.landed ? wheel[spun.winner] : null;
+  // live wheel: when filters change the set of dishes, the stage plays a short reshuffle. Restarting a
+  // CSS animation needs the class removed, a reflow, and the class added back.
+  const wheelSig = spun ? "" : wheel.map((d) => d.slug).join();
+  const firstSig = useRef(true);
+  useEffect(() => {
+    if (!wheelSig) return;
+    if (firstSig.current) { firstSig.current = false; return; }   // not on first paint
+    const el = stageRef.current;
+    if (!el) return;
+    el.classList.remove("is-reshuffle");
+    void el.offsetWidth;
+    el.classList.add("is-reshuffle");
+  }, [wheelSig]);
   const spinning = Boolean(spun && !spun.landed);
   const matching = preview.result?.matching ?? preview.error ?? 0;
 
@@ -385,7 +421,7 @@ function App() {
         </a>
         <div className="hero__inner container">
           <HeroTitle winner={spun?.landed && dish ? (spun.seat !== null ? (turn === -1 ? "სუფრა მზადაა" : `${names[spun.seat]} — ${dish.name}`) : dish.name) : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
-          <div className="hero__stage hero9__stage">
+          <div className="hero__stage hero9__stage" ref={stageRef}>
             <HeroRays />
             {wheel.length > 0
               ? <Wheel
@@ -404,8 +440,25 @@ function App() {
             onReset={() => setPicks([])}
             onDone={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__controls">
+            <SituationChips active={activeSituation(filters, mood)} onPick={pickSituation} disabled={spinning} />
             <FilterTokens filters={filters} place={place?.label ?? null} radius={radius} onOpen={() => setSheetOpen(true)} onChange={onFilters} />
-            <p className="hero__status" aria-live="polite">{status}</p>
+            {/* the count re-mounts on change, so it visibly "ticks" (the live region itself stays) */}
+            <p className="hero__status" aria-live="polite"><span key={matching} className="count11">{status}</span></p>
+            <p className="time11">
+              {anyTime ? "დრო არ ითვლება" : TIME_LINE[mealTimeAt(init.now)]}
+              {" · "}
+              <button type="button" className="link" onClick={() => { setAnyTime((a) => !a); changed(); }}>{anyTime ? "გაითვალისწინე დრო" : "ნებისმიერი დრო"}</button>
+            </p>
+            {never.length > 0 && (
+              <div className="never11" role="group" aria-label="არ მიყვარს — ბორბალზე არ ჩნდება">
+                <span>არ მიყვარს:</span>
+                {never.map((slug) => (
+                  <button key={slug} type="button" className="never11__chip" onClick={() => { setNever((n) => n.filter((x) => x !== slug)); changed(); }} aria-label={`დააბრუნე ბორბალზე: ${nameOf(slug)}`}>
+                    {nameOf(slug)} <span aria-hidden="true">×</span>
+                  </button>
+                ))}
+              </div>
+            )}
             {spinError && <p className="hero__error" role="alert">{spinError}</p>}
           </div>
         </div>
@@ -479,7 +532,7 @@ function App() {
       {galleryOpen && <PersonaGallery current={prefs.persona} onClose={() => setGalleryOpen(false)} onStart={() => { setGalleryOpen(false); setQuizOpen(true); }} onDish={(slug) => { setGalleryOpen(false); openDish(slug); }} />}
       </div>
       <div className="chapter chapter--plain chapter--ink">
-        <SupraFlyer onDish={openDish} />
+        <DishGuess onDish={openDish} />
       </div>
       <div className="chapter chapter--plain chapter--paper">
         <JoinCritics />

@@ -2,8 +2,8 @@
  * File:        components/ResultModal.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-03
- * Version:     v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
+ * Date:        2026-12-13
+ * Version:     v3.4 — Credit exported (the daily riddle reuses it); v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;
  *              v2.1 — live Google map + on-tap Google Places nearby;
  *              v2.0 — 4–5 real versions of the dish (photo + credit, description,
@@ -50,7 +50,7 @@ const VERSIONS = 3; // fewer, so the popup reads at a glance (user testing)
  * - Unsplash: the API guidelines require the photographer + Unsplash to be credited
  *   with links wherever the photo is shown → always-visible, tiny chip.
  */
-function Credit({ p }: { p: Photo }) {
+export function Credit({ p }: { p: Photo }) {
   const [open, setOpen] = useState(false);
   if (p.kind === "unsplash") {
     return (

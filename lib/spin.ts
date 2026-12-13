@@ -2,8 +2,9 @@
  * File:        lib/spin.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-03
- * Version:     v5.2 — diet claims via dietOf() (no hand-typed type flags); was v5.1 — "მეტი ფილტრი": cuisine / category / meal time are hard type filters (OR within a group)
+ * Date:        2026-12-13
+ * Version:     v5.3 — anyTime: the person can switch the time-of-day weighting off (it is shown
+ *              under the filters now, so it must be switchable); v5.2 — diet claims via dietOf() (no hand-typed type flags); was v5.1 — "მეტი ფილტრი": cuisine / category / meal time are hard type filters (OR within a group)
  *              v5.0 — taste chips are hard filters (OR); displayName() for honest labels;
  *              v4.0 — variant-aware: a type passes hard filters if one of its
  *              real variants does; pickVariants() chooses 4–5 for the popup
@@ -74,6 +75,7 @@ export type SpinContext = {
   mood: Mood | null;
   history: Win[];              // past winners, oldest first
   group?: number;              // people at the table; 2+ → only dishes for sharing (see SHAREABLE)
+  anyTime?: boolean;           // true = ignore the time of day ("ნებისმიერი დრო")
 };
 
 export type Rng = () => number; // [0, 1)
@@ -226,8 +228,10 @@ export function weightOf(d: Dish, ctx: SpinContext): number {
   if (p.spiceAvoid && d.spicy === 2) w *= 0.3;
   if (p.lenten && (dietOf(d.slug).vegan === "all" || d.tags.includes("lenten"))) w *= 1.5;
   if (p.novelty && d.cuisine !== "ქართული") w *= 1.3;
-  if (!d.meals.includes(slot)) w *= 0.3;
-  else if (slot === "საუზმე" || slot === "ღამე") w *= 2;
+  if (!ctx.anyTime) {
+    if (!d.meals.includes(slot)) w *= 0.3;
+    else if (slot === "საუზმე" || slot === "ღამე") w *= 2;
+  }
   if (ctx.mood) w *= MOOD_WEIGHT[ctx.mood](d, ctx);
   w *= memoryWeight(d, ctx);
   return Math.min(5, Math.max(0.1, w));
