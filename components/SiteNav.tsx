@@ -2,8 +2,9 @@
  * File:        components/SiteNav.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
+ * Date:        2026-12-15
+ * Version:     v2.6 — v12 (Figma 349:2473 / 358:830): game removed (4 links, 4 tabs); the coral profile block
+ *              is in the header on phones too, so the tab bar drops its "პროფილი" tab. v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
  *              item is exactly the section on screen. v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
  *              nav and tabs follow the page order (ტესტი before თამაში). v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
  *              v2.2 — Figma 277:2: profile icon at the pill's right end (accounts come in v12a, so it is
@@ -29,18 +30,17 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
 
-type SectionId = "wheel" | "paths" | "game" | "persona" | "join";
+type SectionId = "wheel" | "paths" | "persona" | "join";
 /** Figma 211:8 header: logo + these three, in a tab hanging from the top edge. */
 const NAV: { id: SectionId; label: string }[] = [
   { id: "wheel", label: "ბორბალი" },
   { id: "paths", label: "ადგილები" },
   { id: "persona", label: "ტესტი" },
-  { id: "game", label: "თამაში" },
   { id: "join", label: "კრიტიკოსი" },
 ];
 
 /** Page order — the last section whose top passed the line wins. */
-const SECTIONS: SectionId[] = ["wheel", "paths", "persona", "game", "join"];
+const SECTIONS: SectionId[] = ["wheel", "paths", "persona", "join"];
 
 /**
  * Which section is under the 45% line of the screen. Scroll-based on purpose: the
@@ -104,7 +104,7 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
             <a key={l.id} href={`${base}#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
           ))}
         </nav>
-        <Link href="/account" className={page === "account" ? "header9__me only-desktop on" : "header9__me only-desktop"} aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში"
+        <Link href="/account" className={page === "account" ? "header9__me on" : "header9__me"} aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში"
           aria-current={page === "account" ? "page" : undefined}>
           <Image src="/icons/person-circle.svg" alt="" width={24} height={24} />
         </Link>
@@ -113,7 +113,7 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
   );
 }
 
-/** Tabs follow the page order: wheel → places → quiz → game → critics → account. */
+/** Tabs follow the page order: wheel → places → quiz → critics (the account is the header's coral block). */
 export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
   const active = useActiveSection();
   const base = page ? "/" : "";
@@ -128,9 +128,7 @@ export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
       {tab("wheel", "ბორბალი", <HomeIcon />)}
       {tab("paths", "ადგილები", <PinIcon />)}
       {tab("persona", "ტესტი", <SparkIcon />)}
-      {tab("game", "თამაში", <GameIcon />)}
-      {tab("join", "კრიტიკა", <PenIcon />)}   {/* short label: six tabs share 390px */}
-      <Link href="/account" className={page === "account" ? "on" : undefined} aria-current={page === "account" ? "page" : undefined}><span className="tabbar__ico"><UserIcon /></span>პროფილი</Link>
+      {tab("join", "კრიტიკა", <PenIcon />)}   {/* short label: fits four tabs at 390px */}
     </nav>
   );
 }
@@ -139,5 +137,3 @@ const PenIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidde
 const HomeIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z" fill="currentColor" /></svg>;
 const PinIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 1 0-14 0c0 5 7 12 7 12zm0-9a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" fill="currentColor" /></svg>;
 const SparkIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor" /></svg>;
-const GameIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 21.5 6.5A11 11 0 1 0 21.5 17.5z" fill="currentColor" /></svg>;
-const UserIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.5" fill="currentColor" /><path d="M3 21c0-4.4 4-7 9-7s9 2.6 9 7z" fill="currentColor" /></svg>;

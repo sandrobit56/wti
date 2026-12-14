@@ -11,15 +11,11 @@
  *              reference — no copied layout, assets or wording. Loaded last.
  */
 
-/* ── type: FiraGO (Georgian + Latin subset, public/fonts/firago, OFL) ─────────────────────── */
-@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "FiraGO"; src: url("/fonts/firago/firago-900.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+/* ── type: Noto Sans Georgian (v12) — variable, self-hosted via @fontsource-variable (imported in app/layout.tsx) ── */
 
 :root {
-  --font: "FiraGO", system-ui, sans-serif;
-  --title9: "FiraGO", system-ui, sans-serif;
+  --font: "Noto Sans Georgian Variable", system-ui, sans-serif;
+  --title9: "Noto Sans Georgian Variable", system-ui, sans-serif;
   --ink11: #d92f4c;          /* the one ink: every text, rule and icon */
   --paper11: #fffaf2;
   --blush11: #fde3e7;
@@ -38,11 +34,11 @@ html body :is(h1, h2, h3, h4, p, li, span, a, b, strong, small, label, button, i
 /* titles: bold, tight, left — one ink */
 html body .title9, html body .section-title { font-family: var(--font) !important; font-weight: 700 !important; letter-spacing: -.01em !important;
   line-height: 1.02 !important; color: var(--ink11) !important; }
-html body :is(#paths, #persona, #game) h2.title9, html body .privacy h1.title9 { font-size: var(--f-l) !important; text-align: left !important; }
+html body :is(#paths, #persona) h2.title9, html body .privacy h1.title9 { font-size: var(--f-l) !important; text-align: left !important; }
 html body #join .join9__q { font-family: var(--font) !important; font-weight: 700 !important; font-size: var(--f-l) !important; line-height: 1.02 !important; color: var(--ink11) !important; }
 html body #join .join9__q em { color: inherit !important; }
 /* running text is big and plain: the reference's 30px editorial voice */
-html body :is(.paths9__hint, .join9__body-text, #game .lead9, .game9__card > p:not([class]), .privacy__lead) {
+html body :is(.paths9__hint, .join9__body-text, .privacy__lead) {
   font-size: var(--f-m) !important; line-height: 1.18 !important; font-weight: 400 !important; color: var(--ink11) !important; }
 
 /* ── header: a bar, not a pill — logo left, five links right, profile as a coral square ────── */
@@ -166,20 +162,6 @@ html body .lines9 path, html body .lines9 line, html body .lines9 circle { strok
 /* ── persona: the sky stays (art direction), the words speak the new type ───────────────────── */
 html body .persona9__intro { color: var(--ink11) !important; font-weight: 700 !important; }
 html body .persona9__eyebrow { color: var(--ink11) !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
-
-/* ── game: the one inverted block — coral ground, paper words ──────────────────────────────── */
-html body .chapter.chapter--ink, html body .game9.sect { background: var(--ink11) !important; background-image: none !important; }
-html body #game h2.title9, html body #game .lead9, html body #game .lead9 * { color: var(--paper11) !important; }
-html body #game .lines9 path, html body #game .lines9 line { stroke: var(--paper11) !important; stroke-opacity: .35 !important; }
-html body .game9__stage { border: 8px solid var(--paper11) !important; border-radius: 0 !important; box-shadow: none !important; }
-html body .game9__card { border-radius: 0 !important; box-shadow: none !important; border: 1px solid var(--ink11) !important; }
-@media (min-width: 1100px) {
-  html body .game9__inner { display: grid !important; grid-template-columns: repeat(12, minmax(0, 1fr)) !important; column-gap: 24px !important; text-align: left !important;
-    max-width: none !important; width: 100% !important; padding: 0 var(--m11) !important; box-sizing: border-box; }
-  html body .game9__inner > h2.title9 { grid-column: 1 / 5 !important; text-align: left !important; margin: 0 !important; }
-  html body .game9__inner > .lead9 { grid-column: 6 / 12 !important; margin: 0 !important; text-align: left !important; max-width: none !important; }
-  html body .game9__inner > :not(h2):not(.lead9) { grid-column: 1 / -1 !important; justify-self: center; }
-}
 
 /* ── join: label left, steps as numbered hairline rows, outline circles ─────────────────────── */
 html body .chapter.chapter--paper, html body .join9.sect { background: var(--paper11) !important; background-image: none !important; }
@@ -354,60 +336,6 @@ html body .count11 { display: inline-block; animation: count11 .35s ease-out bot
 html body .hero9__stage.is-reshuffle .wheel { animation: reshuffle11 .5s cubic-bezier(.3, .7, .3, 1) both; }
 @media (prefers-reduced-motion: reduce) { html body .count11, html body .hero9__stage.is-reshuffle .wheel { animation: none; } }
 
-/* ── v11.2 game: "დღის კერძი" daily riddle, on the inverted coral block ──────────────────────── */
-html body #game.riddle .title9 small { font-weight: 400; opacity: .7; }
-html body .riddle__board { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start; margin-top: 40px; position: relative; z-index: 2; }
-html body .riddle__photo { position: relative; margin: 0; aspect-ratio: 4 / 3; border: 8px solid var(--paper11); background: var(--paper11); overflow: hidden; }
-html body .riddle__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-html body .riddle__img--hidden { visibility: hidden; }   /* the mosaic canvas paints over it; no peeking via the <img> */
-html body .riddle__img--wait { background: rgba(217, 47, 76, .12); }
-html body .riddle__mosaic { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-html body .riddle__photo figcaption { position: absolute; right: 8px; bottom: 8px; }
-html body .riddle__tries { position: absolute; left: 0; bottom: 0; padding: 8px 14px; background: var(--paper11); color: var(--ink11); font: 700 var(--f-xs)/1 var(--font); }
-html body .riddle__side { color: var(--paper11); }
-html body .riddle__ask { position: relative; }
-html body .riddle__label { display: block; margin-bottom: 8px; font: 500 var(--f-xs)/1 var(--font); color: var(--paper11); }
-html body .riddle__input { box-sizing: border-box; width: 100%; height: var(--btn-h); padding: 0 20px; border: 1px solid var(--paper11); border-radius: var(--btn-r);
-  background: var(--paper11); color: var(--ink11); font: 400 var(--f-s)/1 var(--font); }
-html body .riddle__input::placeholder { color: rgba(217, 47, 76, .55); }
-html body .riddle__input:focus-visible { outline: 2px solid var(--paper11); outline-offset: 3px; }
-html body .riddle__list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none;
-  background: var(--paper11); border-radius: 16px; box-shadow: 0 20px 50px -20px rgba(80, 20, 30, .5); }
-html body .riddle__list li { padding: 12px 14px; border-radius: 10px; color: var(--ink11); font: 700 var(--f-xs)/1.2 var(--font); cursor: pointer; }
-html body .riddle__list li.on { background: rgba(217, 47, 76, .1); }
-html body .riddle__none { margin: 10px 0 0; font: 400 var(--f-xs)/1.3 var(--font); }
-html body .riddle__clues { width: 100%; margin-top: 28px; border-collapse: collapse; font: 400 var(--f-xs)/1.25 var(--font); color: var(--paper11); }
-html body .riddle__clues :is(th, td) { padding: 10px 8px; text-align: left; border-bottom: 1px solid rgba(255, 250, 242, .45); vertical-align: middle; }
-html body .riddle__clues thead th { font-weight: 500; opacity: .8; border-bottom-color: var(--paper11); }
-html body .riddle__clues tbody th { font-weight: 700; }
-html body .riddle__clues td.ok span { background: var(--paper11); color: var(--ink11); padding: 3px 8px; border-radius: 999px; font-weight: 700; }
-html body .riddle__clues td.no span { opacity: .75; }
-html body .riddle__clues td b { margin-left: 6px; font-weight: 900; }
-html body .riddle__row--win th { text-decoration: underline; text-underline-offset: 4px; }
-html body .riddle__key { margin: 14px 0 0; font: 400 var(--f-xs)/1.4 var(--font); opacity: .85; }
-html body .riddle__verdict { margin: 0; font: 700 var(--f-l)/1.02 var(--font); color: var(--paper11); }
-html body .riddle__answer { margin: 12px 0 24px; font: 400 var(--f-m)/1.2 var(--font); }
-html body .riddle__actions { display: flex; flex-wrap: wrap; gap: 12px; }
-html body .riddle__next { margin: 20px 0 0; font: 400 var(--f-xs)/1.3 var(--font); }
-html body .riddle__clock { font-weight: 700; font-variant-numeric: tabular-nums; }
-html body .riddle__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 24px 0 0; border-top: 1px solid rgba(255, 250, 242, .45); }
-html body .riddle__stats div { padding: 14px 0 0; }
-html body .riddle__stats dt { font: 500 var(--f-xs)/1.2 var(--font); opacity: .85; }
-html body .riddle__stats dd { margin: 4px 0 0; font: 700 var(--f-m)/1 var(--font); }
-@media (max-width: 1099px) {
-  html body .riddle__board { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-}
-@media (max-width: 760px) {
-  /* the clue table: name on its own line, the four facts below it — five columns don't fit 390px */
-  html body .riddle__clues thead { display: none; }
-  html body .riddle__clues tr { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px 10px; padding: 10px 0; border-bottom: 1px solid rgba(255, 250, 242, .45); }
-  html body .riddle__clues tbody th { grid-column: 1 / -1; }
-  html body .riddle__clues :is(th, td) { padding: 0; border: 0; }
-  html body .riddle__stats dd { font-size: var(--f-s); }
-}
-html body .game9__inner > .riddle__board { justify-self: stretch !important; align-self: stretch; width: 100%; box-sizing: border-box; }
-html body .riddle__actions .btn9 { width: auto !important; flex: 0 0 auto !important; }
-@media (max-width: 480px) { html body .riddle__actions .btn9 { flex: 1 1 100% !important; } }
 /* the header bar is solid paper: over the coral game block a translucent bar made the links vanish */
 html body .header9__pill, html body .header9 { background: var(--paper11) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 html body .header9__pill { border-bottom: 1px solid var(--rule11) !important; }

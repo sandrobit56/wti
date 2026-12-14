@@ -2,8 +2,9 @@
  * File:        components/Randomizer.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-13
- * Version:     v4.3 situation chips (one tap = several filters), the time of day shown and switchable,
+ * Date:        2026-12-15
+ * Version:     v4.4 — v12: daily riddle game removed; coral Badge12 replaces the outline badge and the hero
+ *              hairline; filter summary sits above the situation chips (one "ფილტრი" card). v4.3 situation chips (one tap = several filters), the time of day shown and switchable,
  *              "არ მიყვარს" dishes visible under the wheel, the wheel visibly reshuffles when filters
  *              change; the daily dish riddle replaces the Supra Flyer game. v4.2 v11 editorial: hero hairline + turning badge; v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
  *              the account's persona fills in on a new device; v3.9 Sandro's frame 277:2 — light rays behind the wheel, two clouds + Hermes under it, filter tokens clear with ×, persona before the game; courier in the coral sun (hand did not fit section 2, Sandro); v3.7 Figma shader fills; v3.6 Figma v8 layout (Sandro 2026-11-26); v3.5 — hero calmed down (no chili, one centred column);
@@ -33,7 +34,6 @@ import { Paths } from "./Paths";
 import { PersonaSection } from "./PersonaSection";
 import { Quiz } from "./Quiz";
 import { PersonaGallery } from "./PersonaGallery";
-import { DishGuess } from "./DishGuess";
 import { SituationChips } from "./SituationChips";
 import { SITUATIONS, activeSituation, applySituation, type SituationId } from "@/lib/situations.ts";
 import { FilterTokens } from "./FilterTokens";
@@ -42,6 +42,7 @@ import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { Sheet } from "./Sheet";
 import Image from "next/image";
 import { HeroTitle } from "./HeroTitle";
+import { Badge12 } from "./Badge12";
 import { JoinCritics } from "./JoinCritics";
 import { TABLE_MAX, alignPicks, nextTurn, takenByOthers, type TableMode } from "@/lib/table.ts";
 import { TablePanel } from "./TablePanel";
@@ -125,7 +126,7 @@ function App() {
   const [quizAnswers, setQuizAnswers] = useState<string[] | null>(init.quizAnswers ?? null);
   const prefs = useMemo(() => prefsFrom(quizAnswers), [quizAnswers]);
   // a new device: the account's quiz answers stand in for the missing local ones (local wins if both exist)
-  // "/#game" from another page: the sections render client-side, after the browser already looked
+  // "/#paths" (etc.) from another page: the sections render client-side, after the browser already looked
   // for the anchor and found nothing — so look again once they exist.
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
@@ -410,15 +411,8 @@ function App() {
         <div className="hero9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="(max-width: 1099px) 900px, 1332px" /></div>
         <div className="hero9__clouds hero9__clouds--r" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
         <Image className="hero9__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} priority sizes="(max-width: 760px) 40vw, 391px" />
-        {/* v11 editorial: one hairline through the wheel's centre, and a slowly turning badge that leads on */}
-        <div className="hero11__rule" aria-hidden="true" />
-        <a href="#paths" className="badge11" aria-label="ადგილები — სად შეჭამ">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="badge11-path" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
-            <text><textPath href="#badge11-path">დაატრიალე · აირჩიე · შეჭამე · </textPath></text>
-          </svg>
-          <span>↓</span>
-        </a>
+        {/* v12 (Figma 356:2893): the coral badge, bottom-left, leads on to the places */}
+        <Badge12 className="hero12__badge" href="#paths" words="შეჭამე  ·  დაატრიალე  ·  აირჩიე  ·  " arrow="down" label="ადგილები — სად შეჭამ" />
         <div className="hero__inner container">
           <HeroTitle winner={spun?.landed && dish ? (spun.seat !== null ? (turn === -1 ? "სუფრა მზადაა" : `${names[spun.seat]} — ${dish.name}`) : dish.name) : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__stage hero9__stage" ref={stageRef}>
@@ -440,8 +434,9 @@ function App() {
             onReset={() => setPicks([])}
             onDone={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__controls">
-            <SituationChips active={activeSituation(filters, mood)} onPick={pickSituation} disabled={spinning} />
+            {/* v12: one glass "ფილტრი" card — the filter summary first, the situation chips under it */}
             <FilterTokens filters={filters} place={place?.label ?? null} radius={radius} onOpen={() => setSheetOpen(true)} onChange={onFilters} />
+            <SituationChips active={activeSituation(filters, mood)} onPick={pickSituation} disabled={spinning} />
             {/* the count re-mounts on change, so it visibly "ticks" (the live region itself stays) */}
             <p className="hero__status" aria-live="polite"><span key={matching} className="count11">{status}</span></p>
             <p className="time11">
@@ -530,9 +525,6 @@ function App() {
       <div className="chapter chapter--plain chapter--dots">
         <PersonaSection persona={persona} onStart={() => setQuizOpen(true)} onGallery={() => setGalleryOpen(true)} />
       {galleryOpen && <PersonaGallery current={prefs.persona} onClose={() => setGalleryOpen(false)} onStart={() => { setGalleryOpen(false); setQuizOpen(true); }} onDish={(slug) => { setGalleryOpen(false); openDish(slug); }} />}
-      </div>
-      <div className="chapter chapter--plain chapter--ink">
-        <DishGuess onDish={openDish} />
       </div>
       <div className="chapter chapter--plain chapter--paper">
         <JoinCritics />

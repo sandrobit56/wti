@@ -2,8 +2,10 @@
  * File:        components/FilterTokens.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v2.0 — Sandro's frame 277:2: a column of compact pills beside the wheel. City + a
+ * Date:        2026-12-15
+ * Version:     v2.1 — v12 (Figma 349:2396): a "ფილტრი" head (icon + title, opens the sheet, shows +N extra
+ *              filters) over a tinted box of four rows — icon first, then the label; taste and diet get
+ *              their own icons (public/icons/taste|diet.svg). v2.0 — Sandro's frame 277:2: a column of compact pills beside the wheel. City + a
  *              round filters button on the first row; an active filter turns blush and gets its own
  *              × that clears just that filter. Icons are Figma's (public/icons/location|money|cancel).
  *              v1.0 — the filters as a row of stickers under the wheel.
@@ -34,15 +36,15 @@ export function FilterTokens({ filters: f, place, radius, onOpen, onChange }: Pr
   const [diet, dietOn] = summary(f.diet, DIET_LABEL, "დიეტა");
   const rest: Token[] = [
     { key: "price", label: f.priceMax === 3 ? "ბიუჯეტი" : `≤${f.priceMax === 1 ? 15 : 35} ₾`, on: f.priceMax < 3, icon: "money", clear: { priceMax: 3 } },
-    { key: "taste", label: taste, on: tasteOn, clear: { tastes: [] } },
-    { key: "diet", label: diet, on: dietOn, clear: { diet: [] }, wide: true },
+    { key: "taste", label: taste, on: tasteOn, icon: "taste", clear: { tastes: [] } },
+    { key: "diet", label: diet, on: dietOn, icon: "diet", clear: { diet: [] }, wide: true },
   ];
 
   const pill = (t: Token) => (
     <span key={t.key} className={t.on ? "tok9 on" : "tok9"}>
       <button type="button" className="tok9__main" onClick={onOpen}>
-        <span>{t.label}</span>
         {t.icon && <Image src={`/icons/${t.icon}.svg`} alt="" width={24} height={24} />}
+        <span>{t.label}</span>
       </button>
       {t.on && t.clear && (
         <button type="button" className="tok9__x" onClick={() => onChange({ ...f, ...t.clear })} aria-label={`მოხსენი: ${t.label}`}>
@@ -55,20 +57,22 @@ export function FilterTokens({ filters: f, place, radius, onOpen, onChange }: Pr
 
   return (
     <div className="tokens tokens9" role="group" aria-label="ფილტრები">
-      <div className="tokens9__row">
-        <span className={place ? "tok9 on" : "tok9"}>
-          <button type="button" className="tok9__main" onClick={onOpen}>
-            <span>{place ? `${place} · ${radius} კმ` : "თბილისი"}</span>
-            <Image src="/icons/location.svg" alt="" width={24} height={24} />
-          </button>
-        </span>
-        <button type="button" className={more ? "tok9 tok9--more on" : "tok9 tok9--more"} onClick={onOpen}
-          aria-label={`ყველა ფილტრი${more ? `, ${more} არჩეული` : ""}`}>
-          <Image src="/icons/filters.svg" alt="" width={25} height={25} />
-          {more ? <b>+{more}</b> : null}
-        </button>
+      <button type="button" className="filter12__head" onClick={onOpen} aria-label={`ყველა ფილტრი${more ? `, ${more} არჩეული` : ""}`}>
+        <Image src="/icons/filters.svg" alt="" width={24} height={24} />
+        <span>ფილტრი</span>
+        {more ? <b>+{more}</b> : null}
+      </button>
+      <div className="filter12__box">
+        <div className="tokens9__row">
+          <span className={place ? "tok9 on" : "tok9"}>
+            <button type="button" className="tok9__main" onClick={onOpen}>
+              <Image src="/icons/location.svg" alt="" width={24} height={24} />
+              <span>{place ? `${place} · ${radius} კმ` : "თბილისი"}</span>
+            </button>
+          </span>
+        </div>
+        {rest.map(pill)}
       </div>
-      {rest.map(pill)}
     </div>
   );
 }

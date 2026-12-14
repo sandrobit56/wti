@@ -3,8 +3,11 @@
  * File:        components/FigmaShaders.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v1.2 — Sandro's frame 277:2: "Light rays" ShaderEffect behind the wheel (HeroRays) and the
+ * Date:        2026-12-15
+ * Version:     v1.3 — v12 (Sandro's frame 334:1685): persona sky with the new cloud params (personaSky12),
+ *              the coral badges' soft white ring (badgeRing, "Concentric patterns" at 20%) and the footer's
+ *              rings (footerRings). Parameters copied verbatim from get_design_context.
+ *              v1.2 — Sandro's frame 277:2: "Light rays" ShaderEffect behind the wheel (HeroRays) and the
  *              persona sky ("Clouds" ShaderFill, 20%). Both are pure-GPU (no DOM children), so they need
  *              WebGPU only, not HTML-in-Canvas.
  *              v1.1 — no-WebGPU fallback: <html class="no-webgpu"> swaps in the same frames
@@ -21,6 +24,7 @@ import * as clouds from "@/lib/custom-effects/CodeComponentId_d56ec91cd4391861fc
 import * as water from "@/lib/custom-effects/CodeComponentId_40f03f78407c1c973fc891fbca9ff3d0387485e6_8370";
 import * as paper from "@/lib/custom-effects/CodeComponentId_958fe881d756f1ed00b026088be0edf83e0d6a97_8347";
 import * as rays from "@/lib/custom-effects/CodeComponentId_ef36259fe6234eefc467a13193e7fb6ffc6f04e7_8354";
+import * as rings from "@/lib/custom-effects/CodeComponentId_c2b302fbdfce8a1ec92a5a80b10a5916ab506ed7_8343";
 
 /** hero sky: "Clouds" shader at 20% under a 66% pink veil (Figma node 174:189) */
 const HERO_CLOUDS: Shader = {
@@ -68,7 +72,32 @@ const PERSONA_SKY: Shader = {
     evolution: 0,
   },
 };
-const SHADERS = { heroClouds: HERO_CLOUDS, section2Water: SECTION2_WATER, personaPaper: PERSONA_PAPER, plateCaustic: PLATE_CAUSTIC, personaSky: PERSONA_SKY } as const;
+/** v12 Figma 334:1739 — persona stage: "Clouds", pink on cream. */
+const PERSONA_SKY12: Shader = {
+  setup: clouds.setup, render: clouds.render, manifest: clouds.manifest,
+  params: {
+    warpScale: 0, globalTransform: { x: 50, y: 50, radius: 50.3724250793457, angle: 26.010944366455078 }, coverage: 0, warpAmount: 0, globalDetail: 58,
+    cloudColor: { r: 0.9895245432853699, g: 0.8986590504646301, b: 0.907751202583313, a: 1 }, stretch: 0, shadingVariation: 100, density: 23,
+    cloudShadowColor: { r: 1, g: 0.527982234954834, b: 0.7264443635940552, a: 1 }, brightness: 42,
+    skyColor: { stops: [
+      { position: 0, color: { r: 1, g: 0.8752400875091553, b: 0.8696627020835876, a: 1 } },
+      { position: 0.5288461446762085, color: { r: 1, g: 0.9803921580314636, b: 0.9490196108818054, a: 1 } },
+    ] },
+    evolution: 0,
+  },
+};
+/** v12 Figma 356:2893 — one soft white ring on the coral badges (shown at 20% via CSS opacity). */
+const BADGE_RING: Shader = {
+  setup: rings.setup, render: rings.render, manifest: rings.manifest,
+  params: { falloff: 2.299999952316284, inverseFalloff: false, ringCount: 1, offset: 0.44999998807907104, shape: 1, transform: { x: 50, y: 50, radius: 249.86138916015625, angle: 19.250383377075195 }, color: { r: 1, g: 1, b: 1, a: 1 } },
+};
+/** v12 Figma 334:1771 — the footer's fine white rings over its cream→blush gradient. */
+const FOOTER_RINGS: Shader = {
+  setup: rings.setup, render: rings.render, manifest: rings.manifest,
+  params: { falloff: 5, inverseFalloff: false, ringCount: 30, offset: 1, shape: 1, transform: { x: 25.346874237060547, y: 81.25149536132812, radius: 250, angle: 60.06239700317383 }, color: { r: 1, g: 1, b: 1, a: 1 } },
+};
+const SHADERS = { heroClouds: HERO_CLOUDS, section2Water: SECTION2_WATER, personaPaper: PERSONA_PAPER, plateCaustic: PLATE_CAUSTIC, personaSky: PERSONA_SKY,
+  personaSky12: PERSONA_SKY12, badgeRing: BADGE_RING, footerRings: FOOTER_RINGS } as const;
 
 /** Figma 289:580 "agel effect" — animated light rays fanning out from behind the wheel. */
 const HERO_RAYS: Shader[] = [{

@@ -3,8 +3,9 @@
  * File:        components/JoinCritics.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-12
- * Version:     v2.7 — v11 editorial: the question in normal case like every other title (one case
+ * Date:        2026-12-15
+ * Version:     v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width
+ *              pink rows, and the coral badge (Figma 356:2849) is the one "გახდი კრიტიკოსი" action. v2.7 — v11 editorial: the question in normal case like every other title (one case
  *              site-wide); Mtavruli dropped. v2.6 — Figma 277:2: the question in Mtavruli capitals (lib/mtavruli), 55px ExtraBold.
  *              v2.5 — network failure no longer leaves the form stuck on "sending"; server codes are
  *              never shown raw; one thank-you for new and already-listed e-mails. v2.4 — the sign-up form opens in a pop-up (Sheet) instead of growing the section. v2.3 — step descriptions removed (icon + name only); the whole block is centred. v2.2 — Figma 211:8: the question is the headline (BPG, coral), serif line, one CTA;
@@ -24,8 +25,12 @@ import Image from "next/image";
 import { Lines } from "./Lines";
 import { Sticker9 } from "./Stickers9";
 import { Sheet } from "./Sheet";
+import { Badge12 } from "./Badge12";
 
 const JOIN_Q = "ჭამ, აკვირდები, გული გწყდება ცუდ ხინკალზე";
+
+/** Mkhedruli → Mtavruli (U+10D0–10FA → U+1C90–1CBA). CSS text-transform leaves Georgian alone, so it's done here. */
+const mtavruli = (t: string) => t.replace(/[\u10D0-\u10FA]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x0BC0));
 
 type Status = { kind: "closed" } | { kind: "open"; error: string | null; field: string | null } | { kind: "sending" } | { kind: "done" } | { kind: "down" };
 
@@ -66,13 +71,14 @@ export function JoinCritics() {
         <div className="join9__side">
           {/* Figma 281:30: Mtavruli capitals. Browsers leave Georgian alone under text-transform, so convert in code;
               the plain sentence stays the accessible name. */}
-          <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{JOIN_Q}<em>?</em></span></h2>
+          <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
           <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
-          {status.kind === "done"
-            ? <p className="join__done join9__cta" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>
-            : <button className="btn9 join9__cta" onClick={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }}>გახდი კრიტიკოსი</button>}
+          {status.kind === "done" && <p className="join__done join9__cta" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>}
         </div>
         <div className="join9__body">
+          {/* Figma 356:2849: the badge sits on the step rows — the one way in to the form */}
+          {status.kind !== "done" && <Badge12 className="join12__badge" words="გახდი კრიტიკოსი  ·  " arrow="right" label="გახდი კრიტიკოსი"
+            onClick={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />}
           <ol className="rows9x">
             <li><Sticker9 kind="join" /><b>შემოგვიერთდი</b></li>
             <li><Sticker9 kind="taste" /><b>გასინჯე</b></li>
