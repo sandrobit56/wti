@@ -77,7 +77,7 @@ export function JoinCritics() {
         </div>
         <div className="join9__body">
           {/* Figma 356:2849: the badge sits on the step rows — the one way in to the form */}
-          {status.kind !== "done" && <Badge12 className="join12__badge" words="გახდი კრიტიკოსი  ·  " arrow="right" label="გახდი კრიტიკოსი"
+          {status.kind !== "done" && <Badge12 className="join12__badge" words="გახდი კრიტიკოსი" arrow="right" label="გახდი კრიტიკოსი"
             onClick={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />}
           <ol className="rows9x">
             <li><Sticker9 kind="join" /><b>შემოგვიერთდი</b></li>

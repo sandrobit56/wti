@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-15
- * Version:     v2.1 — v12 (Figma 349:2396): a "ფილტრი" head (icon + title, opens the sheet, shows +N extra
+ * Version:     v2.2 — head in Mtavruli like Figma. v2.1 — v12 (Figma 349:2396): a "ფილტრი" head (icon + title, opens the sheet, shows +N extra
  *              filters) over a tinted box of four rows — icon first, then the label; taste and diet get
  *              their own icons (public/icons/taste|diet.svg). v2.0 — Sandro's frame 277:2: a column of compact pills beside the wheel. City + a
  *              round filters button on the first row; an active filter turns blush and gets its own
@@ -59,7 +59,7 @@ export function FilterTokens({ filters: f, place, radius, onOpen, onChange }: Pr
     <div className="tokens tokens9" role="group" aria-label="ფილტრები">
       <button type="button" className="filter12__head" onClick={onOpen} aria-label={`ყველა ფილტრი${more ? `, ${more} არჩეული` : ""}`}>
         <Image src="/icons/filters.svg" alt="" width={24} height={24} />
-        <span>ფილტრი</span>
+        <span>ᲤᲘᲚᲢᲠᲘ</span>   {/* Figma 349:2399: Mtavruli; the button's aria-label carries the readable word */}
         {more ? <b>+{more}</b> : null}
       </button>
       <div className="filter12__box">

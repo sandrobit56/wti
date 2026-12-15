@@ -2,8 +2,8 @@
  * File:        lib/situations.test.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-13
- * Version:     v1.0
+ * Date:        2026-12-15
+ * Version:     v1.1 — follows the three v12 chips. v1.0
  * Description: Situation chips: every chip leaves a full wheel, the active chip is detected only
  *   while the filters are exactly what it set, and the spin logic's anyTime switch.
  */
@@ -34,14 +34,14 @@ test("the chip is lit exactly while its filters are untouched", () => {
     const a = applySituation(s);
     assert.equal(activeSituation(a.filters, a.mood), s.id);
   }
-  const payday = applySituation(SITUATIONS.find((s) => s.id === "payday")!);
-  assert.equal(activeSituation({ ...payday.filters, diet: ["vegan"] }, payday.mood), null);
+  const light = applySituation(SITUATIONS.find((s) => s.id === "light")!);
+  assert.equal(activeSituation({ ...light.filters, diet: ["vegan"] }, light.mood), null);
   assert.equal(activeSituation(DEFAULT_FILTERS, null), null);
 });
 
 test("order of chosen groups does not matter", () => {
-  const hang = applySituation(SITUATIONS.find((s) => s.id === "hangover")!);
-  assert.equal(activeSituation({ ...hang.filters, categories: [...hang.filters.categories].reverse() }, hang.mood), "hangover");
+  const quick = applySituation(SITUATIONS.find((s) => s.id === "quick")!);
+  assert.equal(activeSituation({ ...quick.filters, tastes: [...quick.filters.tastes].reverse() }, quick.mood), "quick");
 });
 
 test("anyTime switches the time-of-day weighting off", () => {

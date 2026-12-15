@@ -2,8 +2,8 @@
  * File:        components/ResultModal.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-13
- * Version:     v3.4 — Credit exported (the daily riddle reuses it); v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
+ * Date:        2026-12-15
+ * Version:     v3.5 — v12 (Figma 359:1150): name + "შეინახე" share one row, the "დღეს ჭამ" eyebrow is gone; v3.4 — Credit exported; v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;
  *              v2.1 — live Google map + on-tap Google Places nearby;
  *              v2.0 — 4–5 real versions of the dish (photo + credit, description,
@@ -112,9 +112,11 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           ) : (
             <Image src={`/icons/${dish.icon}.svg`} alt="" width={88} height={88} />
           )}
-          <p className="caps">დღეს ჭამ</p>
-          <h2 id="modal-title" className="modal__name">{dish.name}</h2>
-          <FavButton kind="dish" id={dish.slug} name={dish.name} />
+          {/* Figma 359:1231: the name on the left, "შეინახე" on the right of the same row */}
+          <div className="modal__titlerow">
+            <h2 id="modal-title" className="modal__name">{dish.name}</h2>
+            <FavButton kind="dish" id={dish.slug} name={dish.name} />
+          </div>
           <p className="modal__meta">
             სავარაუდოდ {dish.priceGel[0]}–{dish.priceGel[1]} ₾ · {"₾".repeat(priceBand(dish))} · {dish.cuisine}
             {dish.spicy ? " · ცხარე" : ""}{dietLabel(dish)}

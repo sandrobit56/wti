@@ -2,8 +2,8 @@
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ * Date:        2026-12-15
+ * Version:     v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
  *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
@@ -147,7 +147,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
           {!dish ? (
             <>
               <p className="paths9__hint">ბორბალი ჯერ არ დაგიტრიალებია. ჯერ კერძი ამოიღე, მერე აქ გაჩვენებ, სად შეჭამ.</p>
-              <button className="btn9" onClick={onSpin}>დაატრიალე ბორბალი ↑</button>
+              <button className="btn9" onClick={onSpin}>დაატრიალე ბორბალი</button>
             </>
           ) : (
             <>

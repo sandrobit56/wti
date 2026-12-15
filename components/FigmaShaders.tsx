@@ -4,7 +4,9 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-15
- * Version:     v1.3 — v12 (Sandro's frame 334:1685): persona sky with the new cloud params (personaSky12),
+ * Version:     v1.5 — WebGPU counts only with a real adapter (requestAdapter), so fallbacks show where
+ *              the shader cannot draw. v1.4 — FigmaFill9 marks data-gpu="on|off" so CSS can show a still fallback without WebGPU.
+ *              v1.3 — v12 (Sandro's frame 334:1685): persona sky with the new cloud params (personaSky12),
  *              the coral badges' soft white ring (badgeRing, "Concentric patterns" at 20%) and the footer's
  *              rings (footerRings). Parameters copied verbatim from get_design_context.
  *              v1.2 — Sandro's frame 277:2: "Light rays" ShaderEffect behind the wheel (HeroRays) and the
@@ -18,7 +20,7 @@
  *              WebGPU only. Without it we never mount the shader; app/v8.css then paints the
  *              Figma-rendered still of the same layer instead.
  */
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { ShaderEffect, ShaderFill, type Shader } from "@figma/expressive-components";
 import * as clouds from "@/lib/custom-effects/CodeComponentId_d56ec91cd4391861fc67e6ba0236e8768d38a728_8340";
 import * as water from "@/lib/custom-effects/CodeComponentId_40f03f78407c1c973fc891fbca9ff3d0387485e6_8370";
@@ -110,12 +112,27 @@ const HERO_RAYS: Shader[] = [{
   },
 }];
 
-const noop = () => () => {};
 /** false on the server and in browsers without WebGPU */
+/**
+ * WebGPU is usable only when an adapter comes back: `navigator.gpu` alone is not enough (headless
+ * Chromium and GPU-blocklisted devices have the object but no adapter, and the shader then draws
+ * nothing). One probe per page; every shader subscribes to its answer.
+ */
+type GpuNavigator = Navigator & { gpu?: { requestAdapter(): Promise<unknown> } };
+let gpuOk: boolean | null = null;
+let probing = false;
+const gpuSubs = new Set<() => void>();
+function probeGpu() {
+  if (gpuOk !== null || probing) return;
+  const gpu = (navigator as GpuNavigator).gpu;
+  const settle = (ok: boolean) => { gpuOk = ok; document.documentElement.classList.toggle("no-webgpu", !ok); gpuSubs.forEach((f) => f()); };
+  if (!gpu) { settle(false); return; }
+  probing = true;
+  gpu.requestAdapter().then((a) => settle(!!a), () => settle(false));
+}
+function subscribeGpu(cb: () => void) { gpuSubs.add(cb); probeGpu(); return () => { gpuSubs.delete(cb); }; }
 function useWebGPU(): boolean {
-  const has = useSyncExternalStore(noop, () => "gpu" in navigator, () => false);
-  useEffect(() => { document.documentElement.classList.toggle("no-webgpu", !("gpu" in navigator)); }, []);
-  return has;
+  return useSyncExternalStore(subscribeGpu, () => gpuOk === true, () => false);
 }
 
 export function FigmaFill({ name, className }: { name: keyof typeof SHADERS; className: string }) {
@@ -130,11 +147,12 @@ export function FigmaFill({ name, className }: { name: keyof typeof SHADERS; cla
  */
 export function HeroRays() {
   const gpu = useWebGPU();
-  return <div className="fx9 hero9__rays" aria-hidden="true">{gpu && <ShaderEffect className="fx9__canvas" shaders={HERO_RAYS} />}</div>;
+  return <div className="fx9 hero9__rays" data-gpu={gpu ? "on" : "off"} aria-hidden="true">{gpu && <ShaderEffect className="fx9__canvas" shaders={HERO_RAYS} />}</div>;
 }
 
 /** Same as FigmaFill but with its own class names, so the old ".hero .fx / .chapter--plain .fx" hiding rules don't reach it. */
 export function FigmaFill9({ name, className }: { name: keyof typeof SHADERS; className: string }) {
   const gpu = useWebGPU();
-  return <div className={`fx9 ${className}`} aria-hidden="true">{gpu && <ShaderFill className="fx9__canvas" shader={SHADERS[name]} />}</div>;
+  // data-gpu lets CSS draw a still fallback only where the shader cannot run (no WebGPU)
+  return <div className={`fx9 ${className}`} data-gpu={gpu ? "on" : "off"} aria-hidden="true">{gpu && <ShaderFill className="fx9__canvas" shader={SHADERS[name]} />}</div>;
 }

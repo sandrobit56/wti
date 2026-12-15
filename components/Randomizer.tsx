@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-15
- * Version:     v4.4 — v12: daily riddle game removed; coral Badge12 replaces the outline badge and the hero
+ * Version:     v4.5 — v12 details: the time-of-day line and its "ნებისმიერი დრო" switch are gone from the
+ *              card (time still weights the wheel quietly); the "N კერძი ერგება" line closes the card. v4.4 — v12: daily riddle game removed; coral Badge12 replaces the outline badge and the hero
  *              hairline; filter summary sits above the situation chips (one "ფილტრი" card). v4.3 situation chips (one tap = several filters), the time of day shown and switchable,
  *              "არ მიყვარს" dishes visible under the wheel, the wheel visibly reshuffles when filters
  *              change; the daily dish riddle replaces the Supra Flyer game. v4.2 v11 editorial: hero hairline + turning badge; v4.1 deep links (/#game from another page) land on their section; v4.0 v12a accounts — wins/skips/nevers and the quiz sync to the account (only with consent),
@@ -23,11 +24,11 @@
 import { STORAGE_PREFIX } from "./ClearData";
 import { DEFAULT_FILTERS } from "@/lib/spin.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DISHES, type Dish, type MealTime } from "@/lib/catalog.ts";
+import { DISHES, type Dish } from "@/lib/catalog.ts";
 import type { RadiusKm } from "@/lib/places.ts";
 import { PERSONAS } from "@/lib/personas.ts";
 import { applyQuiz, scoreQuiz } from "@/lib/quiz.ts";
-import { NO_PREFS, normalizeFilters, SpinError, displayName, explain, mealTimeAt, pickVariants, seeded, spin, targetRotation, type Filters, type Mood, type Prefs, type SpinContext, type Win } from "@/lib/spin.ts";
+import { NO_PREFS, normalizeFilters, SpinError, displayName, explain, pickVariants, seeded, spin, targetRotation, type Filters, type Mood, type Prefs, type SpinContext, type Win } from "@/lib/spin.ts";
 import { FilterPanel, MY_LOCATION, type Place } from "./FilterPanel";
 import { coarse } from "@/lib/security.ts";
 import { Paths } from "./Paths";
@@ -91,13 +92,6 @@ function prefsFrom(answers: string[] | null | undefined): Prefs {
   if (!answers) return NO_PREFS;
   try { return applyQuiz(scoreQuiz(answers)).prefs; } catch { return NO_PREFS; }
 }
-/** What the time-of-day weighting is doing right now, in words. */
-const TIME_LINE: Record<MealTime, string> = {
-  "საუზმე": "დილაა: საუზმე წინაა",
-  "სადილი": "სადილის დროა: სადილი წინაა",
-  "ვახშამი": "საღამოა: ვახშამი წინაა",
-  "ღამე": "ღამეა: ღამის კერძები წინაა",
-};
 const nameOf = (slug: string) => DISHES.find((d) => d.slug === slug)?.name ?? slug;
 const placeKey = (p: Place | null, r: RadiusKm) => (p ? `${p.center.lat},${p.center.lng},${r}` : null);
 
@@ -141,7 +135,6 @@ function App() {
   const [never, setNever] = useState<string[]>(init.never ?? []);
   const [history, setHistory] = useState<Win[]>(init.history ?? []);
   const [mood, setMood] = useState<Mood | null>(null);
-  const [anyTime, setAnyTime] = useState(false);   // "ნებისმიერი დრო": time of day off (not saved)
   // group mode: the people at the table (left panel). 1 name = just you. Kept in this browser only.
   const [names, setNamesState] = useState<string[]>(["შენ"]);
   useEffect(() => {
@@ -193,17 +186,17 @@ function App() {
   const available = useMemo(() => (current && "counts" in current ? new Set(Object.keys(current.counts)) : null), [current]);
 
   const shareCount = names.length > 1 && mode === "shared" ? names.length : 1;   // only a shared dish must be shareable
-  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: shareCount, anyTime });
+  const ctx = (random: boolean): SpinContext => ({ filters, now: new Date(), excluded, random, available, prefs, mood, history, group: shareCount });
 
   // Live preview: recomputed on every filter / place / radius change.
   const preview = useMemo(() => {
     try {
-      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: shareCount, anyTime }, seeded(seed)), error: null };
+      return { result: spin(DISHES, { filters, now: init.now, excluded, random: false, available, prefs, mood, history, group: shareCount }, seeded(seed)), error: null };
     } catch (e) {
       if (!(e instanceof SpinError)) throw e;
       return { result: null, error: e.matching };
     }
-  }, [filters, excluded, available, seed, init.now, prefs, mood, history, shareCount, anyTime]);
+  }, [filters, excluded, available, seed, init.now, prefs, mood, history, shareCount]);
 
   // Any input change drops the last result and reshuffles the preview.
   /** The ribbon game hands over the last dish the mascot ate — open it like a wheel result. */
@@ -387,11 +380,13 @@ function App() {
   const spinning = Boolean(spun && !spun.landed);
   const matching = preview.result?.matching ?? preview.error ?? 0;
 
+  const touched = mood !== null || place !== null || never.length > 0 || JSON.stringify(normalizeFilters(filters)) !== JSON.stringify(normalizeFilters(DEFAULT_FILTERS));
   const status = (() => {
     if (current && "error" in current) return `ადგილები ვერ ჩაიტვირთა (${current.error}) — ბორბალი მთელ თბილისს იყენებს.`;
     if (loadingCounts) return "ვამოწმებ, რა არის ახლოს…";
-    const where = place ? `${place.label}, ${radius} კმ${current && "venuesInRadius" in current ? ` · ${current.venuesInRadius} ადგილი` : ""}` : "მთელი თბილისი";
-    return `${matching} კერძი ერგება · ${where}${persona ? ` · ${persona.name}` : ""}`;
+    // v12: the place is already in the "ფილტრი" box — the line only counts (and venues, when a place is set)
+    const venues = place && current && "venuesInRadius" in current ? ` · ${current.venuesInRadius} ადგილი` : "";
+    return `${matching} კერძი ერგება${venues}`;
   })();
 
   const panel = () => (
@@ -412,7 +407,7 @@ function App() {
         <div className="hero9__clouds hero9__clouds--r" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
         <Image className="hero9__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} priority sizes="(max-width: 760px) 40vw, 391px" />
         {/* v12 (Figma 356:2893): the coral badge, bottom-left, leads on to the places */}
-        <Badge12 className="hero12__badge" href="#paths" words="შეჭამე  ·  დაატრიალე  ·  აირჩიე  ·  " arrow="down" label="ადგილები — სად შეჭამ" />
+        <Badge12 className="hero12__badge" href="#paths" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" label="ადგილები — სად შეჭამ" />
         <div className="hero__inner container">
           <HeroTitle winner={spun?.landed && dish ? (spun.seat !== null ? (turn === -1 ? "სუფრა მზადაა" : `${names[spun.seat]} — ${dish.name}`) : dish.name) : null} onOpen={() => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })} />
           <div className="hero__stage hero9__stage" ref={stageRef}>
@@ -438,12 +433,8 @@ function App() {
             <FilterTokens filters={filters} place={place?.label ?? null} radius={radius} onOpen={() => setSheetOpen(true)} onChange={onFilters} />
             <SituationChips active={activeSituation(filters, mood)} onPick={pickSituation} disabled={spinning} />
             {/* the count re-mounts on change, so it visibly "ticks" (the live region itself stays) */}
-            <p className="hero__status" aria-live="polite"><span key={matching} className="count11">{status}</span></p>
-            <p className="time11">
-              {anyTime ? "დრო არ ითვლება" : TIME_LINE[mealTimeAt(init.now)]}
-              {" · "}
-              <button type="button" className="link" onClick={() => { setAnyTime((a) => !a); changed(); }}>{anyTime ? "გაითვალისწინე დრო" : "ნებისმიერი დრო"}</button>
-            </p>
+            {/* Figma: the count shows once something is chosen; before that it is only read out (live region stays) */}
+            <p className={touched ? "hero__status" : "hero__status sr-only"} aria-live="polite"><span key={matching} className="count11">{status}</span></p>
             {never.length > 0 && (
               <div className="never11" role="group" aria-label="არ მიყვარს — ბორბალზე არ ჩნდება">
                 <span>არ მიყვარს:</span>

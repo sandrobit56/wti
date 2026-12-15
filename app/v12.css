@@ -3,7 +3,9 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-15
- * Version:     v12.0 — Sandro's unified visual style: desktop frame 334:1685, mobile 358:830, states 359:948
+ * Version:     v12.1 — detail pass against Figma (section heights, wheel 520, filter card, persona/critics/
+ *              paths geometry, phone layout, dialogs, account + privacy pages, still fallbacks without WebGPU).
+ *              v12.0 — Sandro's unified visual style: desktop frame 334:1685, mobile 358:830, states 359:948
  * Description: The v12 skin, loaded after v11. Warm ink (#3b3731) headlines on a blush page, a light
  *   header with a full-height coral profile block, the glass "ფილტრი" card, coral round badges, cloud
  *   persona stage, pink step rows and a one-row footer. Values come from get_design_context.
@@ -30,8 +32,11 @@ html, html body { background: #fdf7f8 !important; }
 html body .paths9.sect { background: linear-gradient(180deg, #fdf7f8 0%, #fff 45%, #f9e3e7 100%) !important; }
 
 /* ── buttons: coral fill / white with coral line ──────────────────────────────────────────── */
-html body .btn9 { background: var(--coral12) !important; border: 1px solid var(--ink11) !important; color: var(--paper11) !important; }
-html body .btn9.btn9--light { background: var(--paper11) !important; border-color: var(--coral12) !important; color: var(--coral12) !important; }
+/* Figma uses two coral shades: #ff3d5e for the page's own calls to action (paths 334:1736, persona 334:1745),
+   #d92f4c (ink) inside popups and after a pick (359:1150, 361:1375) — v11's rule already gives the latter */
+html body :is(#paths .paths9__how > .btn9, .persona12__btns .btn9):not(.btn9--light) { background: var(--coral12) !important; border: 1px solid var(--ink11) !important; color: var(--paper11) !important; }
+html body :is(#paths .paths9__how > .btn9, .persona12__btns .btn9):not(.btn9--light):hover { background: #f2304f !important; }
+html body .persona12__btns .btn9.btn9--light { background: var(--paper11) !important; border: 1px solid var(--coral12) !important; color: var(--coral12) !important; }
 
 /* ── header (Figma 349:2473) ───────────────────────────────────────────────────────────────── */
 html body .header9 { top: 0 !important; left: 0 !important; translate: none !important; width: 100% !important; }
@@ -39,10 +44,12 @@ html body .header9 .header9__pill { position: relative; height: var(--hh12) !imp
   background: var(--head12) !important; box-shadow: none !important; border: 0 !important; border-image: none !important; justify-content: flex-start !important; }
 html body .header9 .header9__pill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--line12a), var(--line12b)); }
 html body .header9__logo img { width: 56px !important; height: auto !important; }
-html body .header9 .header9__nav { margin: 0 43px 0 auto !important; gap: 43px !important; }
+html body .header9 .header9__nav { margin: 0 157px 0 auto !important; gap: 43px !important; }
+@media (max-width: 1279px) { html body .header9 .header9__nav { margin-right: 48px !important; } }
 html body .header9 .header9__nav a { color: var(--ink11) !important; font: 500 15px/1.2 var(--font) !important; text-decoration: none !important; }
-html body .header9 .header9__nav a.on { text-decoration: underline !important; text-decoration-thickness: 10% !important; text-underline-offset: 44% !important; }
-html body .header9 .header9__me { align-self: stretch; width: 126px !important; height: auto !important; margin: 0 !important; border-radius: 0 !important;
+html body .header9 .header9__nav a::after { display: none !important; }
+html body .header9 .header9__nav a.on { text-decoration: underline !important; text-decoration-thickness: 1.5px !important; text-underline-offset: 6px !important; }
+html body .header9 .header9__me { align-self: stretch; width: 126px !important; height: auto !important; margin: 0 0 0 auto !important; border-radius: 0 !important;
   background: var(--ink11) !important; display: grid !important; place-items: center; }
 html body .header9 .header9__me img { filter: brightness(0) invert(1); width: 24px !important; height: 24px !important; }
 html body .header9 .header9__me:hover { background: #c22541 !important; }
@@ -53,8 +60,16 @@ html body .header9 .header9__me:hover { background: #c22541 !important; }
 }
 
 /* ── tab bar (phone): four tabs, light surface ─────────────────────────────────────────────── */
-html body .tabbar.tabbar { grid-template-columns: repeat(4, 1fr) !important; background: var(--head12) !important; border-top: 1px solid var(--line12a) !important; }
-html body .tabbar a { color: var(--ink11) !important; }
+/* tab bar (Figma 358:953) — phones/tablets only (<1024): 6px/4px inset, the active tab on a blush tile, 10.5px bold labels */
+@media (max-width: 1023px) {
+html body .tabbar.tabbar { display: grid !important; grid-template-columns: repeat(4, 1fr) !important; gap: 0 !important; padding: 6px 4px calc(6px + env(safe-area-inset-bottom)) !important;
+  background: var(--head12) !important; border: 0 !important; border-top: 1px solid var(--line12a) !important; box-shadow: none !important; }
+html body .tabbar a { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px !important; padding: 6px 0 4px !important; border-radius: 9px;
+  color: var(--ink11) !important; font: 700 10.5px/normal var(--font) !important; text-decoration: none !important; }
+html body .tabbar a::before, html body .tabbar a::after { display: none !important; }
+html body .tabbar a.on { background: linear-gradient(180deg, #feebee, #fff0de) !important; }
+html body .tabbar .tabbar__ico svg, html body .tabbar .tabbar__ico img { width: 24px !important; height: 24px !important; }
+}
 
 /* ── hero (Figma 334:1687): glass filter card · wheel · table; coral badge, Hermes in clouds ─── */
 html body .hero.hero { background: radial-gradient(70% 50% at 40% 26%, #f4e4e7 0%, rgba(255, 255, 255, 0) 100%) !important; overflow-x: clip !important; overflow-y: visible !important; z-index: 2; }
@@ -65,6 +80,13 @@ html body .hero9__winner { display: flex !important; flex-direction: column; ali
 html body .hero9__winner .hero9__go { width: auto !important; height: 48px; padding: 0 28px !important; }
 html body .hero9__winner:empty { display: none !important; }
 
+/* wheel (Figma 339:70): rounded coral pointer, 140 hub with a cream ring, dark rim */
+html body .hero9__stage .wheel--paper::before { top: 7.37% !important; width: 6.29% !important; height: 4.84% !important; aspect-ratio: auto;
+  background: url("/icons/wheel-pointer.svg") center / 100% 100% no-repeat !important; clip-path: none !important; }
+html body .hero9__stage .wheel__hub { width: 22.65% !important; border: 4.7px solid #f4efe8 !important; box-sizing: border-box !important;
+  background: var(--ink11) !important; color: var(--paper11) !important; font: 900 17.7px/1 var(--font) !important; font-stretch: 100% !important; }
+html body .hero9__stage .wheel__label { font-size: min(var(--fs, 12.8px), 12.8px) !important; font-weight: 900 !important; font-stretch: 100% !important; fill: #4a1527 !important; letter-spacing: 0 !important; }
+
 /* filter card */
 html body .hero__controls.hero__controls { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 24px !important;
   padding: 16px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important; text-align: left !important;
@@ -72,7 +94,8 @@ html body .hero__controls.hero__controls { display: flex !important; flex-direct
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-sizing: border-box; }
 html body .hero__controls .tokens.tokens9 { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 16px !important; }
 html body .filter12__head { display: flex; align-items: center; gap: 4px; width: 100%; padding: 13px 8px; border: 0; border-bottom: 1px solid var(--ink11);
-  background: none; cursor: pointer; color: var(--ink11); font: 700 15px/1 var(--font); letter-spacing: .02em; }
+  background: none; cursor: pointer; color: var(--ink11); font: 500 15px/1 var(--font); letter-spacing: .04em; }
+html body .filter12__head img { width: 24px !important; height: 24px !important; }
 html body .filter12__head b { margin-left: auto; font: 700 13px/1 var(--font); background: var(--ink11); color: var(--paper11); border-radius: 999px; padding: 4px 8px; }
 html body .filter12__head:hover span { text-decoration: underline; }
 html body .filter12__box { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 4px; background: var(--tok12); }
@@ -82,33 +105,58 @@ html body .filter12__box .tok9 { display: flex !important; align-items: center; 
 html body .filter12__box .tok9__main { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px !important; flex: 1 1 auto; padding: 4px 0 !important;
   background: none !important; border: 0 !important; color: var(--ink11) !important; font: 400 15px/1.4 var(--font) !important; text-align: left; cursor: pointer; }
 html body .filter12__box .tok9.on .tok9__main span { font-weight: 700 !important; }
-html body .filter12__box .tok9__x { margin-left: auto; background: none !important; border: 0 !important; padding: 4px !important; }
-html body .hero__controls .sit11 { justify-content: flex-start !important; padding: 0 8px; margin: 0 !important; width: auto !important; max-width: none !important; }
-html body .hero__controls .sit11 > span:first-child { display: none; }
-html body .hero__controls :is(.hero__status, .time11, .never11) { text-align: left !important; justify-content: flex-start !important; margin: 0 !important; padding: 0 8px; }
-html body .hero__controls .hero__status { display: none; }
+html body .filter12__box .tok9__main img { width: 24px !important; height: 24px !important; flex: 0 0 24px; display: block !important; }
+html body .filter12__box .tok9__x { margin-left: 8px; margin-right: auto; background: none !important; border: 0 !important; padding: 4px !important; color: var(--ink11) !important; font: 400 15px/1 var(--font) !important; }
+/* chips: Figma 349:2407 — 40px tall, 8px side padding, wrap; 13px so they stay readable (Sandro, 2026-12-15) */
+html body .hero__controls .sit11 { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; gap: 6px !important; padding: 0 4px !important;
+  margin: 0 !important; width: auto !important; max-width: none !important; overflow: visible !important; }
+html body .hero__controls .sit11 > span:first-child { display: none !important; }
+html body .hero__controls .sit11 button { height: 40px !important; min-height: 0 !important; padding: 0 12px !important; border: 1px solid var(--ink11) !important; border-radius: 999px !important;
+  background: none !important; color: var(--ink11) !important; font: 700 13px/1 var(--font) !important; flex: 0 0 auto !important; padding: 0 7px !important; }
+html body .hero__controls .sit11 button[aria-pressed="true"], html body .hero__controls .sit11 button.on { background: var(--ink11) !important; color: var(--paper11) !important; }
+html body .hero__controls :is(.hero__status, .never11) { text-align: left !important; justify-content: flex-start !important; margin: 0 !important; padding: 0 8px !important; }
+html body .hero__controls .hero__status:not(.sr-only) { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip: auto !important; display: block !important; font: 400 15px/1.4 var(--font) !important; color: var(--ink11) !important; }
+html body .hero__controls .never11 { display: flex !important; flex-wrap: wrap; align-items: center; gap: 8px !important; font: 400 15px/1.4 var(--font) !important; color: var(--ink11) !important; }
+
+/* table (Figma 334:1693): coral head line, one row with a hairline under it, link, one-line hint */
+html body .table9p { display: flex !important; flex-direction: column; gap: 10px !important; overflow: visible !important; max-height: none !important; }
+html body .table9p__head { border-bottom: 1px solid var(--ink11) !important; padding: 0 0 8px !important; margin: 0 !important; }
+html body .table9p__list { margin: 0 !important; padding: 0 !important; }
+html body .table9p__row { border-top: 0 !important; border-bottom: 1px solid var(--rule11) !important; padding: 6px 0 !important; gap: 12px !important; min-height: 0 !important; }
+html body .table9p__ava { width: 32px !important; height: 32px !important; }
+html body .table9p__name { font: 700 15px/1 var(--font) !important; }
+html body .table9p__add { border: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; }
+html body .table9p__hint { margin: 0 !important; }
 
 /* coral badge (shared) */
 .badge12 { position: relative; display: grid; place-items: center; width: 168px; height: 168px; padding: 0; border: 1px solid var(--ink11); border-radius: 50%;
   background: var(--coral12); color: #fff; cursor: pointer; text-decoration: none; overflow: hidden; flex: 0 0 auto; }
 .badge12 .badge12__ring { inset: 0; border-radius: 50%; opacity: .2; overflow: hidden; }
-.badge12__words { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: visible; animation: badge11-turn 22s linear infinite; }
-.badge12__words text { font: 700 11.5px var(--font); fill: #fff; }
-.badge12__arrow { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, .18);
-  transition: translate .25s ease; }
+.badge12__words { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); overflow: visible; }
+.badge12__words text { font: 700 11.8px var(--font); fill: #fff; letter-spacing: 2.9px; }
+/* without WebGPU the ring shader can't run: a still lighter disc stands in for it (as rendered in Figma) */
+.badge12 .badge12__ring[data-gpu="off"] { position: absolute; opacity: 1; background: radial-gradient(circle closest-side, rgba(255, 255, 255, .2) 0 48.5%, transparent 49%); }
+.badge12__arrow { position: relative; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; transition: translate .25s ease; }
 .badge12__arrow--right svg { rotate: -90deg; }
+/* one phrase over the top (persona / critics badges): starts at ~8 o'clock like Figma 356:2899 */
+.badge12--phrase .badge12__words { rotate: -32deg; }
 .badge12:hover .badge12__arrow--down { translate: 0 4px; }
 .badge12:hover .badge12__arrow--right { translate: 4px 0; }
 .badge12:focus-visible { outline: 3px solid var(--text12); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .badge12__words { animation: none; } }
 
+/* no WebGPU (Safari, Firefox, most phones): a still render of Sandro's glow + rays (Figma export of
+   334:1687's "agel effect", 1527×1140 from (−62, −218) of the hero frame) instead of nothing */
+@media (min-width: 761px) {
+  html.no-webgpu body .hero.hero { background: url("/collage/hero-rays.webp") calc(50% - 18px) calc(var(--hh12) - 218px) / 1527px 1140px no-repeat, #fdf7f8 !important; }
+}
 @media (min-width: 1100px) {
   html body .hero.hero { min-height: calc(922px + var(--hh12)) !important; }
   html body .hero__inner.hero__inner { min-height: calc(922px + var(--hh12)) !important; padding: calc(var(--hh12) + 64px) 40px 120px !important;
     grid-template-columns: minmax(0, 1fr) 520px minmax(0, 1fr) !important; grid-template-rows: auto auto 1fr !important;
     grid-template-areas: "controls wheel table" "controls winner table" ". . ." !important; column-gap: 24px !important; }
   html body .hero { --D: 520px !important; }
-  html body .hero9__stage { grid-area: wheel !important; margin-top: 17px !important; }
+  /* the SVG keeps a 34-unit margin round the plate (viewBox 420, plate 352): a 620 stage puts the rim at 520 */
+  html body .hero9__stage.hero__stage { grid-area: wheel !important; width: 620px !important; max-width: none !important; margin: -33px -50px -50px !important; justify-self: center !important; }
   html body .hero9__winner { grid-area: winner !important; translate: none !important; align-self: start !important; margin-top: 20px !important; }
   html body .hero__controls.hero__controls { grid-area: controls !important; align-self: start !important; justify-self: start !important; width: 348px !important; margin: 0 !important; }
   html body .hero__inner > .table9p { grid-area: table !important; width: 280px !important; justify-self: end !important; }
@@ -122,15 +170,40 @@ html body .hero__controls .hero__status { display: none; }
 @media (min-width: 1100px) and (max-width: 1279px) {
   html body .hero__inner.hero__inner { grid-template-columns: minmax(0, 1fr) 460px minmax(0, 1fr) !important; }
   html body .hero { --D: 460px !important; }
+  html body .hero9__stage.hero__stage { width: 548px !important; margin: -29px -44px -44px !important; }
   html body .hero__controls.hero__controls, html body .hero__inner > .table9p { width: auto !important; }
 }
 @media (max-width: 1099px) {
   html body .hero .hero12__badge { display: none; }
   html body .hero__controls.hero__controls { width: min(100%, 560px) !important; margin: 24px auto 0 !important; }
 }
+/* phone hero (Figma 358:860, 390 wide): add-guest line at y12, wheel 326 at y51, the filter block from
+   y406 with 8px insets (title 51, two-column tokens, chips), soft rays behind the wheel, clouds at the bottom */
 @media (max-width: 760px) {
-  html body .hero__controls.hero__controls { width: 100% !important; padding: 0 !important; border: 0 !important; background: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; gap: 16px !important; }
+  html body .hero.hero { min-height: 0 !important; padding: 0 !important; }
+  html.no-webgpu body .hero.hero { background: url("/collage/hero-rays.webp") -125px calc(var(--hh12) - 91px) / 640px 478px no-repeat, #fdf7f8 !important; }
+  html body .hero__inner.hero__inner { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; min-height: 0 !important;
+    padding: calc(var(--hh12) + 12px) 0 69px !important; margin: 0 !important; max-width: none !important; width: 100% !important; }
+  html body .hero__inner > .table9p { order: 0; width: auto !important; margin: 0 8px !important; position: relative !important; inset: auto !important; transform: none !important; translate: none !important; z-index: 3; }
+  html body .hero__inner > .hero9__stage.hero__stage { order: 1; width: 389px !important; max-width: none !important; margin: -21px auto -3px !important; align-self: center; }
+  html body .hero__inner > .hero9__winner { order: 2; margin: 0 0 16px !important; }
+  html body .hero__inner > .hero__controls.hero__controls { order: 3; width: auto !important; margin: 0 !important; padding: 8px !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; gap: 24px !important; position: relative; z-index: 2; }
+  html body .hero__controls .tokens.tokens9 { gap: 16px !important; width: 100% !important; max-width: none !important; }
   html body .filter12__box { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 0; }
+  html body .hero__controls .sit11 { padding: 8px !important; flex-wrap: wrap !important; overflow: visible !important; margin: 0 !important; }
+  html body .hero .hero9__hermes { display: none !important; }
+  html body .hero.hero.hero .hero9__clouds--r { display: block !important; left: -54px !important; right: auto !important; top: calc(var(--hh12) + 511px) !important; bottom: auto !important;
+    width: 700px !important; height: 242px !important; opacity: 1 !important; z-index: 1; }
+  html body .hero.hero.hero .hero9__clouds--r img { width: 100% !important; height: 100% !important; object-fit: cover; }
+  /* one diner: just "+ დაამატე სტუმარი   1/5" over a coral line */
+  html body .hero__inner > .table9p--solo { align-self: flex-start; width: max-content !important; }
+  html body .table9p--solo { border-radius: 0 !important; display: flex !important; flex-direction: row !important; align-items: center; gap: 10px !important; width: max-content !important;
+    padding: 2px 0 9px !important; border: 0 !important; border-bottom: 1px solid var(--ink11) !important; }
+  html body .table9p--solo .table9p__head { order: 2; border: 0 !important; padding: 0 !important; }
+  html body .table9p--solo .table9p__head > b, html body .table9p--solo .table9p__list, html body .table9p--solo .table9p__hint { display: none !important; }
+  html body .table9p--solo .table9p__head > span { font: 500 15px/1.2 var(--font) !important; color: var(--ink11) !important; }
+  html body .table9p--solo .table9p__add { order: 1; width: auto !important; }
 }
 
 /* ── paths (Figma 334:1725): only the type changes ─────────────────────────────────────────── */
@@ -139,30 +212,91 @@ html body #paths :is(.paths9__hint, p.lead9) { color: var(--body12) !important; 
 html body .chapter.chapter--blush9 { background: transparent !important; }
 @media (max-width: 760px) { html body #paths h2.title9 { font-size: 40px !important; } }
 
+/* Figma 334:1725 / 361:1375 at ≥1280: copy 80px from the left at y160; rings, plate and the
+   თეფში/რუკა switch keep their place from the right edge (plate centre 460px in, 385px down). */
+@media (min-width: 1280px) {
+  html body .paths9.sect { position: relative; display: block !important; min-height: 929px !important; padding: 0 !important; overflow: hidden; }
+  html body .paths9__card.paths9__card { position: static !important; width: 100% !important; max-width: none !important; margin: 0 !important; padding: 160px 0 80px 80px !important;
+    display: block !important; box-sizing: border-box; }
+  html body .paths9__how { width: 480px !important; max-width: 480px !important; margin: 0 !important; display: flex !important; flex-direction: column; gap: 10px !important; }
+  html body #paths .paths9__how h2.title9 { margin: 0 !important; line-height: 1.02 !important; letter-spacing: -.5px !important; }
+  html body #paths .paths9__hint { width: 401px; margin: 14px 0 41px !important; }
+  html body #paths .paths9__how > .btn9 { align-self: flex-start; width: auto !important; height: 48px; padding: 0 28px !important; margin: 0 !important; }
+  html body .paths9__card > .lines9--anchored { position: absolute !important; left: auto !important; right: 0 !important; top: 85px !important; width: 1440px !important; height: 600px !important;
+    transform: none !important; }
+  html body .paths9__card > .dish9 { position: absolute !important; left: auto !important; right: 224px !important; top: 165px !important; width: 470px !important; height: 477px !important;
+    transform: none !important; }
+  html body .paths9__card > .mapbox9 { position: absolute !important; left: auto !important; right: 224px !important; top: 165px !important; width: 470px !important; transform: none !important; }
+  html body .paths9__card > .paths9__view { position: absolute !important; left: auto !important; right: 320px !important; top: 660px !important; translate: none !important; width: 280px !important; }
+  html body .paths9 > .paths9__courier { left: 362px !important; top: 667px !important; bottom: auto !important; width: 179px !important; rotate: -4deg; }
+  html body .paths9 > .paths9__clouds { position: absolute !important; left: -639px !important; top: 687px !important; bottom: auto !important; width: 1359px !important; height: 345px !important; transform: none !important; }
+  html body .paths9 > .paths9__clouds img { width: 100% !important; height: 100% !important; object-fit: fill; }
+}
+/* 761–1279 (no Figma frame): the phone's single column, centred — copy over a 470 plate */
+@media (min-width: 761px) and (max-width: 1279px) {
+  html body .paths9.sect { position: relative; display: block !important; padding: 0 !important; overflow: hidden; }
+  html body .paths9__card.paths9__card { display: flex !important; flex-direction: column !important; align-items: center; width: 100% !important; max-width: none !important;
+    margin: 0 !important; padding: 80px 32px 200px !important; box-sizing: border-box; gap: 0 !important; }
+  html body .paths9__how { width: 100% !important; max-width: 560px !important; display: flex !important; flex-direction: column; align-items: flex-start !important; gap: 0 !important; margin: 0 !important; text-align: left !important; }
+  html body #paths .paths9__how h2.title9 { margin: 0 !important; }
+  html body #paths .paths9__hint { margin: 24px 0 40px !important; }
+  html body #paths .paths9__how > .btn9 { align-self: flex-start !important; width: auto !important; padding: 0 28px !important; margin: 0 !important; }
+  html body .paths9__card > .lines9--anchored { display: none !important; }
+  html body .paths9__card > .dish9 { position: relative !important; width: 470px !important; height: auto !important; aspect-ratio: 470 / 477; margin: 72px auto 0 !important;
+    left: auto !important; top: auto !important; right: auto !important; transform: none !important; }
+  html body .paths9__card > .dish9::before { content: ""; position: absolute; left: -45px; top: -45px; width: 560px; height: 560px; border-radius: 50%; border: 1px solid rgba(217, 47, 76, .3); pointer-events: none; }
+  html body .paths9__card > :is(.mapbox9, .paths9__view) { position: relative !important; left: auto !important; top: auto !important; right: auto !important; translate: none !important; transform: none !important; margin: 16px auto 0 !important; }
+}
+/* plate (Figma 341:421): plain cream well until there is a dish; coral name tab with a flat bottom */
+html body .dish9 .dish9__rim { width: 100% !important; height: auto !important; }
+html body .dish9 .dish9__food { left: 13% !important; top: 13% !important; width: 74% !important; height: auto !important; aspect-ratio: 1; overflow: visible !important; }
+html body .dish9 .dish9__food .dish9__photo { border-radius: 50% !important; }
+html body .dish9--empty .dish9__food { background: #f3ece7 !important; }
+html body .dish9 .dish9__pill { top: 79.9% !important; bottom: auto !important; width: auto !important; min-width: 176px; height: auto !important; padding: 10px 28px 14px !important;
+  border-radius: 80px 80px 18px 18px !important; background: var(--coral12) !important; }
+html body .dish9 .dish9__pill h3 { font: 700 20px/1.2 var(--font) !important; font-stretch: 100% !important; color: var(--paper11) !important; white-space: nowrap; }
+/* after a pick (361:1375): the switch and the main CTA in ink coral */
+html body #paths .seg9 { height: 48px; padding: 3px !important; border: 1px solid var(--ink11) !important; background: transparent !important; }
+html body #paths .seg9 button { font: 700 15px/1 var(--font) !important; color: var(--ink11) !important; }
+html body #paths .seg9 button.on { background: var(--ink11) !important; color: var(--paper11) !important; }
+html body #paths .paths9__cta .btn9:not(.btn9--light) { background: var(--ink11) !important; }
+
 /* ── persona (Figma 334:1739) ──────────────────────────────────────────────────────────────── */
 .persona12 { position: relative; padding: 0 !important; background: none !important; }
-.persona12__head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 236px;
+/* head band (Figma 356:2898): 236 tall, 40 padding; a 141 title box, 10 gap, one-line lead */
+.persona12__head { position: relative; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; height: 236px;
   padding: 40px; box-sizing: border-box; background: #f9f5f5; }
-html body .persona12__title { margin: 0 0 10px; font: 700 var(--f-head12)/1.02 var(--font) !important; letter-spacing: -.01em; color: var(--text12) !important; }
-.persona12__lead { margin: 0; font: 500 var(--f-body12)/1.53 var(--font); color: var(--body12); max-width: 46ch; }
-.persona12__badge { margin-right: 71px; width: 178px; height: 178px; }
-.persona12__stage { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 65px; height: 829px; overflow: hidden; }
+.persona12__head > div { display: flex; flex-direction: column; gap: 10px; }
+html body .persona12__title { display: flex; align-items: center; min-height: 141px; margin: 0; font: 700 var(--f-head12)/1.02 var(--font) !important; letter-spacing: -.01em; color: var(--text12) !important; }
+.persona12__lead { margin: 0; font: 500 var(--f-body12)/1.53 var(--font); color: var(--body12); }
+.persona12__badge { margin: 2px 71px 0 0; width: 178px; height: 178px; }
+/* stage (Figma 334:1739 below the band): 816 tall; columns and cards placed from the page centre like Figma */
+.persona12__stage { position: relative; height: 816px; overflow: hidden; }
 .persona12__sky { inset: 0; background: linear-gradient(180deg, #ffdfde 0%, #fffaf2 53%); }
-.persona12__col { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
-.persona12__marble { display: block; height: auto; }
-.persona12__col--l .persona12__marble { width: 254px; }
-.persona12__col--m .persona12__marble { width: 293px; }
-.persona12__col--r .persona12__marble { width: 213px; }
-.persona12__side { width: 178px; height: auto; margin-bottom: 30px; border-radius: 4px; }
-.persona12__col--r .persona12__side { width: 203px; margin-bottom: 23px; }
-html body .persona12__card.pcard9 { width: 266px; height: 349px; margin-bottom: 17px; }
-html body .persona12__card .persona9__art { width: 100% !important; height: 100% !important; object-fit: contain; border-radius: 4px; }
-html body .persona12__btns.persona9__btns { position: absolute; z-index: 2; left: 50%; bottom: 220px; translate: -50% 0 !important; margin: 0 !important; gap: 16px !important;
+.persona12__sky[data-gpu="off"] { background: url("/collage/persona-sky.webp") center / cover no-repeat; }
+.persona12__col { position: absolute; z-index: 1; top: 0; bottom: 0; }
+.persona12__marble { position: absolute; display: block; height: auto; }
+/* left: column 254 at (290, 581); card 141×188 at (346, 363) — x from the 1440 frame, re-centred */
+.persona12__col--l { left: calc(50% - 430px); width: 254px; }
+.persona12__col--l .persona12__marble { left: 0; top: 581px; width: 254px; height: 235px; object-fit: fill; }
+.persona12__col--l .persona12__side { left: 56px; top: 363px; height: 188px; }
+/* middle: column 293 at (609, 481); card 262×349 at (623, 115) */
+.persona12__col--m { left: calc(50% - 111px); width: 293px; }
+.persona12__col--m .persona12__marble { left: 0; top: 481px; width: 293px; height: 348px; object-fit: fill; scale: -1 1; }
+/* right: column 213 at (990, 581); card 172×230 at (1010, 328) */
+.persona12__col--r { left: calc(50% + 270px); width: 213px; }
+.persona12__col--r .persona12__marble { left: 0; top: 581px; width: 213px; height: 248px; object-fit: fill; scale: -1 1; }
+.persona12__col--r .persona12__side { left: 20px; top: 328px; height: 230px; }
+.persona12__side { position: absolute; width: auto; border-radius: 0; }
+html body .persona12__card.pcard9 { position: absolute; left: 14px; top: 115px; width: 262px; height: 349px; margin: 0; box-shadow: none !important; }
+html body .persona12__card .pcard9__face { box-shadow: none !important; border-radius: 0 !important; }
+html body .persona12__card .persona9__art { width: 100% !important; height: 100% !important; object-fit: contain; border-radius: 0; }
+/* buttons sit on the middle column's capital (Figma 334:1745: centred at x 756, top 510 in the stage) */
+html body .persona12__btns.persona9__btns { position: absolute; z-index: 2; left: 50%; top: 510px; bottom: auto; translate: calc(-50% + 1px) 0 !important; margin: 0 !important; gap: 16px !important;
   flex-direction: row !important; width: max-content !important; }
 html body .persona12__btns .btn9 { width: auto !important; height: 48px; padding: 0 28px !important; }
 @media (max-width: 1099px) {
   .persona12__col--l, .persona12__col--r { display: none; }
-  .persona12__stage { height: 700px; }
 }
 @media (max-width: 760px) {
   .persona12__head { min-height: 0; padding: 32px 16px 24px; flex-wrap: wrap; align-items: flex-start; }
@@ -177,20 +311,21 @@ html body .persona12__btns .btn9 { width: auto !important; height: 48px; padding
 
 /* ── critics (Figma 334:1761) ──────────────────────────────────────────────────────────────── */
 html body .join9.sect, html body .chapter.chapter--paper { background: linear-gradient(180deg, #fdf3f4, #f7f7f7) !important; }
-html body #join .join9__inner { position: relative; display: block !important; max-width: none !important; padding: 175px 0 80px !important; margin: 0 !important; }
+html body #join.join9.sect { display: block !important; padding: 0 !important; min-height: 0 !important; }
+html body #join .join9__inner { position: relative; display: block !important; max-width: none !important; width: 100% !important; padding: 175px 0 181px !important; margin: 0 !important; }
 html body #join .join9__side { position: static !important; padding: 0 40px; max-width: none !important; display: block !important; }
 html body #join .join9__q { max-width: 795px !important; width: auto !important; margin: 0 0 32px !important; font: 700 89px/1.2 var(--font) !important; letter-spacing: -.01em !important; color: var(--text12) !important; }
-html body #join .join9__body-text { max-width: 555px; margin: 0 0 32px !important; font: 500 var(--f-body12)/1.53 var(--font) !important; color: var(--body12) !important; }
+html body #join .join9__body-text { max-width: 555px; margin: 0 0 49px !important; font: 500 var(--f-body12)/1.53 var(--font) !important; color: var(--body12) !important; }
 html body #join .join9__body { margin: 0 !important; padding: 0 0 0 40px !important; max-width: none !important; width: auto !important; }
 html body #join .rows9x { margin: 0 !important; padding: 0 !important; border: 0 !important; counter-reset: none; }
 html body #join .rows9x li { display: flex !important; align-items: center; gap: 24px !important; height: 80px; padding: 0 16px !important; margin: 0 !important;
-  border: 1px solid var(--line12a) !important; border-left: 0 !important; border-bottom-width: 0 !important; }
+  border: 1px solid var(--line12a) !important; border-left: 0 !important; border-right: 0 !important; border-bottom-width: 0 !important; }
 html body #join .rows9x li:last-child { border-bottom-width: 1px !important; }
 html body #join .rows9x li::before { display: none !important; content: none !important; }
 html body #join .rows9x li b { font: 700 20px/1.2 var(--font) !important; color: var(--ink11) !important; }
-html body #join .rows9x li :is(img, svg) { width: 48px !important; height: 48px !important; }
+html body #join .rows9x li :is(img, svg) { width: 48px !important; height: 48px !important; filter: none !important; box-shadow: none !important; }
 html body #join .join9__body { position: relative; }
-html body #join .join12__badge { position: absolute; z-index: 3; left: 596px; top: 35px; width: 178px; height: 178px; }
+html body #join .join12__badge { position: absolute; z-index: 3; left: 636px; top: 35px; width: 178px; height: 178px; }
 html body #join .join9__disco { position: absolute !important; z-index: 2; left: auto !important; right: 45px !important; top: 303px !important; bottom: auto !important;
   width: 395px !important; height: auto !important; }
 html body #join .join__done.join9__cta { margin: 0 0 32px; }
@@ -204,7 +339,8 @@ html body #join .join__done.join9__cta { margin: 0 0 32px; }
   html body #join .join9__inner { padding: 56px 0 104px !important; }
   html body #join .join9__side { padding: 0 16px; }
   html body #join .join9__q { font-size: 40px !important; }
-  html body #join .join9__body { padding: 0 16px !important; }
+  html body #join .join9__body { display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 16px !important; }
+  html body #join .rows9x { width: 100% !important; max-width: none !important; }
   html body #join .rows9x li { border-left: 1px solid var(--line12a) !important; }
   html body #join .join12__badge { width: 140px; height: 140px; }
   html body #join .join9__disco { position: absolute !important; display: block !important; width: 170px !important; top: auto !important; right: 16px !important;
@@ -212,15 +348,177 @@ html body #join .join__done.join9__cta { margin: 0 0 32px; }
 }
 
 /* ── footer (Figma 334:1771) ───────────────────────────────────────────────────────────────── */
+/* fills in Figma order: gradient, rings shader, then the clouds pattern on top (Figma: img/clouds-soft,
+   ×2.41, vertical hexagonal tiling — pre-tiled into public/collage/footer-clouds.webp, 1928×100) */
 html body .footer.footer12 { position: relative; overflow: hidden; background: linear-gradient(90deg, #fffaf2, #ffece8) !important; border: 0 !important; padding: 0 !important; }
+html body .footer12::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("/collage/footer-clouds.webp") 0 0 / 1928px 100px repeat-x; }
 html body .footer12 .footer12__rings { inset: 0; }
-html body .footer12 .footer11__row { position: relative; z-index: 1; display: flex !important; align-items: center; gap: 24px; padding: 20px 32px 28px !important;
-  border: 0 !important; box-shadow: inset 0 2px 0 #fff0f3; }
+html body .footer12 .footer11__row { position: relative; z-index: 1; display: flex !important; align-items: center; gap: 24px; max-width: none !important; width: 100% !important;
+  margin: 0 !important; padding: 20px 32px 28px !important; box-sizing: border-box; border: 0 !important; box-shadow: none !important; }
+html body .footer12 .footer11__row::before { content: ""; position: absolute; left: 32px; right: 32px; top: 0; height: 2px; background: #fff0f3 !important; animation: none !important; transform: none !important; }
+html body .footer12 { border-top: 0 !important; box-shadow: none !important; }
 html body .footer12 .footer11__row > span { flex: 1 1 auto; text-align: center; color: var(--text12) !important; font: 400 15px/1.4 var(--font) !important; }
-html body .footer12 .footer11__row .footer__link { color: var(--text12) !important; font: 700 15px/1 var(--font) !important; text-decoration: none !important; }
+html body .footer12 .footer11__row .footer__link { width: 185px; color: var(--text12) !important; font: 700 15px/1 var(--font) !important; text-decoration: none !important; }
 html body .footer12 .footer11__row .footer__link:hover { text-decoration: underline !important; }
 html body .footer12 .footer11__band { display: none !important; }
 @media (max-width: 760px) {
   html body .footer12 .footer11__row { padding: 16px 16px calc(96px + env(safe-area-inset-bottom)) !important; justify-content: space-between; }
   html body .footer12 .footer11__row > span { display: none; }
 }
+
+/* paths hairlines and rings: Figma rule (#d92f4c at 50%) on a 50% layer */
+html body #paths .lines9 path { stroke: var(--ink11) !important; opacity: .3 !important; }
+html body #join .rows9x li > :first-child, html body #join .rows9x .sticker9 { filter: none !important; box-shadow: none !important; }
+html body .persona12__card :is(.pcard9__inner, .pcard9__face, .persona9__art) { box-shadow: none !important; filter: none !important; }
+
+/* ── phone sections (Figma 358:830, 390 wide) ─────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  /* paths 358:1083: copy at (16,64); one 380 ring round a 330 plate at y340; courier + clouds bottom-left */
+  html body .paths9.sect { position: relative; display: block !important; min-height: 790px !important; padding: 0 !important; overflow: hidden; }
+  html body .paths9__card.paths9__card { display: flex !important; flex-direction: column !important; width: 100% !important; max-width: none !important; margin: 0 !important;
+    padding: 64px 16px 120px !important; box-sizing: border-box; gap: 0 !important; }
+  html body .paths9__how { width: 100% !important; max-width: none !important; display: flex !important; flex-direction: column; gap: 0 !important; margin: 0 !important; }
+  html body #paths .paths9__how h2.title9 { margin: 0 !important; font-size: 32px !important; line-height: 1.02 !important; letter-spacing: -.32px !important; }
+  html body #paths .paths9__hint { margin: 24px 0 51px !important; font: 500 16px/1.53 var(--font) !important; }
+  html body #paths .paths9__how > .btn9 { width: 100% !important; height: 48px; margin: 0 !important; }
+  html body .paths9__card > .lines9--anchored { display: none !important; }
+  html body .paths9__card > .dish9 { position: relative !important; order: 2; width: 330px !important; height: auto !important; aspect-ratio: 470 / 477; margin: 48px auto 0 !important;
+    left: auto !important; top: auto !important; right: auto !important; transform: none !important; }
+  html body .paths9__card > .dish9::before { content: ""; position: absolute; left: -25px; top: -25px; width: 380px; height: 380px; border-radius: 50%;
+    border: 1px solid rgba(217, 47, 76, .3); pointer-events: none; }
+  html body .dish9 .dish9__pill { padding: 7px 20px 10px !important; min-width: 124px; border-radius: 56px 56px 13px 13px !important; }
+  html body .dish9 .dish9__pill h3 { font-size: 14px !important; }
+  html body .paths9 > .paths9__courier { left: 30px !important; top: 695px !important; bottom: auto !important; width: 73px !important; rotate: none; z-index: 2;
+    translate: none !important; transform: none !important; animation: none !important; }
+  html body .paths9 > .paths9__clouds { display: block !important; position: absolute !important; left: -200px !important; top: 570px !important; bottom: auto !important; width: 560px !important; height: 384px !important;
+    transform: none !important; }
+  html body .paths9 > .paths9__clouds img { width: 100% !important; height: 100% !important; object-fit: cover; }
+
+  /* persona 358:1103: band 236 (title box 141 at y23, lead at y174, badge 110 at 264,38); stage 640 */
+  .persona12__head { display: block; height: 236px; padding: 23px 16px 0; }
+  html body .persona12__title { min-height: 141px; max-width: 248px; }
+  .persona12__lead { margin-top: 10px; font-size: 16px; }
+  .persona12__badge { position: absolute; left: 264px; top: 38px; margin: 0; width: 110px; height: 110px; }
+  .persona12__stage { height: 640px; }
+  .persona12__col--r { display: none; }
+  .persona12__col--l { display: block; left: -50px; width: 130px; }
+  .persona12__col--l .persona12__side { display: none; }
+  .persona12__col--l .persona12__marble { top: 338px; width: 130px; height: 156px; }
+  .persona12__col--m { left: calc(50% - 125px); width: 250px; }
+  .persona12__col--m .persona12__marble { top: 340px; width: 250px; height: 300px; }
+  html body .persona12__card.pcard9 { left: 15px; top: 48px; width: 220px; height: 288px; }
+  html body .persona12__btns.persona9__btns { top: 368px; bottom: auto; left: 50%; right: auto; translate: -50% 0 !important; width: max-content !important; gap: 16px !important; }
+  html body .persona12__btns .btn9 { flex: 0 0 auto; padding: 0 24px !important; }
+
+  /* critics 358:1124: title 40 at y72, text at y219, badge 120 at (32,363), discobolus 170 at (214,299), rows from y588 */
+  html body #join .join9__inner { padding: 72px 0 64px !important; }
+  html body #join .join9__side { padding: 0 16px; }
+  html body #join .join9__q { font-size: 40px !important; line-height: 1.02 !important; margin: 0 0 25px !important; }
+  html body #join .join9__body-text { max-width: none; margin: 0 0 297px !important; font-size: 16px !important; }
+  html body #join .join9__body { display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 16px !important; }
+  html body #join .rows9x { width: 100% !important; max-width: none !important; }
+  html body #join .join12__badge { position: absolute; left: 32px; top: -225px; width: 120px; height: 120px; margin: 0; }
+  html body #join .join9__disco { position: absolute !important; left: auto !important; right: 6px !important; top: 299px !important; bottom: auto !important; width: 170px !important;
+    margin: 0 !important; opacity: 1; }
+  html body #join .rows9x li { border-left: 1px solid var(--line12a) !important; border-right: 1px solid var(--line12a) !important; }
+
+  /* footer 358:1158: logo (16,24), the privacy link right; the fixed tab bar's 69px are kept clear below */
+  html body .footer12 .footer11__row { padding: 24px 32px calc(19px + 69px + env(safe-area-inset-bottom)) 16px !important; }
+}
+
+
+/* ── dialogs (Figma 359:1150 result, 360:1264 filters, 361:1483 quiz, 360:1376 critic form) ─────────── */
+html body .modal.bsheet { background: rgba(59, 55, 49, .45) !important; }
+html body .modal__card { background: #fefbfc !important; border: 1px solid var(--line12a) !important; border-radius: 24px !important;
+  box-shadow: 0 30px 80px -30px rgba(79, 20, 31, .25) !important; }
+html body .modal__card .bs__bar { background: var(--head12) !important; border-bottom: 1px solid var(--line12a) !important; padding: 16px 16px 16px 32px !important; }
+html body .modal__card .bs__bar :is(h2, .fsheet__top h2) { font: 400 30px/1.1 var(--font) !important; color: var(--text12) !important; letter-spacing: 0 !important; }
+html body .modal__card .bs__close { width: 40px !important; height: 40px !important; border: 1px solid var(--ink11) !important; border-radius: 50% !important; background: none !important; color: var(--ink11) !important; }
+html body .modal__card .bs__foot { background: #fefbfc !important; border-top: 1px solid var(--line12a) !important; padding: 16px 32px !important; }
+html body .modal__card .bs__body { padding-left: 32px !important; padding-right: 32px !important; }
+/* result: the bar only carries the close button — no band */
+html body .modal__card:has(#modal-title) .bs__bar { background: transparent !important; border-bottom: 0 !important; }
+html body .modal__hero.modal__hero { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; text-align: left !important; align-items: stretch !important; }
+html body .modal__photo { margin: 0 0 16px !important; height: 220px; border-radius: 16px !important; overflow: hidden; }
+html body .modal__photo img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 16px !important; }
+html body .modal__titlerow { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 71px; }
+html body .modal__titlerow .modal__name { margin: 0 !important; font: 700 50px/1.02 var(--font) !important; letter-spacing: -.5px !important; color: var(--ink11) !important; text-align: left !important; }
+html body .modal__titlerow :is(.fav9, .fav9--out) { height: 40px; padding: 0 18px !important; gap: 6px; border: 1px solid var(--ink11) !important; border-radius: 999px !important; flex: 0 0 auto;
+  font: 700 15px/1 var(--font) !important; color: var(--ink11) !important; background: none !important; }
+html body .modal__meta { margin: 16px 0 0 !important; font: 400 15px/1.4 var(--font) !important; color: var(--body12) !important; text-align: left !important; }
+html body .modal__section h3 { font: 700 20px/1.2 var(--font) !important; color: var(--text12) !important; }
+html body .modal__section h3 .dot { display: none !important; }
+html body .modal__section h3 .modal__reshuffle { font: 700 15px/1 var(--font) !important; color: var(--ink11) !important; text-decoration: none !important; }
+html body .versions .version { gap: 14px !important; padding: 10px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important; background: none !important; box-shadow: none !important; }
+html body .version .version__img, html body .version .version__icon { width: 56px !important; height: 56px !important; border-radius: 10px !important; }
+html body .version .version__name, html body .version b { font: 700 15px/1 var(--font) !important; color: var(--ink11) !important; }
+html body .version .version__desc { font: 400 15px/1.4 var(--font) !important; color: var(--body12) !important; }
+html body .version .version__meta { font: 500 15px/1.2 var(--font) !important; color: var(--ink11) !important; }
+html body .modal__actions { display: flex !important; flex-wrap: wrap; gap: 16px !important; }
+html body .modal__actions :is(.pill--dark, .pill--outline) { flex: 1 1 0; height: 48px; border-radius: 999px !important; font: 700 15px/1 var(--font) !important; }
+html body .modal__actions .modal__never { flex: 1 0 100%; text-align: center; text-decoration: underline !important; }
+/* filters dialog: tinted segment tracks, bordered "more" rows */
+html body .modal__card .seg9 { background: rgba(217, 47, 76, .07) !important; border: 0 !important; padding: 4px !important; }
+html body .modal__card .seg9 button.on, html body .modal__card .seg9 [aria-checked="true"] { background: var(--ink11) !important; color: var(--paper11) !important; }
+
+/* quiz: progress + rows */
+html body .quiz .quiz__top .caps { font: 500 15px/1.2 var(--font) !important; color: var(--ink11) !important; letter-spacing: 0 !important; }
+html body .quiz .quiz__bar { background: rgba(217, 47, 76, .12) !important; }
+html body .quiz .quiz__q { font: 400 30px/1.1 var(--font) !important; color: var(--text12) !important; }
+html body .quiz .quiz__a { min-height: 44px; padding: 8px 12px !important; gap: 12px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important; background: none !important;
+  box-shadow: none !important; font: 700 15px/1.2 var(--font) !important; color: var(--text12) !important; text-align: left; }
+html body .quiz .quiz__a:hover { border-color: var(--ink11) !important; }
+html body .quiz .quiz__letter { width: 22px !important; height: 22px !important; border-radius: 50% !important; background: var(--text12) !important; color: #fff !important;
+  font: 700 12px/22px var(--font) !important; text-align: center; flex: 0 0 22px; }
+/* critic form */
+html body .join__form :is(input:not([type="checkbox"]), select, textarea) { min-height: 40px; padding: 8px 14px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important;
+  background: #fefbfc !important; font: 400 15px/1.4 var(--font) !important; color: var(--text12) !important; box-shadow: none !important; }
+html body .join__form :is(input, select, textarea):focus-visible { outline: 2px solid var(--ink11); outline-offset: 1px; border-color: var(--ink11) !important; }
+html body .join__form label > span:first-child, html body .join__form .join__label { font: 700 15px/1 var(--font) !important; color: var(--text12) !important; }
+html body .join__form input[type="checkbox"] { accent-color: var(--ink11); width: 18px; height: 18px; }
+html body .join__form .btn9 { width: 100% !important; height: 40px; }
+html body .join__form > label:not(.join__consent) { font: 700 15px/1 var(--font) !important; color: var(--text12) !important; }
+html body .join__form > label small { font: 500 15px/1.2 var(--font) !important; color: var(--body12) !important; }
+html body .join__form .join__consent { font: 400 15px/1.4 var(--font) !important; color: var(--text12) !important; }
+html body .modal__card details.more { border: 1px solid var(--line12a) !important; border-radius: 12px !important; background: none !important; }
+html body .modal__card details.more .more__sum { padding: 14px 16px !important; font: 700 15px/1 var(--font) !important; color: var(--ink11) !important; }
+html body .modal__actions .modal__never { display: flex !important; justify-content: center; }
+html body .join__form > label small { display: inline !important; opacity: 1 !important; margin-left: 6px; }
+
+/* ── account pages (Figma 363:2089 login, 363:2155 register, 363:2238 account) ─────────────────── */
+html body .acc-main { max-width: 560px !important; margin: 0 auto !important; padding: calc(var(--hh12) + 80px) 0 80px !important; }
+html body .acc-switch { display: flex !important; gap: 0 !important; height: 48px; padding: 3px !important; margin: 0 0 16px !important; border: 1px solid var(--ink11) !important;
+  border-radius: 999px !important; background: none !important; }
+html body .acc-switch a { flex: 1 1 0; display: grid !important; place-items: center; border-radius: 999px !important; font: 700 15px/1 var(--font) !important; color: var(--ink11) !important;
+  text-decoration: none !important; background: none !important; }
+html body .acc-switch a[aria-current="page"] { background: var(--ink11) !important; color: var(--paper11) !important; }
+html body .acc-card { padding: 24px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important; background: #fefbfc !important; box-shadow: none !important; }
+html body .acc-form label > span:first-child { font: 700 15px/1 var(--font) !important; color: var(--text12) !important; }
+html body .acc-form :is(input:not([type="checkbox"]), select) { height: 48px; padding: 0 14px !important; border: 1px solid var(--line12a) !important; border-radius: 12px !important;
+  background: #fefbfc !important; font: 400 20px/1 var(--font) !important; color: var(--text12) !important; box-shadow: none !important; }
+html body .acc-form input::placeholder { color: var(--ink11); opacity: .85; }
+html body .acc-form input[type="checkbox"] { accent-color: var(--ink11); }
+html body .acc-btn { height: 48px; border-radius: 999px !important; background: var(--ink11) !important; color: var(--paper11) !important; font: 700 15px/1 var(--font) !important; }
+html body .acc-muted, html body .acc-lead { font: 400 15px/1.4 var(--font) !important; color: var(--body12) !important; }
+@media (max-width: 760px) { html body .acc-main { padding: calc(var(--hh12) + 24px) 16px 120px !important; } }
+
+/* ── privacy (Figma 363:2360): big title, lead, sections split by pink hairlines, no cards ─────── */
+html body .privacy.container { max-width: none !important; margin: 0 !important; padding: calc(var(--hh12) + 40px) 47px 80px !important; }
+html body .privacy h1.title9 { margin: 0 0 24px !important; font: 700 86px/1.15 var(--font) !important; letter-spacing: -.01em !important; color: var(--text12) !important; }
+html body .privacy .privacy__lead { margin: 0 0 24px !important; font: 400 20px/1.53 var(--font) !important; color: var(--body12) !important; }
+html body .privacy section { margin: 0 !important; padding: 24px 0 !important; border: 0 !important; border-top: 1px solid var(--line12a) !important; border-radius: 0 !important;
+  background: none !important; box-shadow: none !important; }
+html body .privacy section h2 { margin: 0 0 8px !important; font: 700 20px/1.2 var(--font) !important; color: var(--text12) !important; }
+html body .privacy section :is(p, li) { font: 400 20px/1.53 var(--font) !important; color: var(--body12) !important; }
+html body .privacy section ul { margin: 0 !important; padding-left: 1.1em !important; }
+html body .privacy section li::marker { color: var(--line12b); }
+html body .privacy section a { color: var(--ink11) !important; }
+@media (max-width: 760px) {
+  html body .privacy.container { padding: calc(var(--hh12) + 24px) 16px 120px !important; }
+  html body .privacy h1.title9 { font-size: 40px !important; }
+  html body .privacy :is(.privacy__lead, section p, section li) { font-size: 16px !important; }
+}
+html body .acc { min-height: 100vh; display: flex; flex-direction: column; }
+html body .acc > .acc-main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
+html body .acc-login { width: 100% !important; max-width: none !important; }
+html body .privacy.container > * { max-width: none !important; }

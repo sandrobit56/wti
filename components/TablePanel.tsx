@@ -3,8 +3,9 @@
  * File:        components/TablePanel.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-28
- * Version:     v1.2 — denser: "თავიდან" in the header, one action row (სად შეჭამთ? + ვინ იხდის?),
+ * Date:        2026-12-15
+ * Version:     v1.3 — v12: "table9p--solo" while only you sit at the table (phones show one add line); hint
+ *              shortened to Figma's "მარტო ჭამ? დაამატე ხალხი". v1.2 — denser: "თავიდან" in the header, one action row (სად შეჭამთ? + ვინ იხდის?),
  *              so 5 people fit beside the wheel without reaching the filter chips. v1.1 — two modes for 2+ people: "სათითაოდ" (each person spins in turn, the row
  *              shows their dish, ↻ re-spins one person) and "ერთად" (one shared dish). v1.0 base.
  * Description: "სუფრა" — the group panel left of the wheel. Add people with "+" (სტუმარი 2…5),
@@ -57,7 +58,7 @@ export function TablePanel({ names, onChange, disabled, mode, onMode, picks, tur
 
   const each = names.length > 1 && mode === "each";
   return (
-    <aside className="table9p" aria-label="სუფრა">
+    <aside className={names.length > 1 ? "table9p" : "table9p table9p--solo"} aria-label="სუფრა">   {/* --solo: on phones only the add line shows (Figma 358:860) */}
       <header className="table9p__head">
         <b>სუფრა</b>
         <span>
@@ -100,7 +101,7 @@ export function TablePanel({ names, onChange, disabled, mode, onMode, picks, tur
           </div>
         </>
       ) : (
-        <p className="table9p__hint">მარტო ჭამ? დაამატე ხალხი და ერთად აირჩიეთ.</p>
+        <p className="table9p__hint">მარტო ჭამ? დაამატე ხალხი</p>
       )}
     </aside>
   );

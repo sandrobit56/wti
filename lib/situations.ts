@@ -2,9 +2,10 @@
  * File:        lib/situations.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-13
- * Version:     v1.0
- * Description: Situation chips — "ნაბახუსევი", "პაემანი", "ხელფასამდე" … One tap sets several
+ * Date:        2026-12-15
+ * Version:     v1.1 — v12 (Figma 349:2407): three chips, in Sandro's order: მსუბუქად, ძალიან მშიერი, სწრაფად.
+ *              ნაბახუსევი / პაემანი / ხელფასამდე removed. v1.0
+ * Description: Situation chips — "მსუბუქად", "ძალიან მშიერი", "სწრაფად". One tap sets several
  *   filters (and the mood) at once, in the words people actually use. A situation is only a
  *   preset: it writes ordinary Filters + Mood, so the spin logic does not know situations exist,
  *   and the full filter panel still shows (and can tweak) exactly what the chip chose.
@@ -12,7 +13,7 @@
  */
 import { DEFAULT_FILTERS, type Filters, type Mood } from "./spin.ts";
 
-export type SituationId = "hangover" | "date" | "payday" | "starving" | "light" | "quick";
+export type SituationId = "light" | "starving" | "quick";
 
 export type Situation = {
   id: SituationId;
@@ -23,11 +24,8 @@ export type Situation = {
 };
 
 export const SITUATIONS: readonly Situation[] = [
-  { id: "hangover", label: "ნაბახუსევი", filters: { categories: ["წვნიანი", "ცომეული", "სტრიტფუდი"] }, mood: "hungry" },
-  { id: "date", label: "პაემანი", filters: { cuisines: ["იტალიური", "აზიური", "ევროპული"] }, mood: null },
-  { id: "payday", label: "ხელფასამდე", filters: { priceMax: 1 }, mood: null },
-  { id: "starving", label: "ძალიან მშიერი", filters: {}, mood: "hungry" },
   { id: "light", label: "მსუბუქად", filters: { tastes: ["light"] }, mood: "light" },
+  { id: "starving", label: "ძალიან მშიერი", filters: {}, mood: "hungry" },
   { id: "quick", label: "სწრაფად", filters: { tastes: ["fast"] }, mood: null },
 ];
 

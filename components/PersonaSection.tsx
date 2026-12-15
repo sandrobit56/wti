@@ -67,7 +67,7 @@ export function PersonaSection({ persona, onStart, onGallery }: Props) {
           <h2 id="persona-title" className="persona12__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
           <p className="persona12__lead">{persona ? persona.line : "12 პერსონა, რომელიც გამოხატავს შენს გემოვნებას და ხასიათს"}</p>
         </div>
-        <Badge12 className="persona12__badge" href="#join" words="გახდი კრიტიკოსი  ·  " arrow="down" label="გახდი კრიტიკოსი" />
+        <Badge12 className="persona12__badge" href="#join" words="გახდი კრიტიკოსი" arrow="down" label="გახდი კრიტიკოსი" />
       </div>
       <div className="persona12__stage">
         <FigmaFill9 name="personaSky12" className="persona12__sky" />
