@@ -4,7 +4,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-16
- * Version:     v2.9 — v12.2: scattered-type question + the critic's notebook (CriticNotebook: an object to open,
+ * Version:     3.0 — our v12 heading (Mtavruli bold + body text) restored, centred above a centred notebook. v2.9 — critic notebook object +
  *              a scroll scene, the form button at its end); rows and badge removed. v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width
  *              pink rows, and the coral badge (Figma 356:2849) is the one "გახდი კრიტიკოსი" action. v2.7 — v11 editorial: the question in normal case like every other title (one case
  *              site-wide); Mtavruli dropped. v2.6 — Figma 277:2: the question in Mtavruli capitals (lib/mtavruli), 55px ExtraBold.
@@ -64,20 +64,10 @@ export function JoinCritics() {
     <section className="join9 join12 sect" id="join" aria-labelledby="join-title">
       {/* v12.2: the question as scattered type (sizes, tracking and one coral word carry the rhythm);
           the accessible name stays the plain sentence */}
-      <div className="join12__type">
-        <span className="join12__cap join12__cap--a" aria-hidden="true">(კრიტიკოსები · თბილისი)</span>
-        <h2 id="join-title" className="join12__q" aria-label={`${JOIN_Q}?`}>
-          <span aria-hidden="true" className="join12__w join12__w--1">{mtavruli("ჭამ,")}</span>
-          <span aria-hidden="true" className="join12__w join12__w--2">აკვირდები,</span>
-          <span aria-hidden="true" className="join12__w join12__w--3">{mtavruli("გული გწყდება")}</span>
-          <span aria-hidden="true" className="join12__w join12__w--4">ცუდ</span>
-          <span aria-hidden="true" className="join12__w join12__w--5">{mtavruli("ხინკალზე?")}
-            <svg className="join12__scribble" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 16 C 60 4, 120 22, 180 10 S 270 6, 296 14" /></svg>
-          </span>
-        </h2>
-        <span className="join12__cap join12__cap--b" aria-hidden="true">— ჩვეულებრივი სტუმარი</span>
-        <p className="join12__lead">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
-        <span className="join12__vert" aria-hidden="true">{mtavruli("კრიტიკოსი")}</span>
+      {/* our established v12 heading (Figma 281:30: Mtavruli, bold) + body text, centred above the notebook */}
+      <div className="join12__head">
+        <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
+        <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
       </div>
       <CriticNotebook done={status.kind === "done"} onJoin={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />
       {open && (
