@@ -309,44 +309,6 @@ html body .persona12__btns .btn9 { width: auto !important; height: 48px; padding
   html body .persona12__btns .btn9 { flex: 1 1 0; padding: 0 12px !important; }
 }
 
-/* ── critics (Figma 334:1761) ──────────────────────────────────────────────────────────────── */
-html body .join9.sect, html body .chapter.chapter--paper { background: linear-gradient(180deg, #fdf3f4, #f7f7f7) !important; }
-html body #join.join9.sect { display: block !important; padding: 0 !important; min-height: 0 !important; }
-html body #join .join9__inner { position: relative; display: block !important; max-width: none !important; width: 100% !important; padding: 175px 0 181px !important; margin: 0 !important; }
-html body #join .join9__side { position: static !important; padding: 0 40px; max-width: none !important; display: block !important; }
-html body #join .join9__q { max-width: 795px !important; width: auto !important; margin: 0 0 32px !important; font: 700 89px/1.2 var(--font) !important; letter-spacing: -.01em !important; color: var(--text12) !important; }
-html body #join .join9__body-text { max-width: 555px; margin: 0 0 49px !important; font: 500 var(--f-body12)/1.53 var(--font) !important; color: var(--body12) !important; }
-html body #join .join9__body { margin: 0 !important; padding: 0 0 0 40px !important; max-width: none !important; width: auto !important; }
-html body #join .rows9x { margin: 0 !important; padding: 0 !important; border: 0 !important; counter-reset: none; }
-html body #join .rows9x li { display: flex !important; align-items: center; gap: 24px !important; height: 80px; padding: 0 16px !important; margin: 0 !important;
-  border: 1px solid var(--line12a) !important; border-left: 0 !important; border-right: 0 !important; border-bottom-width: 0 !important; }
-html body #join .rows9x li:last-child { border-bottom-width: 1px !important; }
-html body #join .rows9x li::before { display: none !important; content: none !important; }
-html body #join .rows9x li b { font: 700 20px/1.2 var(--font) !important; color: var(--ink11) !important; }
-html body #join .rows9x li :is(img, svg) { width: 48px !important; height: 48px !important; filter: none !important; box-shadow: none !important; }
-html body #join .join9__body { position: relative; }
-html body #join .join12__badge { position: absolute; z-index: 3; left: 636px; top: 35px; width: 178px; height: 178px; }
-html body #join .join9__disco { position: absolute !important; z-index: 2; left: auto !important; right: 45px !important; top: 303px !important; bottom: auto !important;
-  width: 395px !important; height: auto !important; }
-html body #join .join__done.join9__cta { margin: 0 0 32px; }
-@media (max-width: 1279px) { html body #join .join12__badge { left: auto; right: 470px; } }
-@media (max-width: 1099px) {
-  html body #join .join9__q { font-size: 64px !important; }
-  html body #join .join9__disco { width: 260px !important; top: 200px !important; right: 16px !important; opacity: .9; }
-  html body #join .join12__badge { position: relative; left: auto; right: auto; top: auto; margin: 0 0 32px; }
-}
-@media (max-width: 760px) {
-  html body #join .join9__inner { padding: 56px 0 104px !important; }
-  html body #join .join9__side { padding: 0 16px; }
-  html body #join .join9__q { font-size: 40px !important; }
-  html body #join .join9__body { display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 16px !important; }
-  html body #join .rows9x { width: 100% !important; max-width: none !important; }
-  html body #join .rows9x li { border-left: 1px solid var(--line12a) !important; }
-  html body #join .join12__badge { width: 140px; height: 140px; }
-  html body #join .join9__disco { position: absolute !important; display: block !important; width: 170px !important; top: auto !important; right: 16px !important;
-    bottom: 372px !important; margin: 0; }
-}
-
 /* ── footer (Figma 334:1771) ───────────────────────────────────────────────────────────────── */
 /* fills in Figma order: gradient, rings shader, then the clouds pattern on top (Figma: img/clouds-soft,
    ×2.41, vertical hexagonal tiling — pre-tiled into public/collage/footer-clouds.webp, 1928×100) */
@@ -368,7 +330,6 @@ html body .footer12 .footer11__band { display: none !important; }
 
 /* paths hairlines and rings: Figma rule (#d92f4c at 50%) on a 50% layer */
 html body #paths .lines9 path { stroke: var(--ink11) !important; opacity: .3 !important; }
-html body #join .rows9x li > :first-child, html body #join .rows9x .sticker9 { filter: none !important; box-shadow: none !important; }
 html body .persona12__card :is(.pcard9__inner, .pcard9__face, .persona9__art) { box-shadow: none !important; filter: none !important; }
 
 /* ── phone sections (Figma 358:830, 390 wide) ─────────────────────────────────────────────── */
@@ -409,18 +370,6 @@ html body .persona12__card :is(.pcard9__inner, .pcard9__face, .persona9__art) { 
   html body .persona12__card.pcard9 { left: 15px; top: 48px; width: 220px; height: 288px; }
   html body .persona12__btns.persona9__btns { top: 368px; bottom: auto; left: 50%; right: auto; translate: -50% 0 !important; width: max-content !important; gap: 16px !important; }
   html body .persona12__btns .btn9 { flex: 0 0 auto; padding: 0 24px !important; }
-
-  /* critics 358:1124: title 40 at y72, text at y219, badge 120 at (32,363), discobolus 170 at (214,299), rows from y588 */
-  html body #join .join9__inner { padding: 72px 0 64px !important; }
-  html body #join .join9__side { padding: 0 16px; }
-  html body #join .join9__q { font-size: 40px !important; line-height: 1.02 !important; margin: 0 0 25px !important; }
-  html body #join .join9__body-text { max-width: none; margin: 0 0 297px !important; font-size: 16px !important; }
-  html body #join .join9__body { display: block !important; width: 100% !important; box-sizing: border-box; padding: 0 16px !important; }
-  html body #join .rows9x { width: 100% !important; max-width: none !important; }
-  html body #join .join12__badge { position: absolute; left: 32px; top: -225px; width: 120px; height: 120px; margin: 0; }
-  html body #join .join9__disco { position: absolute !important; left: auto !important; right: 6px !important; top: 299px !important; bottom: auto !important; width: 170px !important;
-    margin: 0 !important; opacity: 1; }
-  html body #join .rows9x li { border-left: 1px solid var(--line12a) !important; border-right: 1px solid var(--line12a) !important; }
 
   /* footer 358:1158: logo (16,24), the privacy link right; the fixed tab bar's 69px are kept clear below */
   html body .footer12 .footer11__row { padding: 24px 32px calc(19px + 69px + env(safe-area-inset-bottom)) 16px !important; }
@@ -522,3 +471,124 @@ html body .acc { min-height: 100vh; display: flex; flex-direction: column; }
 html body .acc > .acc-main { flex: 1 0 auto; width: 100%; box-sizing: border-box; }
 html body .acc-login { width: 100% !important; max-width: none !important; }
 html body .privacy.container > * { max-width: none !important; }
+
+/* ── critics v12.2: scattered-type question + the critic's notebook (components/CriticNotebook.tsx) ──
+   Technique from the kyoosangchoi.com reference (an object you open, a slow-scroll scene that scatters
+   things out of it); colours, type and pieces are ours. */
+html body #join.join12 { position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(300px, 420px); align-items: center; gap: 40px;
+  min-height: 1059px; padding: 120px 40px !important; box-sizing: border-box; background: linear-gradient(180deg, #fdf3f4, #f7f7f7) !important; overflow: clip; }
+.join12__type { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+html body .join12__q { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 28px; row-gap: 4px; max-width: 900px; margin: 0 !important;
+  font: 700 89px/1.05 var(--font) !important; letter-spacing: -.01em; color: var(--text12) !important; }
+.join12__w { display: inline-block; }
+.join12__w--1 { font-size: 1em; }
+.join12__w--2 { flex-basis: 100%; margin: 6px 0 8px 18%; font: 500 30px/1 var(--font); letter-spacing: .42em; color: var(--body12); }
+.join12__w--3 { font-size: 1em; }
+.join12__w--4 { align-self: center; font: 500 20px/1 var(--font); letter-spacing: .5em; color: var(--body12); }
+.join12__w--5 { position: relative; color: var(--coral12); }
+.join12__scribble { position: absolute; left: -2%; bottom: -10px; width: 104%; height: 18px; overflow: visible; }
+.join12__scribble path { fill: none; stroke: var(--ink11); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 340; stroke-dashoffset: 340;
+  animation: join12-draw 1.1s .4s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes join12-draw { to { stroke-dashoffset: 0; } }
+.join12__cap { font: 500 13px/1 var(--font); letter-spacing: .32em; color: var(--body12); }
+.join12__cap--a { margin: 0 0 28px; }
+.join12__cap--b { margin: 26px 0 0 42%; }
+.join12__lead { max-width: 520px; margin: 40px 0 0; font: 500 var(--f-body12)/1.53 var(--font); color: var(--body12); }
+.join12__vert { position: absolute; top: 0; right: -10px; writing-mode: vertical-rl; font: 700 64px/1 var(--font); letter-spacing: .04em; color: var(--text12); opacity: .9; }
+
+/* closed notebook: coral cover, elastic band, collage stickers, a paper label and a "გახსენი" tag */
+.nb12__closed { display: grid; place-items: center; }
+.nb12__book { position: relative; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1200px; }
+.nb12__cover { position: relative; display: block; width: 300px; height: 400px; border-radius: 10px 18px 18px 10px; background: var(--coral12);
+  box-shadow: inset 10px 0 0 rgba(0, 0, 0, .08), 0 30px 60px -30px rgba(79, 20, 31, .45); transform: rotate(-4deg); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.nb12__book:hover .nb12__cover, .nb12__book:focus-visible .nb12__cover { transform: rotate(-1deg) translateY(-6px) scale(1.02); }
+.nb12__book:focus-visible { outline: none; }
+.nb12__book:focus-visible .nb12__cover { outline: 3px solid var(--text12); outline-offset: 6px; }
+.nb12__band { position: absolute; top: 0; bottom: 0; right: 40px; width: 10px; background: #4a1527; border-radius: 2px; }
+.nb12__label { position: absolute; left: 32px; top: 52px; padding: 12px 16px; background: #fffaf2; border-radius: 4px; transform: rotate(-3deg);
+  font: 700 20px/1.2 var(--font); color: var(--text12); text-align: left; box-shadow: 0 2px 0 rgba(0, 0, 0, .08); }
+.nb12__stk { position: absolute; height: auto; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .12)); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.nb12__stk--a { width: 96px; right: 62px; top: 168px; transform: rotate(10deg); }
+.nb12__stk--b { width: 72px; left: 40px; bottom: 96px; transform: rotate(-12deg); }
+.nb12__stk--c { width: 80px; left: 128px; top: 212px; transform: rotate(18deg); }
+.nb12__book:hover .nb12__stk--a { transform: rotate(4deg) translate(4px, -6px); }
+.nb12__book:hover .nb12__stk--b { transform: rotate(-4deg) translate(-4px, -4px); }
+.nb12__book:hover .nb12__stk--c { transform: rotate(26deg) translateY(-6px); }
+.nb12__stamp { position: absolute; left: 32px; bottom: 32px; font: 500 12px/1 var(--font); letter-spacing: .28em; color: #fffaf2; }
+.nb12__tag { position: absolute; right: -22px; bottom: 56px; padding: 10px 16px; border-radius: 999px; background: #fffaf2; border: 1px solid var(--ink11);
+  font: 700 15px/1 var(--font); color: var(--ink11); transform: rotate(6deg); }
+
+/* opened: the section becomes a 300vh scroll scene with a sticky stage; --p (0→1) is written by JS */
+html body #join.join12:has(.nb12.is-open) { display: block !important; padding: 120px 0 0 !important; }
+html body #join.join12:has(.nb12.is-open) .join12__type { padding: 0 40px 80px; }
+.nb12.is-open { grid-column: 1 / -1; }
+.nb12__scene { --p: 0; position: relative; height: 300vh; }
+.nb12__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+.nb12__glow { position: absolute; left: 50%; top: 50%; width: 70vmin; height: 70vmin; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 61, 94, .35), rgba(255, 61, 94, 0) 70%); scale: calc(.4 + var(--p) * 1.4); opacity: calc(1 - var(--p) * .6); }
+/* the open notebook shrinks into the light as the pieces leave it */
+/* the page starts at the centre and the lid swings left of it, so the open spread is centred */
+.nb12__opened { position: absolute; left: 50%; top: 50%; width: 300px; height: 400px; translate: 0 -50%; transform-origin: left center; perspective: 1400px;
+  scale: calc(1 - min(var(--p), .5) * 1.3); opacity: calc(1 - min(var(--p) * 2.2, 1)); }
+.nb12__page { position: absolute; inset: 0; border-radius: 10px 18px 18px 10px; background: #fffaf2 url("/collage/paper.webp") center / cover;
+  box-shadow: 0 30px 60px -30px rgba(79, 20, 31, .45); }
+.nb12__lid { position: absolute; inset: 0; border-radius: 10px 18px 18px 10px; background: var(--coral12); transform-origin: left center;
+  animation: nb12-open .9s cubic-bezier(.3, .7, .2, 1) forwards; box-shadow: inset -10px 0 0 rgba(0, 0, 0, .08); }
+/* a critic's page: the three things you write down, and stars */
+.nb12__note { position: absolute; inset: 40px 32px; display: flex; flex-direction: column; gap: 22px; text-align: left; }
+.nb12__note b { font: 700 22px/1 var(--font); color: var(--ink11); }
+.nb12__note i { font: 500 15px/1 var(--font); font-style: normal; color: var(--body12); padding-bottom: 10px; border-bottom: 1px solid var(--line12a); }
+.nb12__note em { font-style: normal; font-size: 22px; letter-spacing: .2em; color: var(--coral12); }
+@keyframes nb12-open { from { transform: rotateY(0); } to { transform: rotateY(-170deg); } }
+.nb12__piece { --k: clamp(0, calc((var(--p) - var(--d)) / .45), 1); position: absolute; left: 50%; top: 50%; height: auto; width: calc(var(--s) * 1vw); min-width: calc(var(--s) * 9px);
+  translate: calc(-50% + var(--x) * 1vw * var(--k)) calc(-50% + var(--y) * 1vh * var(--k)); rotate: calc(var(--r) * 1deg * var(--k));
+  scale: calc(.2 + var(--k) * .8); opacity: min(1, calc(var(--k) * 3)); will-change: translate, scale; }
+.nb12__steps { position: relative; z-index: 2; display: grid; gap: 18px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.nb12__steps li { --v: clamp(0, calc((var(--p) - var(--t)) * 8), 1); display: grid; gap: 6px; opacity: var(--v); translate: 0 calc((1 - var(--v)) * 24px); }
+.nb12__steps small { font: 500 13px/1 var(--font); letter-spacing: .32em; color: var(--ink11); }
+.nb12__steps b { font: 700 50px/1.02 var(--font); letter-spacing: -.01em; color: var(--text12); }
+.nb12__steps span { font: 500 var(--f-body12)/1.4 var(--font); color: var(--body12); }
+.nb12__end { position: absolute; z-index: 3; left: 50%; bottom: 12vh; translate: -50% calc((1 - clamp(0, calc((var(--p) - .82) * 8), 1)) * 24px);
+  opacity: clamp(0, calc((var(--p) - .82) * 8), 1); }
+html body .nb12__end .nb12__cta { height: 56px; padding: 0 36px !important; background: var(--coral12) !important; border: 1px solid var(--ink11) !important; font-size: 17px !important; }
+.nb12__hint { position: absolute; bottom: 24px; left: 50%; translate: -50% 0; white-space: nowrap; font: 500 13px/1 var(--font); letter-spacing: .32em; color: var(--body12);
+  opacity: calc(1 - var(--p) * 5); }
+
+@media (max-width: 1099px) {
+  html body #join.join12 { grid-template-columns: 1fr; padding: 80px 24px !important; min-height: 0; }
+  html body .join12__q { font-size: 64px !important; }
+  .join12__vert { display: none; }
+}
+@media (max-width: 760px) {
+  html body #join.join12 { padding: 64px 16px 96px !important; gap: 48px; }
+  html body #join.join12:has(.nb12.is-open) { padding: 64px 0 0 !important; }
+  html body #join.join12:has(.nb12.is-open) .join12__type { padding: 0 16px 48px; }
+  html body .join12__q { font-size: 40px !important; column-gap: 14px; }
+  .join12__w--2 { font-size: 18px; margin-left: 8%; letter-spacing: .3em; }
+  .join12__w--4 { font-size: 15px; }
+  .join12__cap--b { margin-left: 20%; }
+  .join12__lead { margin-top: 28px; font-size: 16px; }
+  .nb12__cover, .nb12__opened { width: 240px; height: 320px; }
+  .nb12__opened { width: 176px; height: 236px; }
+  .nb12__note { inset: 20px 16px; gap: 12px; }
+  .nb12__note b { font-size: 16px; }
+  .nb12__note i { font-size: 12px; padding-bottom: 6px; }
+  .nb12__note em { font-size: 14px; letter-spacing: .1em; white-space: nowrap; }
+  .nb12__hint { letter-spacing: .2em; }
+  .nb12__stk--a { width: 76px; right: 48px; top: 140px; }
+  .nb12__stk--c { width: 64px; left: 100px; top: 176px; }
+  .nb12__tag { right: -12px; }
+  .nb12__piece { width: calc(var(--s) * 2vw); translate: calc(-50% + var(--x) * 1.15vw * var(--k)) calc(-50% + var(--y) * 1vh * var(--k)); }
+  .nb12__piece--wide { display: none; }
+  .nb12__steps b { font-size: 32px; }
+  .nb12__steps span { font-size: 15px; padding: 0 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .join12__scribble path { animation: none; stroke-dashoffset: 0; }
+  .nb12__scene { height: auto; }
+  .nb12__stage { position: relative; height: auto; padding: 64px 16px 96px; display: flex; flex-direction: column; gap: 40px; }
+  .nb12__glow, .nb12__opened, .nb12__piece, .nb12__hint { display: none; }
+  .nb12__steps li, .nb12__end { opacity: 1; translate: none; }
+  .nb12__end { position: static; translate: none; }
+}
+.nb12__scene:focus { outline: none; }
