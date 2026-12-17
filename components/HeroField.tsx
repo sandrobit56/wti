@@ -4,7 +4,10 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-17
- * Version:     0.3 — filters in a panel on the right (max 4 active), real-food cut-outs,
+ * Version:     0.4 — calmer: at most 12 dishes on one even ring (the rest step out instead of
+ *              greying), no word ring / bobbing / turning rays. The filter is an order pad:
+ *              four ruled lines = the four-filter limit, each pick is "written" on a line.
+ *              v0.3 — filters in a panel on the right (max 4 active), real-food cut-outs,
  *              white porcelain plate, and the after-pick flow in the same panel:
  *              alone / with friends → names → one "არა" each → where → who pays.
  *              v0.2 — rays, word ring, depth float, sparks, Hermes. v0.1 — lab prototype.
@@ -13,7 +16,7 @@
  *              left and one dish lands on the plate. Matching, picking and "who pays" reuse
  *              lib/spin.ts and lib/table.ts, so the rules stay in one place.
  */
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import { DISHES, type Dish } from "@/lib/catalog.ts";
 import { dishImage } from "@/lib/cutouts.ts";
@@ -44,12 +47,14 @@ const GROUPS: { title: string; chips: Chip[] }[] = [
   { title: "კვება", chips: [{ kind: "diet", id: "vegetarian", label: "ვეგეტარიანული" }] },
 ];
 
-/** Fixed places on an ellipse around the plate (golden angle), so the field never reshuffles on its own. */
-const SPOTS = DISHES.map((d, i) => {
-  const a = i * 2.39996;
-  const r = 0.6 + 0.4 * Math.sqrt((i + 0.5) / DISHES.length);
-  return { slug: d.slug, x: Math.cos(a) * r, y: Math.sin(a) * r, depth: 0.4 + ((i * 37) % 10) / 16, tilt: ((i * 53) % 24) - 12 };
-});
+const ALL: Chip[] = GROUPS.flatMap((g) => g.chips);
+
+/** How many dishes the ring shows at once: enough to feel like a choice, few enough to read. */
+const RING = 12;
+
+/** A fixed shuffle (hash of the slug), so each filter set shows a varied but stable dozen. */
+const ORDER = [...DISHES].sort((x, y) => hash(x.slug) - hash(y.slug)).map((d) => d.slug);
+function hash(t: string): number { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 
 type Phase = { kind: "idle" } | { kind: "stirring"; dish: Dish } | { kind: "landed"; dish: Dish };
 type Step = "who" | "friends" | "veto" | "where" | "pay";
@@ -67,7 +72,6 @@ export function HeroField() {
   const [hood, setHood] = useState(0);
   const [payer, setPayer] = useState<Payer>(null);
   const [withFriends, setWithFriends] = useState(false);
-  const stage = useRef<HTMLDivElement>(null);
 
   const active = (situation ? 1 : 0) + tastes.length + diet.length;
   const full = active >= MAX_ACTIVE;
@@ -81,10 +85,23 @@ export function HeroField() {
   }, [situation, tastes, diet, excluded]);
 
   const fits = useMemo(() => new Set(DISHES.filter((d) => isAllowed(d, ctx)).map((d) => d.slug)), [ctx]);
+  // the dozen on the ring: the winner always keeps its seat, the rest come from the fixed shuffle
+  const shown = useMemo(() => {
+    const pick = ORDER.filter((slug) => fits.has(slug)).slice(0, RING);
+    const w = phase.kind === "idle" ? null : phase.dish.slug;
+    if (w && !pick.includes(w)) { if (pick.length < RING) pick.push(w); else pick[RING - 1] = w; }
+    return pick;
+  }, [fits, phase]);
   const tooFew = fits.size < 3;
 
   const pressed = (c: Chip) =>
     c.kind === "situation" ? situation === c.id : c.kind === "taste" ? tastes.includes(c.id) : diet.includes(c.id);
+  // written lines in the order they were picked: situation first, then tastes, then diet
+  const picked: Chip[] = [
+    ...ALL.filter((c) => c.kind === "situation" && c.id === situation),
+    ...tastes.map((t) => ALL.find((c) => c.kind === "taste" && c.id === t)!),
+    ...diet.map((t) => ALL.find((c) => c.kind === "diet" && c.id === t)!),
+  ];
 
   function toggle(c: Chip) {
     if (c.kind === "situation") setSituation((s) => (s === c.id ? null : c.id));
@@ -124,42 +141,30 @@ export function HeroField() {
     });
   }
 
-  function onMove(e: React.PointerEvent) {
-    const el = stage.current;
-    if (!el || e.pointerType !== "mouse") return;
-    const b = el.getBoundingClientRect();
-    el.style.setProperty("--mx", String((e.clientX - b.left) / b.width - 0.5));
-    el.style.setProperty("--my", String((e.clientY - b.top) / b.height - 0.5));
-  }
-
   const winner = phase.kind === "idle" ? null : phase.dish;
 
   return (
     <section id="wheel" className="hf12" aria-labelledby="hf12-title">
-      <div ref={stage} className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`} onPointerMove={onMove}>
+      <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
         <div className="hf12__scene">
           <div className="hf12__rays" aria-hidden="true" />
           <Image className="hf12__clouds" src="/collage/clouds-soft.webp" alt="" aria-hidden="true" width={1600} height={406} sizes="100vw" />
-          <Image className="hf12__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} sizes="240px" />
 
           <div className="hf12__field" aria-hidden="true">
-            {SPOTS.map((s) => (
-              <span key={s.slug}
-                className={`hf12__dish${fits.has(s.slug) ? " is-fit" : ""}${winner?.slug === s.slug ? " is-winner" : ""}${s.depth < 0.7 ? " is-back" : ""}`}
-                style={{ ["--x" as string]: s.x, ["--y" as string]: s.y, ["--z" as string]: s.depth, ["--t" as string]: `${s.tilt}deg` }}>
-                <span className="hf12__bob" style={{ ["--d" as string]: `${-(s.depth * 9).toFixed(2)}s` }}>
-                  <Image src={dishImage(s.slug).src} alt="" width={384} height={384} sizes="(max-width: 760px) 60px, 96px" />
+            {DISHES.map((d) => {
+              const seat = shown.indexOf(d.slug);
+              const angle = seat < 0 ? 0 : (360 / shown.length) * seat - 90;
+              return (
+                <span key={d.slug} className={`hf12__dish${seat >= 0 ? " is-on" : ""}${winner?.slug === d.slug ? " is-winner" : ""}`}
+                  style={{ ["--a" as string]: `${angle}deg` }}>
+                  <Image src={dishImage(d.slug).src} alt="" width={384} height={384} sizes="(max-width: 760px) 56px, 96px" loading={seat >= 0 ? "eager" : "lazy"} />
                 </span>
-              </span>
-            ))}
+              );
+            })}
           </div>
 
-          {/* white porcelain: rim, well, one thin coral line; the word ring sits just outside it */}
+          {/* white porcelain: rim, well, one thin coral line */}
           <div className="hf12__plate">
-            <svg className="hf12__ring" viewBox="0 0 200 200" aria-hidden="true">
-              <defs><path id="hf12-ring" d="M100 100 m-94 0 a94 94 0 1 1 188 0 a94 94 0 1 1 -188 0" /></defs>
-              <text><textPath href="#hf12-ring" textLength={582} lengthAdjust="spacing">აირჩიე · მოგიტანთ · შეჭამე · აირჩიე · მოგიტანთ · შეჭამე ·</textPath></text>
-            </svg>
             <h1 id="hf12-title" className="hf12__title">რა ვჭამოთ?</h1>
             {phase.kind === "landed" && step !== "pay" && (
               <span className="hf12__sparks" key={phase.dish.slug} aria-hidden="true">
@@ -177,31 +182,33 @@ export function HeroField() {
           </div>
         </div>
 
-        <aside className="hf12__panel" aria-label={phase.kind === "idle" ? "ფილტრები" : "შემდეგი ნაბიჯი"}>
+        <aside className={phase.kind === "idle" ? "hf12__panel hf12__panel--pad" : "hf12__panel"} aria-label={phase.kind === "idle" ? "შეკვეთა: ფილტრები" : "შემდეგი ნაბიჯი"}>
           {phase.kind === "idle" ? (
             <>
-              <div className="hf12__panel-head">
-                <h2>ფილტრები</h2>
-                <span className={full ? "hf12__quota is-full" : "hf12__quota"}>{active}/{MAX_ACTIVE}</span>
+              {/* the order pad: four ruled lines are the four-filter limit; a pick is written on the next line */}
+              <div className="hf12__pad-head">
+                <h2>შეკვეთა</h2>
+                <span>{active}/{MAX_ACTIVE}</span>
               </div>
-              {GROUPS.map((g) => (
-                <div key={g.title} className="hf12__group" role="group" aria-label={g.title}>
-                  <h3>{g.title}</h3>
-                  <div className="hf12__chips">
-                    {g.chips.map((c) => {
-                      const on = pressed(c);
-                      // a situation chip swaps the current one, so it never adds to the count
-                      const locked = full && !on && !(c.kind === "situation" && situation);
-                      return (
-                        <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{c.label}</button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-              <p className="hf12__note" aria-live="polite">
-                {full ? "მაქსიმუმ 4 ფილტრი. ახლის ასარჩევად ერთი მოხსენი." : tooFew ? "ცოტა კერძი დარჩა. მოხსენი ერთი ფილტრი." : `${fits.size} კერძი ერგება`}
-              </p>
+              <ol className="hf12__lines" aria-label="არჩეული ფილტრები">
+                {Array.from({ length: MAX_ACTIVE }, (_, i) => {
+                  const c = picked[i];
+                  return c
+                    ? <li key={`${c.kind}-${c.id}`} className="is-written">
+                        <span>{c.label}</span>
+                        <button type="button" aria-label={`${c.label} წაშალე`} onClick={() => toggle(c)}>×</button>
+                      </li>
+                    : <li key={`empty-${i}`} className="is-empty"><span>{i === active ? "აირჩიე ქვემოდან" : ""}</span></li>;
+                })}
+              </ol>
+              {full
+                ? <p className="hf12__note">ფურცელი სავსეა. ახლის დასამატებლად ერთი ხაზი წაშალე.</p>
+                : <div className="hf12__chips" role="group" aria-label="დაამატე ფილტრი">
+                    {ALL.filter((c) => !pressed(c) && !(c.kind === "situation" && situation)).map((c) => (
+                      <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" onClick={() => toggle(c)}>+ {c.label}</button>
+                    ))}
+                  </div>}
+              <p className="hf12__count" aria-live="polite">{tooFew ? "ცოტა კერძი დარჩა. ერთი ხაზი წაშალე." : `${fits.size} კერძი ერგება`}</p>
               <button type="button" className="hf12__go" onClick={start} disabled={tooFew}>მომიტანე</button>
             </>
           ) : phase.kind === "stirring" ? (
