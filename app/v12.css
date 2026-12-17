@@ -585,7 +585,7 @@ html body .nb12__end .nb12__cta { height: 56px; padding: 0 36px !important; back
     rotate(var(--t)) scale(.52);
   opacity: .2; filter: grayscale(1) blur(.4px); transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .6s, filter .6s; }
 .hf12__dish img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(79, 20, 31, .18)); }
-.hf12__dish.is-fit { --pull: .86; opacity: 1; filter: none; transform: translate(calc(var(--x) * var(--rx) * var(--pull) + var(--mx) * 36px * var(--z)), calc(var(--y) * var(--ry) * var(--pull) + var(--my) * 28px * var(--z)))
+.hf12__dish.is-fit { --pull: var(--fitpull, .86); opacity: 1; filter: none; transform: translate(calc(var(--x) * var(--rx) * var(--pull) + var(--mx) * 36px * var(--z)), calc(var(--y) * var(--ry) * var(--pull) + var(--my) * 28px * var(--z)))
     rotate(var(--t)) scale(calc(.75 + var(--z) * .35)); }
 /* stirring: what fits circles the plate once, the rest sinks further back */
 .hf12--stirring .hf12__field { animation: hf12-stir 1.5s cubic-bezier(.55, 0, .25, 1); }
@@ -614,15 +614,61 @@ html body .hf12__title { margin: 0 !important; font: 700 34px/1.1 var(--font) !i
 .hf12__go:hover:not(:disabled) { transform: translateY(-2px); }
 .hf12__go:disabled { opacity: .45; cursor: not-allowed; }
 @media (max-width: 760px) {
-  .hf12__stage { --rx: 47vw; --ry: 30vh; --size: 56px; min-height: max(100svh, 720px); }
+  .hf12__stage { --rx: 46vw; --ry: 31vh; --size: 52px; --fitpull: 1.02; min-height: max(100svh, 720px); }
   .hf12__field, .hf12__plate { top: 36%; }
-  .hf12__plate { width: 190px; height: 190px; }
-  html body .hf12__title { font-size: 24px !important; }
-  .hf12__name { top: calc(36% + 112px); font-size: 30px; }
+  .hf12__plate { width: 168px; height: 168px; }
+  html body .hf12__title { font-size: 21px !important; }
+  .hf12__name { top: calc(36% + 100px); font-size: 30px; }
   .hf12__controls { bottom: 24px; gap: 12px; }
   .hf12__chip { height: 36px; padding: 0 12px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hf12__dish, .hf12--landed .hf12__dish.is-winner { transition: opacity .2s; }
   .hf12--stirring .hf12__field { animation: none; }
+}
+
+/* v0.2 — the stage gets its depth from our own pieces: rays, clouds, Hermes, a coral ring, paper grain */
+.hf12__stage::after { content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none; background: url("/collage/grain.webp") 0 0 / 256px; mix-blend-mode: multiply; opacity: .06; }
+.hf12__rays { position: absolute; left: 50%; top: 42%; width: 170vmax; aspect-ratio: 1; translate: -50% -50%; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 61, 94, .07) 0 5deg, transparent 5deg 15deg);
+  mask: radial-gradient(circle closest-side, #000 6%, rgba(0, 0, 0, .45) 24%, transparent 48%);
+  animation: hf12-turn 160s linear infinite; transition: opacity .6s, scale .8s cubic-bezier(.2, .8, .2, 1); }
+@keyframes hf12-turn { to { rotate: 360deg; } }
+.hf12--stirring .hf12__rays { scale: 1.12; }
+.hf12--landed .hf12__rays { scale: 1.2; background: repeating-conic-gradient(from 0deg, rgba(255, 61, 94, .14) 0 5deg, transparent 5deg 15deg); }
+.hf12__clouds { position: absolute; left: -5%; bottom: -150px; width: 110%; height: auto; pointer-events: none; opacity: .75; }
+.hf12__hermes { position: absolute; right: max(2vw, calc(50% - 700px)); bottom: 40px; width: 220px; height: auto; pointer-events: none;
+  transform: rotate(6deg); transition: transform 1s cubic-bezier(.3, 1.3, .5, 1); }
+.hf12--stirring .hf12__hermes { transform: rotate(-4deg) translateY(-24px); }
+.hf12__field { z-index: 2; }
+.hf12__plate { z-index: 1; background: radial-gradient(circle, #fffaf2 0 55%, #f3e6da 56% 57%, #fffaf2 58% 78%, #fbe1e5 79% 100%) !important;
+  box-shadow: 0 50px 70px -40px rgba(79, 20, 31, .5), 0 0 0 1px rgba(59, 55, 49, .1), inset 0 -10px 24px rgba(217, 47, 76, .08) !important; }
+.hf12--landed .hf12__plate { animation: hf12-pop .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hf12-pop { 40% { scale: 1.06; } }
+.hf12__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: hf12-turn 40s linear infinite reverse; }
+.hf12__ring text { font: 700 10.5px var(--font); fill: var(--coral12); }
+.hf12--stirring .hf12__ring { animation-duration: 3s; }
+.hf12__dish.is-back { z-index: 0; }
+.hf12__dish.is-back.is-fit img { filter: drop-shadow(0 4px 5px rgba(79, 20, 31, .14)) blur(.6px); }
+.hf12__dish.is-fit:not(.is-back) img { filter: drop-shadow(0 12px 14px rgba(79, 20, 31, .24)); }
+.hf12__bob { display: block; width: 100%; height: 100%; animation: hf12-bob 7s ease-in-out var(--d) infinite alternate; }
+@keyframes hf12-bob { from { transform: translateY(-5px) rotate(-3deg); } to { transform: translateY(6px) rotate(3deg); } }
+.hf12--landed .hf12__dish.is-winner .hf12__bob { animation: none; }
+.hf12__sparks { position: absolute; inset: 0; pointer-events: none; }
+.hf12__sparks i { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; background: var(--coral12);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: hf12-spark .9s cubic-bezier(.2, .8, .3, 1) both; }
+.hf12__sparks i:nth-child(even) { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; background: var(--text12); }
+@keyframes hf12-spark { from { transform: rotate(var(--a)) translateY(-60px) scale(.2); opacity: 1; } to { transform: rotate(var(--a)) translateY(-200px) scale(1); opacity: 0; } }
+.hf12__name { z-index: 4; animation: hf12-rise .6s .15s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hf12-rise { from { opacity: 0; translate: -50% 16px; } }
+.hf12__controls { z-index: 5; }
+@media (max-width: 760px) {
+  .hf12__rays { top: 36%; }
+  .hf12__hermes { width: 110px; right: -14px; bottom: 150px; }
+  .hf12__clouds { bottom: -20px; width: 180%; left: -40%; }
+  .hf12__ring text { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf12__rays, .hf12__ring, .hf12__bob, .hf12__sparks i, .hf12--landed .hf12__plate, .hf12__name { animation: none; }
 }

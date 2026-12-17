@@ -4,7 +4,9 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-16
- * Version:     0.1 — lab prototype (replaces the wheel only after Sandro approves it)
+ * Version:     0.2 — richer stage: rays from the plate, a coral word ring round it, floating depth
+ *              layers, a spark burst on landing, Hermes in the clouds (all from our v12 vocabulary).
+ *              v0.1 — lab prototype (replaces the wheel only after Sandro approves it)
  * Description: Hero concept "სუფრის ველი". Every dish sticker floats around an empty plate.
  *              The filters ARE the interaction: each chip pulls the dishes that fit towards the
  *              plate and pushes the rest away, so "how many are left" is something you see, not
@@ -92,15 +94,22 @@ export function HeroField() {
   return (
     <section className="hf12" aria-labelledby="hf12-title">
       <div ref={stage} className={`hf12__stage hf12--${phase.kind}`} onPointerMove={onMove}>
+        {/* backdrop: slow rays from the plate, clouds along the bottom, Hermes (he "brings" the dish) */}
+        <div className="hf12__rays" aria-hidden="true" />
+        <Image className="hf12__clouds" src="/collage/clouds-soft.webp" alt="" aria-hidden="true" width={1600} height={406} sizes="100vw" />
+        <Image className="hf12__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} sizes="300px" />
+
         <div className="hf12__field" aria-hidden="true">
           {SPOTS.map((s) => {
             const fit = fits.has(s.slug);
             const on = winner === s.slug;
             return (
               <span key={s.slug}
-                className={`hf12__dish${fit ? " is-fit" : ""}${on ? " is-winner" : ""}`}
+                className={`hf12__dish${fit ? " is-fit" : ""}${on ? " is-winner" : ""}${s.depth < 0.7 ? " is-back" : ""}`}
                 style={{ ["--x" as string]: s.x, ["--y" as string]: s.y, ["--z" as string]: s.depth, ["--t" as string]: `${s.tilt}deg` }}>
-                <Image src={stickerSrc(s.slug)} alt="" width={256} height={256} sizes="(max-width: 760px) 56px, 88px" />
+                <span className="hf12__bob" style={{ ["--d" as string]: `${-(s.depth * 9).toFixed(2)}s` }}>
+                  <Image src={stickerSrc(s.slug)} alt="" width={256} height={256} sizes="(max-width: 760px) 56px, 88px" />
+                </span>
               </span>
             );
           })}
@@ -108,9 +117,18 @@ export function HeroField() {
 
         {/* the empty plate asks the question; once a dish lands on it, the dish's name answers below */}
         <div className="hf12__plate">
+          <svg className="hf12__ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="hf12-ring" d="M100 100 m-88 0 a88 88 0 1 1 176 0 a88 88 0 1 1 -176 0" /></defs>
+            <text><textPath href="#hf12-ring" textLength={545} lengthAdjust="spacing">აირჩიე · მოგიტანთ · შეჭამე · აირჩიე · მოგიტანთ · შეჭამე ·</textPath></text>
+          </svg>
           <h1 id="hf12-title" className="hf12__title">რა ვჭამოთ?</h1>
+          {phase.kind === "landed" && (
+            <span className="hf12__sparks" key={phase.slug} aria-hidden="true">
+              {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 36 + 8}deg` }} />)}
+            </span>
+          )}
         </div>
-        <p className="hf12__name" aria-live="polite">{phase.kind === "landed" ? phase.name : ""}</p>
+        <p className="hf12__name" aria-live="polite" key={phase.kind === "landed" ? phase.slug : "none"}>{phase.kind === "landed" ? phase.name : ""}</p>
 
         <div className="hf12__controls">
           <div className="hf12__chips" role="group" aria-label="რის ხასიათზე ხარ">
