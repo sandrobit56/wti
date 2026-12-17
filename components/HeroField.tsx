@@ -4,7 +4,12 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-17
- * Version:     0.4 — calmer: at most 12 dishes on one even ring (the rest step out instead of
+ * Version:     0.5 — final pass in the Figma v12 language (334:1687 / 358:830): the hero's own
+ *              background, the same rays shader behind the plate, clouds + Hermes and the coral
+ *              badge where Figma has them; the plate's centre is the coral hub button (like the
+ *              wheel's "დაატრიალე"); order pad and steps are flat like Figma's "სუფრა" block.
+ *              Nothing that isn't in the reference: no extra shadows, grain, sparks or tilt.
+ *              v0.4 — calmer: at most 12 dishes on one even ring (the rest step out instead of
  *              greying), no word ring / bobbing / turning rays. The filter is an order pad:
  *              four ruled lines = the four-filter limit, each pick is "written" on a line.
  *              v0.3 — filters in a panel on the right (max 4 active), real-food cut-outs,
@@ -26,6 +31,8 @@ import { TABLE_MAX, addGuest, removeGuest, renameGuest, payerSteps } from "@/lib
 import { NEIGHBORHOODS, mapsDirectionsUrl } from "@/lib/places.ts";
 import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import { km, useNearbyVenues } from "./Paths";
+import { HeroRays } from "./FigmaShaders";
+import { Badge12 } from "./Badge12";
 import type { Place } from "./FilterPanel";
 
 /** More than four filters empties the field too often and stops feeling like a choice. */
@@ -146,10 +153,13 @@ export function HeroField() {
   return (
     <section id="wheel" className="hf12" aria-labelledby="hf12-title">
       <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
-        <div className="hf12__scene">
-          <div className="hf12__rays" aria-hidden="true" />
-          <Image className="hf12__clouds" src="/collage/clouds-soft.webp" alt="" aria-hidden="true" width={1600} height={406} sizes="100vw" />
+        {/* Figma: clouds + Hermes under the right half, the coral badge bottom-left */}
+        <div className="hf12__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="(max-width: 760px) 700px, 1098px" /></div>
+        <Image className="hf12__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} sizes="256px" />
+        <Badge12 className="hf12__badge" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" href="#paths" label="ადგილებზე გადასვლა" />
 
+        <div className="hf12__scene">
+          <HeroRays />
           <div className="hf12__field" aria-hidden="true">
             {DISHES.map((d) => {
               const seat = shown.indexOf(d.slug);
@@ -163,13 +173,11 @@ export function HeroField() {
             })}
           </div>
 
-          {/* white porcelain: rim, well, one thin coral line */}
+          {/* white porcelain with one coral line; its centre is the coral hub, like the wheel's */}
           <div className="hf12__plate">
-            <h1 id="hf12-title" className="hf12__title">რა ვჭამოთ?</h1>
-            {phase.kind === "landed" && step !== "pay" && (
-              <span className="hf12__sparks" key={phase.dish.slug} aria-hidden="true">
-                {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ ["--a" as string]: `${i * 36 + 8}deg` }} />)}
-              </span>
+            <h1 id="hf12-title" className="sr-only">რა ვჭამოთ?</h1>
+            {phase.kind === "idle" && (
+              <button type="button" className="hf12__hub" onClick={start} disabled={tooFew}>მომიტანე</button>
             )}
             {step === "pay" && (
               <ol className="hf12__seats" aria-label="ვინ ზის სუფრასთან">
@@ -208,8 +216,7 @@ export function HeroField() {
                       <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" onClick={() => toggle(c)}>+ {c.label}</button>
                     ))}
                   </div>}
-              <p className="hf12__count" aria-live="polite">{tooFew ? "ცოტა კერძი დარჩა. ერთი ხაზი წაშალე." : `${fits.size} კერძი ერგება`}</p>
-              <button type="button" className="hf12__go" onClick={start} disabled={tooFew}>მომიტანე</button>
+              <p className="hf12__count" aria-live="polite">{tooFew ? "ცოტა კერძი დარჩა. ერთი ხაზი წაშალე." : `${fits.size} კერძი ერგება. დააჭირე „მომიტანე“ თეფშზე.`}</p>
             </>
           ) : phase.kind === "stirring" ? (
             <p className="hf12__wait" aria-live="polite">ვურევთ…</p>
