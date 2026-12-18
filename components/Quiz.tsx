@@ -2,8 +2,8 @@
  * File:        components/Quiz.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-03
- * Version:     v3.0.2 — vegetarian examples via dietOf(); was v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v3.0.2 — vegetarian examples via dietOf(); was v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
  *              v1.0
  * Description: The persona quiz: 7 questions × 4 answers, one per screen, then
  *              the persona card with what it will change on the wheel.
@@ -56,7 +56,7 @@ export function Quiz({ onClose, onApply, onResult, onDish }: Props) {
       ) : undefined}
       footer={done ? (
         <div className="modal__actions">
-          <button className="pill pill--dark" onClick={() => onApply(answers)}>დაატრიალე ჩემი ბორბალი</button>
+          <button className="pill pill--dark" onClick={() => onApply(answers)}>მომიტანე ჩემი კერძი</button>
           <button className="pill pill--outline" onClick={() => setAnswers([])}>თავიდან</button>
         </div>
       ) : undefined}
@@ -132,7 +132,7 @@ function ResultView({ answers, onDish }: { answers: string[]; onDish: (slug: str
       </header>
 
       <section className="modal__section quiz__wheel">
-        <h3>შენი ბორბალი</h3>
+        <h3>შენი სუფრა</h3>
         {examples.length > 0 && <div className="chips">{examples.map((d) => <DishTag key={d.slug} slug={d.slug} onOpen={onDish} />)}</div>}
         <ul className="quiz__changes">{changes.map((c) => <li key={c}>{c}</li>)}</ul>
       </section>

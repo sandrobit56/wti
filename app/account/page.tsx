@@ -2,8 +2,8 @@
  * File:        app/account/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v1.0 — v12a: the user's own account page
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v1.0 — v12a: the user's own account page
  * Description: Name, critic status, persona, favourites, history, the personalization switch,
  *              password, "download my data" and "delete my account". Everything is read through
  *              the user's own session (RLS); only the critic sign-up (matched by e-mail) is read
@@ -24,7 +24,7 @@ import { changeMyPassword, clearHistory, deleteAccount, setPersonalization, sign
 
 const dishName = new Map(DISHES.map((d) => [d.slug, d.name]));
 const venueName = new Map(VENUE_FILE.venues.map((v) => [v.id, v.name]));
-const KIND_LABEL = { pick: "ბორბალმა აირჩია", skip: "დღეს არა", never: "არ მიყვარს" } as const;
+const KIND_LABEL = { pick: "აირჩია", skip: "დღეს არა", never: "არ მიყვარს" } as const;
 const ROLE_LABEL = { user: null, critic: "კრიტიკოსი", partner: "პარტნიორი" } as const;
 
 export default function AccountPage({ searchParams }: PageProps<"/account">) {

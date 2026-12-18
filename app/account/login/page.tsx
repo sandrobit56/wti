@@ -2,8 +2,8 @@
  * File:        app/account/login/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v1.1 — v12 (Figma 363:2089/2155): card titles visually hidden — the tabs name the form; v1.0 — v12a: e-mail + password
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v1.1 — v12 (Figma 363:2089/2155): card titles visually hidden — the tabs name the form; v1.0 — v12a: e-mail + password
  * Description: Sign in or create an account. ?mode=signup opens the second form. The history
  *              opt-in is unticked by default (consent must be a choice, not a default). No
  *              "forgot password" yet: it needs an e-mail sender (custom SMTP) — see admin-v1.md.
@@ -35,7 +35,7 @@ async function Forms({ searchParams }: { searchParams: PageProps<"/account/login
             <label><span>პაროლი <span className="acc-muted">(მინ. 12 სიმბოლო)</span></span><input type="password" name="password" minLength={12} autoComplete="new-password" required /></label>
             <label>გაიმეორე პაროლი<input type="password" name="confirm" minLength={12} autoComplete="new-password" required /></label>
             <input className="acc-hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-            <label className="acc-check"><input type="checkbox" name="personalization" /><span>შეინახე ჩემი ისტორია და ტესტის შედეგი, რომ ბორბალმა უკეთ შემარჩიოს. <span className="acc-muted">ნებისმიერ დროს გამორთავ — წაიშლება.</span></span></label>
+            <label className="acc-check"><input type="checkbox" name="personalization" /><span>შეინახე ჩემი ისტორია და ტესტის შედეგი, რომ კერძი უკეთ შემირჩიოს. <span className="acc-muted">ნებისმიერ დროს გამორთავ — წაიშლება.</span></span></label>
             <label className="acc-check"><input type="checkbox" name="terms" required /><span>გავეცანი <Link href="/privacy" target="_blank" className="acc-link">კონფიდენციალურობის წესებს</Link></span></label>
             <button className="acc-btn" type="submit">შექმნა</button>
           </AccountForm>

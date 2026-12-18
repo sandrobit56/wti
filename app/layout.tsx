@@ -2,8 +2,8 @@
  * File:        app/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v2.2 — v12: Noto Sans Georgian (variable) everywhere, FiraGO removed. v2.1 — v11.css loaded last. v2.0 — three faces: Google Sans (body), Noto Sans Georgian (display),
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v2.2 — v12: Noto Sans Georgian (variable) everywhere, FiraGO removed. v2.1 — v11.css loaded last. v2.0 — three faces: Google Sans (body), Noto Sans Georgian (display),
  *              Noto Serif Georgian (voice word)
  * Description: Root layout. All fonts are variable and self-hosted from npm — no
  *              request to Google Fonts. Browsers only fetch the unicode ranges a page uses.
@@ -22,11 +22,11 @@ import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site.ts";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: `${SITE_NAME} — დაატრიალე და გადაწყვიტე`, template: `%s — ${SITE_NAME}` },
+  title: { default: `${SITE_NAME} — აირჩიე და გადაწყვიტე`, template: `%s — ${SITE_NAME}` },
   description: SITE_DESC,
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "ka_GE", siteName: SITE_NAME, url: "/", title: `${SITE_NAME} — დაატრიალე და გადაწყვიტე`, description: SITE_DESC },
+  openGraph: { type: "website", locale: "ka_GE", siteName: SITE_NAME, url: "/", title: `${SITE_NAME} — აირჩიე და გადაწყვიტე`, description: SITE_DESC },
   twitter: { card: "summary_large_image", title: SITE_NAME, description: SITE_DESC },
   formatDetection: { telephone: false },
 };

@@ -3,8 +3,8 @@
  * File:        components/PersonaSection.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v6.0 — v12 (Figma 334:1739): a plain header band (title, one line, coral badge to the critics)
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v6.0 — v12 (Figma 334:1739): a plain header band (title, one line, coral badge to the critics)
  *              over a cloud stage (Figma "Clouds", new params) with three marble columns; your card stands on
  *              the middle one, two other personas on the sides (decoration). v5.0 — Sandro's frame 277:2: one stage for both states — a cloud sky (Figma "Clouds"
  *              shader, 20%), the card centred on a marble column, the two buttons on the column's capital.
@@ -51,7 +51,7 @@ function MiddleCard({ persona, onStart }: { persona: Persona | null; onStart: ()
         <span className="pcard9__face pcard9__back" aria-hidden={!flipped}>
           <b>{persona.name}</b>
           <span className="pcard9__line">{persona.line}</span>
-          {favours.length > 0 && <span className="pcard9__fav"><small>ბორბალი ახლა უფრო ხშირად გთავაზობს</small>{favours.join(" · ")}</span>}
+          {favours.length > 0 && <span className="pcard9__fav"><small>ახლა უფრო ხშირად გთავაზობთ</small>{favours.join(" · ")}</span>}
         </span>
       </span>
     </button>

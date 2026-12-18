@@ -2,13 +2,13 @@
  * File:        app/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v1.7 — v12 (Figma 363:2360): shared footer; v1.6 — site header + tab bar, title on the shared type scale; v1.5 — accounts (v12a): what an account stores, consent, export and deletion;
+ * Date:        2026-12-18
+ * Version:     copy without the wheel (2026-12-18). v1.7 — v12 (Figma 363:2360): shared footer; v1.6 — site header + tab bar, title on the shared type scale; v1.5 — accounts (v12a): what an account stores, consent, export and deletion;
  *              v1.4 — data reports section; was v1.3 — referral parameters on delivery links explained; v1.2 — review: lists the table names kept in the browser and the map tile server
  *              (OpenFreeMap) that sees the visitor's IP; v1.1 — critic sign-up
  * Description: Privacy page — what the app processes, where, and for how long, in
  *              plain Georgian; plus a button that deletes everything stored in this
- *              browser. Must stay in sync with lib/security.ts, components/Randomizer.tsx
+ *              browser. Must stay in sync with lib/security.ts, components/Home.tsx
  *              (storage) and the API routes. Update this page whenever data handling changes.
  */
 import type { Metadata } from "next";
@@ -24,14 +24,14 @@ export default function PrivacyPage() {
     <SiteHeader page="privacy" />
     <main className="container privacy">
       <h1 className="title9">კონფიდენციალურობა</h1>
-      <p className="privacy__lead">მოკლედ: ანგარიში არასავალდებულოა — ბორბალი მის გარეშეც სრულად მუშაობს. რეკლამა და თვალთვალი არ არის. ელფოსტას ვინახავთ მხოლოდ მაშინ, თუ თავად შექმნი ანგარიშს ან შეავსებ „გახდი კრიტიკოსი“ ფორმას.</p>
+      <p className="privacy__lead">მოკლედ: ანგარიში არასავალდებულოა — საიტი მის გარეშეც სრულად მუშაობს. რეკლამა და თვალთვალი არ არის. ელფოსტას ვინახავთ მხოლოდ მაშინ, თუ თავად შექმნი ანგარიშს ან შეავსებ „გახდი კრიტიკოსი“ ფორმას.</p>
 
       <section>
         <h2>ანგარიში</h2>
         <ul>
           <li>ვინახავთ: ელფოსტას, პაროლის ჰეშს (თავად პაროლს ვერავინ ხედავს), სახელს (თუ ჩაწერ), რეგისტრაციისა და ბოლო შესვლის დროს.</li>
           <li>ფავორიტები (კერძები და ადგილები) — მხოლოდ ის, რასაც გულით მონიშნავ.</li>
-          <li>ისტორია (რა ამოგიგდო ბორბალმა, „დღეს არა“, „არ მიყვარს“) და ტესტის შედეგი — მხოლოდ მაშინ, თუ ჩართავ „შეინახე ჩემი ისტორია“. გამორთვისას შენახული ისტორია და პერსონა მაშინვე იშლება.</li>
+          <li>ისტორია (რა კერძი აგირჩია საიტმა, „დღეს არა“, „არ მიყვარს“) და ტესტის შედეგი — მხოლოდ მაშინ, თუ ჩართავ „შეინახე ჩემი ისტორია“. გამორთვისას შენახული ისტორია და პერსონა მაშინვე იშლება.</li>
           <li>ტესტის პასუხებს რეკლამისთვის ან სხვა მიზნით არ ვიყენებთ — მხოლოდ შენი ბორბლისთვის.</li>
           <li>მონაცემი ინახება Supabase-ში (ევროკავშირი, ფრანკფურტი). თითოეულ ცხრილზე ბაზის დონეზე დაცვაა: შენს ჩანაწერებს მხოლოდ შენ ხედავ.</li>
           <li>ანგარიშის გვერდზე შეგიძლია ჩამოტვირთო ყველაფერი (JSON) ან წაშალო ანგარიში — მასთან ერთად იშლება ფავორიტები, ისტორია, პერსონა და კრიტიკოსის განაცხადი.</li>

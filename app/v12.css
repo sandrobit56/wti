@@ -573,19 +573,20 @@ html body .nb12__end .nb12__cta { height: 56px; padding: 0 36px !important; back
 }
 .nb12__scene:focus { outline: none; }
 
-/* ── hero v0.5: "სუფრის ველი" (components/HeroField.tsx) — final, in the Figma v12 language ────────
-   Same ground, rays, clouds, Hermes and badge as Figma 334:1687 / 358:830; the wheel's place holds a
-   white porcelain plate ringed by twelve dishes, its centre the coral hub. Right column: the order pad
-   (flat, like Figma's "სუფრა" block), then the after-pick steps. No effects the reference doesn't have. */
-.hf12 { position: relative; background: radial-gradient(70% 50% at 40% 26%, #f4e4e7 0%, rgba(255, 255, 255, 0) 100%), #fdf7f8; overflow-x: clip; }
-.hf12__stage { --size: 100px; --plate: 360px; --r: 258px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 620px minmax(0, 1fr); column-gap: 24px;
-  align-items: start; min-height: calc(922px + var(--hh12)); padding: calc(var(--hh12) + 64px) 40px 120px; box-sizing: border-box; }
+/* ── hero v1.0: "სუფრის ველი" (components/HeroField.tsx) — the home hero ───────────────────────────
+   One centred object: rays → twelve dishes → white porcelain plate with the coral hub; the filters sit
+   right under it and what you pick is written round the rim. Ground: Figma's blush diamond (#fdf7f8 →
+   #f7d8dd), the hero rays, both clouds drifting slowly, Hermes and the badge where Figma has them. */
+/* the last stop fades into section 2's ground (#eee2e7, .chapter--blush9), so there is no seam */
+.hf12 { position: relative; overflow: clip; background: linear-gradient(180deg, rgba(238, 226, 231, 0) 72%, #eee2e7 100%), radial-gradient(ellipse 75% 65% at 50% 42%, #fdf7f8 0%, #fbeef0 45%, #f7d8dd 100%); }
+/* the still is white where there is no light: multiply lets the blush ground show through it (no box edge) */
+html.no-webgpu .hf12 { background-blend-mode: multiply, normal, normal; background: url("/collage/hero-rays.webp") calc(50% - 18px) calc(var(--hh12) + 300px - 636px) / 1527px 1140px no-repeat,
+  linear-gradient(180deg, rgba(238, 226, 231, 0) 72%, #eee2e7 100%), radial-gradient(ellipse 75% 65% at 50% 42%, #fdf7f8 0%, #fbeef0 45%, #f7d8dd 100%); }
+.hf12__stage { --size: 100px; --plate: 360px; --r: 252px; position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center;
+  min-height: 1249px; padding: calc(var(--hh12) + 8px) 24px 140px; box-sizing: border-box; }   /* Figma 334:1687 is 1249 tall: room for the clouds and Hermes */
 
-/* centre: rays (the hero's shader, same box as behind the wheel) → dishes → plate */
-.hf12__scene { grid-column: 2; position: relative; width: 620px; height: 620px; margin-top: -40px; }
+.hf12__scene { position: relative; width: 600px; height: 600px; flex: none; }
 .hf12__scene .hero9__rays { left: -86.79%; top: -36.79%; width: 259.11%; height: 173.39%; }
-/* no WebGPU: the hero's baked rays still, its light centred on the plate (image point 782,636 = plate centre; percent positions count from W − 1527, hence 50% − 18px) */
-html.no-webgpu .hf12 { background: url("/collage/hero-rays.webp") calc(50% - 18px) calc(var(--hh12) + 294px - 636px) / 1527px 1140px no-repeat, linear-gradient(180deg, #fff 0, #fff calc(var(--hh12) + 800px), #fdf7f8 100%); }   /* the still's edges are pure white */
 .hf12__field { position: absolute; left: 50%; top: 50%; z-index: 2; width: 0; height: 0; }
 .hf12__dish { position: absolute; left: 0; top: 0; width: var(--size); height: var(--size); margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
   transform: rotate(var(--a)) translateX(calc(var(--r) * .7)) rotate(calc(-1 * var(--a))) scale(.4); opacity: 0; pointer-events: none;
@@ -601,17 +602,16 @@ html.no-webgpu .hf12 { background: url("/collage/hero-rays.webp") calc(50% - 18p
 
 .hf12__plate { position: absolute; left: 50%; top: 50%; z-index: 1; width: var(--plate); height: var(--plate); translate: -50% -50%; display: grid; place-items: center;
   border-radius: 50%; border: 1px solid rgba(59, 55, 49, .1); box-sizing: border-box;
-  background:
-    radial-gradient(circle, transparent 0 63.6%, var(--coral12) 63.8% 64.4%, transparent 64.6%),
-    radial-gradient(circle, #fff 0 62%, #f7f4f1 64%, #fff 66% 100%); }
-/* the hub: the wheel's "დაატრიალე" circle (Figma: coral, 4.7px warm-white ring) */
+  background: radial-gradient(circle, transparent 0 63.6%, var(--coral12) 63.8% 64.4%, transparent 64.6%), radial-gradient(circle, #fff 0 62%, #f7f4f1 64%, #fff 66% 100%); }
+/* the order, written round the rim (Badge12's ring type) */
+.hf12__rim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hf12__rim text { font: 700 11px var(--font); fill: var(--ink11); }
 .hf12__hub { z-index: 3; width: 128px; height: 128px; border-radius: 50%; border: 4.7px solid #f4efe8; background: var(--ink11); color: #fff; cursor: pointer;
   font: 700 17px/1 var(--font); transition: transform .2s; }
 .hf12__hub:hover:not(:disabled) { transform: scale(1.04); }
 .hf12__hub:disabled { opacity: .45; cursor: not-allowed; }
 .hf12__hub:focus-visible { outline: 3px solid var(--text12); outline-offset: 4px; }
 
-/* "who pays": names round the plate in Figma's chip style; the light runs round and stops on one */
 .hf12__seats { position: absolute; inset: 0; z-index: 4; margin: 0; padding: 0; list-style: none; }
 .hf12__seats li { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; height: 40px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--ink11); background: #fdf7f8; color: var(--ink11); font: 700 13px/1 var(--font); white-space: nowrap;
@@ -619,78 +619,70 @@ html.no-webgpu .hf12 { background: url("/collage/hero-rays.webp") calc(50% - 18p
 .hf12__seats li.is-lit { background: var(--ink11); color: var(--paper11); }
 .hf12__seats li.is-payer { background: var(--coral12); border-color: var(--coral12); color: #fff; }
 
-/* Figma's pieces, Figma's places */
-.hf12__clouds { position: absolute; z-index: 0; left: calc(50% - 61px); top: calc(var(--hh12) + 655px); width: 1098px; height: 338px; pointer-events: none; }
+/* under the plate: the filters (idle), then one question at a time (after the pick) */
+.hf12__below { width: min(680px, 100%); margin-top: -12px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.hf12__below :is(h2, p) { margin: 0; }
+.hf12__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.hf12__chip { height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink11); background: rgba(253, 247, 248, .7); color: var(--ink11); cursor: pointer; font: 700 13px/1 var(--font); }
+.hf12__chip:hover:not(:disabled) { background: var(--ink11); color: var(--paper11); }
+.hf12__chip[aria-pressed="true"] { background: var(--ink11); color: var(--paper11); }
+.hf12__chip:disabled { opacity: .35; cursor: not-allowed; }
+.hf12__count, .hf12__credit { font: 400 15px/1.4 var(--font); color: var(--ink11); }
+.hf12__credit { font-size: 12px; margin-top: 4px !important; }
+.hf12__credit a { color: inherit; }
+.hf12__dishname { font: 700 var(--f-m)/1.1 var(--font); color: var(--ink11); }
+.hf12__ask { font: 500 17px/1.4 var(--font); color: var(--text12); }
+.hf12__row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.hf12__btn { display: inline-grid; place-items: center; height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ink11); background: rgba(253, 247, 248, .7);
+  color: var(--ink11); font: 700 15px/1 var(--font); text-decoration: none; cursor: pointer; }
+.hf12__btn:hover { background: var(--ink11); color: var(--paper11); }
+.hf12__go { height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid var(--ink11); background: var(--ink11); color: var(--paper11); cursor: pointer; font: 700 15px/1 var(--font); }
+.hf12__links { display: flex; gap: 20px; justify-content: center; }
+.hf12__link { padding: 4px 0; border: 0; background: none; cursor: pointer; font: 700 15px/1.3 var(--font); color: var(--ink11); text-decoration: underline; text-underline-offset: 3px; }
+.hf12__names, .hf12__votes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hf12__names li, .hf12__votes li { display: flex; align-items: center; gap: 4px; height: 44px; padding: 0 6px 0 14px; border-radius: 999px; border: 1px solid var(--rule11); background: rgba(253, 247, 248, .7); }
+.hf12__names li:last-child:has(.hf12__link) { border-style: dashed; padding-right: 14px; }
+.hf12__names input { width: 9ch; height: 40px; padding: 0; border: 0; background: none; font: 700 15px/1 var(--font); color: var(--ink11); }
+.hf12__x { width: 32px; height: 32px; border: 0; background: none; color: var(--ink11); font-size: 18px; cursor: pointer; }
+.hf12__votes li { gap: 10px; font: 700 15px/1 var(--font); color: var(--ink11); }
+.hf12__no { height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ink11); background: none; color: var(--ink11); font: 700 13px/1 var(--font); cursor: pointer; }
+.hf12__no:disabled { border-color: transparent; font-weight: 400; cursor: default; }
+.hf12 :is(.hf12__below button, .hf12__below a, .hf12__below input):focus-visible { outline: 3px solid var(--text12); outline-offset: 2px; }
+
+/* Figma's pieces: two clouds (drifting a little), Hermes, the badge */
+.hf12__clouds { position: absolute; z-index: 0; pointer-events: none; animation: hf12-drift 28s ease-in-out infinite alternate; }
 .hf12__clouds img { width: 100%; height: 100%; object-fit: contain; }
+.hf12__clouds--l { left: -260px; top: calc(var(--hh12) + 560px); width: 900px; height: 280px; animation-duration: 34s; animation-direction: alternate-reverse; }
+.hf12__clouds--r { left: calc(50% - 61px); top: calc(var(--hh12) + 655px); width: 1098px; height: 338px; }
+@keyframes hf12-drift { from { translate: -28px 0; } to { translate: 28px 0; } }
 .hf12__hermes { position: absolute; z-index: 1; right: 53px; top: calc(var(--hh12) + 782px); width: 256px; height: auto; pointer-events: none; }
 html body .hf12__badge { position: absolute !important; z-index: 3; left: 58px; top: 802px; }
 
-/* right column: the order pad, then the steps — flat, like Figma's "სუფრა" (coral head line, hairline rows) */
-.hf12__panel { grid-column: 3; justify-self: end; position: relative; z-index: 5; width: 320px; display: flex; flex-direction: column; gap: 14px; }
-.hf12__panel :is(h2, h3, p) { margin: 0; }
-.hf12__pad-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--ink11); }
-.hf12__pad-head h2 { font: 700 var(--f-m)/1.1 var(--font); color: var(--ink11); }
-.hf12__pad-head span { font: 500 15px/1 var(--font); color: var(--ink11); }
-.hf12__lines { margin: -6px 0 0; padding: 0; list-style: none; counter-reset: line; }
-.hf12__lines li { counter-increment: line; display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--rule11); }
-.hf12__lines li::before { content: counter(line) "."; width: 16px; font: 500 13px/1 var(--font); color: var(--rule11); }
-.hf12__lines li span { flex: 1; font: 700 15px/1.2 var(--font); color: var(--ink11); }
-.hf12__lines li.is-empty span { font-weight: 400; color: var(--rule11); }
-.hf12__lines button { width: 32px; height: 32px; border: 0; background: none; color: var(--ink11); font: 400 18px/1 var(--font); cursor: pointer; }
-.hf12__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.hf12__chip { height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink11); background: none; color: var(--ink11); cursor: pointer; font: 700 13px/1 var(--font); }
-.hf12__chip:hover { background: var(--ink11); color: var(--paper11); }
-.hf12__note, .hf12__count, .hf12__muted, .hf12__sub, .hf12__credit { font: 400 15px/1.4 var(--font); color: var(--ink11); }
-.hf12__credit { font-size: 12px; margin-top: 4px !important; }
-.hf12__credit a { color: inherit; }
-.hf12__panel :is(button, a, input, select):focus-visible { outline: 3px solid var(--text12); outline-offset: 2px; }
-
-.hf12__wait { font: 400 15px/1.4 var(--font); color: var(--ink11); }
-.hf12__picked { padding-bottom: 8px; border-bottom: 1px solid var(--ink11); }
-.hf12__eyebrow { font: 500 15px/1.3 var(--font); color: var(--ink11); }
-.hf12__dishname { font: 700 var(--f-m)/1.1 var(--font); color: var(--ink11); }
-.hf12__ask { font: 500 17px/1.4 var(--font); color: var(--text12); }
-.hf12__row { display: flex; flex-wrap: wrap; gap: 8px; }
-.hf12__btn { flex: 1 1 auto; display: inline-grid; place-items: center; height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink11);
-  background: none; color: var(--ink11); font: 700 15px/1 var(--font); text-decoration: none; cursor: pointer; }
-.hf12__btn:hover { background: var(--ink11); color: var(--paper11); }
-.hf12__go { height: 52px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--ink11); background: var(--ink11); color: var(--paper11); cursor: pointer; font: 700 16px/1 var(--font); }
-.hf12__go:disabled { opacity: .45; cursor: not-allowed; }
-.hf12__link { align-self: flex-start; padding: 4px 0; border: 0; background: none; cursor: pointer; font: 700 15px/1.3 var(--font); color: var(--ink11); text-decoration: underline; text-underline-offset: 3px; }
-.hf12__names, .hf12__votes, .hf12__venues { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.hf12__names li, .hf12__votes li, .hf12__venues li { display: flex; align-items: center; gap: 8px; min-height: 44px; border-bottom: 1px solid var(--rule11); }
-.hf12__names input { flex: 1; height: 40px; padding: 0; border: 0; background: none; font: 700 15px/1 var(--font); color: var(--ink11); }
-.hf12__x { width: 32px; height: 32px; border: 0; background: none; color: var(--ink11); font-size: 18px; cursor: pointer; }
-.hf12__votes li { justify-content: space-between; font: 700 15px/1 var(--font); color: var(--ink11); }
-.hf12__no { height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ink11); background: none; color: var(--ink11); font: 700 13px/1 var(--font); cursor: pointer; }
-.hf12__no:disabled { border-color: transparent; font-weight: 400; cursor: default; }
-.hf12__select { display: flex; flex-direction: column; gap: 6px; font: 500 13px/1 var(--font); color: var(--ink11); }
-.hf12__select select { height: 44px; padding: 0 10px; border-radius: 0; border: 0; border-bottom: 1px solid var(--ink11); background: none; font: 700 15px/1 var(--font); color: var(--ink11); }
-.hf12__venues a { flex: 1; display: flex; justify-content: space-between; gap: 12px; color: var(--ink11); text-decoration: none; font: 700 15px/1.3 var(--font); }
-.hf12__venues a span { font-weight: 400; white-space: nowrap; }
-
-@media (max-width: 1279px) and (min-width: 1100px) {
-  .hf12__stage { grid-template-columns: minmax(0, 1fr) 560px minmax(0, 1fr); }
-  .hf12__scene { width: 560px; height: 560px; }
-  .hf12__stage { --plate: 320px; --r: 236px; --size: 90px; }
-  .hf12__panel { width: 280px; }
-}
 @media (max-width: 1099px) {
-  .hf12__stage { grid-template-columns: 1fr; justify-items: center; row-gap: 40px; min-height: 0; padding: calc(var(--hh12) + 40px) 24px 80px; }
-  .hf12__scene, .hf12__panel { grid-column: 1; }
-  .hf12__panel { justify-self: center; width: min(520px, 100%); }
   .hf12__hermes, html body .hf12__badge { display: none !important; }
-  .hf12__clouds { left: -54px; top: auto; bottom: 0; width: 700px; height: 242px; }
+  .hf12__clouds--r { left: auto; right: -300px; }
 }
 @media (max-width: 760px) {
-  .hf12__stage { --plate: 196px; --r: 146px; --size: 58px; padding: calc(var(--hh12) + 24px) 16px 120px; row-gap: 24px; }
-  .hf12__scene { width: 360px; height: 360px; margin-top: 0; }
+  .hf12__stage { --plate: 196px; --r: 146px; --size: 58px; min-height: 0; padding: calc(var(--hh12) + 8px) 16px 170px; }
+  .hf12__scene { width: 360px; height: 360px; }
+  .hf12__below { margin-top: 0; }
   .hf12__hub { width: 92px; height: 92px; border-width: 3.5px; font-size: 14px; }
+  .hf12__rim text { font-size: 13px; }
+  .hf12__chip { height: 36px; padding: 0 10px; font-size: 13px; }
   .hf12__seats li { height: 32px; padding: 0 10px; font-size: 12px; transform: rotate(calc(360deg / var(--n) * var(--i) - 90deg)) translateX(calc(var(--plate) / 2 + 26px)) rotate(calc(-360deg / var(--n) * var(--i) + 90deg)); }
-  .hf12__clouds { display: none; }   /* Figma 358:830: no clouds in the phone hero, the pad needs a clean ground */
-  html.no-webgpu .hf12 { background-size: 760px 568px, auto; background-position: calc(50% - 9px) calc(var(--hh12) + 204px - 316px), 0 0; }
+  .hf12__clouds--l { top: auto; bottom: 8px; left: -120px; width: 560px; height: 150px; }   /* under the content, whole (no cut edge) */
+  .hf12__clouds--r { display: none; }
+  html.no-webgpu .hf12 { background-size: 760px 568px, auto, auto; background-position: calc(50% - 9px) calc(var(--hh12) + 188px - 316px), 0 0, 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hf12__dish, .hf12--landed .hf12__dish.is-winner { transition: opacity .2s; }
-  .hf12--stirring .hf12__field { animation: none; }
+  .hf12--stirring .hf12__field, .hf12__clouds { animation: none; }
 }
+
+/* place picker sheet (Home.tsx): neighbourhood / my location / radius, chips in the v12 outline style */
+.place12 { display: flex; flex-direction: column; gap: 16px; }
+.place12__list { display: flex; flex-wrap: wrap; gap: 6px; }
+.place12 button { height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink11); background: none; color: var(--ink11); font: 700 13px/1 var(--font); cursor: pointer; }
+.place12 button[aria-pressed="true"], .place12 button:hover { background: var(--ink11); color: var(--paper11); }
+.place12 .place12__me { align-self: flex-start; height: 48px; padding: 0 20px; background: var(--ink11); color: var(--paper11); font-size: 15px; }
+.place12__error { margin: 0; font: 400 15px/1.4 var(--font); color: var(--ink11); }
