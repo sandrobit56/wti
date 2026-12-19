@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
+ * Version:     v14 (2026-12-19): the closed notebook leans towards the cursor; scroll hook shared. v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
  *              open, then a slow-scroll scene that scatters things out of it; only the technique, our style)
  * Description: The critic's notebook. Closed: a scattered-type question and a coral collage notebook
  *   that says "გახსენი". Opened: the cover swings open and the section becomes a scroll scene — our
@@ -17,7 +17,8 @@
  */
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useScrollProgress } from "./useScrollProgress";
 
 type Props = { onJoin: () => void; done: boolean };
 
@@ -42,26 +43,6 @@ const STEPS = [
 ] as const;
 
 /** Writes scroll progress through `el` (0 at its top, 1 when its end reaches the viewport bottom) into --p. */
-function useScrollProgress(el: React.RefObject<HTMLElement | null>, on: boolean) {
-  useEffect(() => {
-    const node = el.current;
-    if (!on || !node) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const r = node.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-      node.style.setProperty("--p", p.toFixed(4));
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
-  }, [el, on]);
-}
-
 export function CriticNotebook({ onJoin, done }: Props) {
   const [open, setOpen] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
@@ -82,6 +63,14 @@ export function CriticNotebook({ onJoin, done }: Props) {
       {!open && (
         <div className="nb12__closed">
           <button type="button" className="nb12__book" onClick={openBook} aria-expanded={false} aria-controls="nb12-scene"
+            onPointerMove={(e) => {
+              // the closed notebook leans towards the cursor (mouse only): a small, physical invitation to open it
+              if (e.pointerType !== "mouse") return;
+              const b = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty("--tx", String(((e.clientX - b.left) / b.width - 0.5).toFixed(3)));
+              e.currentTarget.style.setProperty("--ty", String(((e.clientY - b.top) / b.height - 0.5).toFixed(3)));
+            }}
+            onPointerLeave={(e) => { e.currentTarget.style.setProperty("--tx", "0"); e.currentTarget.style.setProperty("--ty", "0"); }}
             aria-label="გახსენი კრიტიკოსის ბლოკნოტი">
             <span className="nb12__cover">
               <span className="nb12__band" aria-hidden="true" />

@@ -62,9 +62,7 @@ export function JoinCritics() {
 
   return (
     <section className="join9 join12 sect" id="join" aria-labelledby="join-title">
-      {/* v12.2: the question as scattered type (sizes, tracking and one coral word carry the rhythm);
-          the accessible name stays the plain sentence */}
-      {/* our established v12 heading (Figma 281:30: Mtavruli, bold) + body text, centred above the notebook */}
+      {/* v14: the question is smaller and sits on the notebook's shoulder; the notebook is the object */}
       <div className="join12__head">
         <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
       </div>

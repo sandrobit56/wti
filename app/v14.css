@@ -37,7 +37,7 @@ html body::before { content: ""; position: fixed; inset: -20%; z-index: -1; poin
 /* sections stop painting their own blocks; their clouds and statues stay */
 html body main div.chapter.chapter, html.no-webgpu body main div.chapter.chapter, html body main div.chapter.chapter::before, html body main div.chapter.chapter::after,
 html body main .persona12__head, html body main section#join.join12, html body main section#paths, html body main section#persona,
-html body footer, html body footer * { background-color: transparent !important; background-image: none !important; }
+html body footer.foot14 { background-color: transparent !important; }
 html body .hf12, html.no-webgpu body .hf12 { background-color: transparent !important; }
 html body::after { display: none !important; }   /* the old film grain is not part of the Figma style */
 html body .hf12 { background-image: none !important; }
@@ -155,7 +155,7 @@ html body main > div { counter-increment: frame; position: relative; border-radi
 html body main > div::after { content: counter(frame, decimal-leading-zero); position: absolute; z-index: 7; left: 24px; bottom: 20px; pointer-events: none;
   font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--p-coral); opacity: .7; }
 html body main > div:first-child::after { left: auto; right: 24px; }
-html body footer { margin: 8px; border-radius: 22px; overflow: clip; outline: 1px solid rgba(255, 61, 94, .14); outline-offset: -1px; }
+
 
 /* nav: quiet text inside the first frame; the glass appears only once you scroll */
 html body .header9 { padding: 16px 24px 0 !important; }
@@ -191,3 +191,87 @@ html body .header9 .header9__nav a.on::before { content: ""; position: absolute;
 @media (hover: none) { .peek14 { display: none; } }
 
 @media (prefers-reduced-motion: reduce) { .hf12__rays14 line { animation: none; stroke-dashoffset: 0; } .hf12__slot span { animation: none; translate: 0 calc((var(--n) - 1) * var(--f-m) * -1.2); } .peek14 { transition: none; } }
+
+
+/* ── v14.2: sections 2, 3, 4 and the footer ───────────────────────────────────────────────────── */
+
+/* section 2 — places as an index: number · name · a big distance; hairline rows, nothing else */
+.idx14 { margin: 8px 0 0; padding: 0; list-style: none; border-top: 1px solid rgba(255, 61, 94, .25); }
+.idx14 li { border-bottom: 1px solid rgba(255, 61, 94, .25); }
+.idx14__row { display: grid; grid-template-columns: 36px 1fr auto; align-items: baseline; gap: 12px; padding: 14px 4px; color: var(--text12); text-decoration: none;
+  transition: padding .35s var(--ease-out), color .2s; }
+.idx14__row small { font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--p-coral); }
+.idx14__row b { font: 600 17px/1.3 var(--font); }
+.idx14__row span { font: 300 34px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--p-ink); letter-spacing: -.02em; }
+.idx14__row span i { font: 500 13px/1 var(--font); font-style: normal; margin-left: 3px; color: var(--p-coral); }
+.idx14__row:hover { padding-left: 16px; color: var(--p-ink); }
+.idx14__note { padding: 16px 4px; font: 400 15px/1.4 var(--font); color: var(--p-ink); }
+html body .paths9__group { margin: 12px 0 0 !important; font: 500 15px/1.4 var(--font) !important; color: var(--p-ink) !important; }
+html body .paths9__cta { display: flex !important; align-items: center; gap: 12px !important; margin-top: 20px !important; }
+html body .paths9__cta .btn9 { flex: 0 1 auto !important; }
+html body .paths9__cta .icon9 { width: 48px; height: 48px; }
+/* the name follows the plate's lower rim, in the plate's own coral */
+html body .paths9__card > .dish9 { overflow: visible !important; }
+.dish9__name { position: absolute; inset: -4%; z-index: 4; width: 108%; height: 108%; pointer-events: none; overflow: visible; }
+.dish9__name text { font: 700 13px var(--font); fill: var(--p-coral); }
+.dish9__name textPath { animation: v14-name .9s var(--ease-out) both; }
+@keyframes v14-name { from { opacity: 0; } to { opacity: 1; } }
+html body .dish9 .dish9__pill { display: none !important; }
+
+/* section 3 — the persona parade */
+.parade14 { --gap: 300px; position: relative; height: calc(var(--n) * 55svh); }
+.parade14__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center;
+  padding: calc(var(--hh12) + 24px) 24px 40px; box-sizing: border-box; }
+.parade14__sky { position: absolute !important; inset: 0 !important; z-index: 0; opacity: .9; }
+html body .parade14__title { position: relative; z-index: 2; margin: 0 !important; font: 700 48px/1.1 var(--font) !important; color: var(--text12) !important; text-align: center; }
+.parade14__row { position: relative; z-index: 1; width: 100%; height: 100%; margin: 0; padding: 0; list-style: none; }
+.parade14__row li { --d: calc(var(--i) - var(--p, 0) * (var(--n) - 1)); --ad: max(var(--d), calc(var(--d) * -1));
+  position: absolute; left: 50%; bottom: 0; width: 280px; margin-left: -140px;
+  transform: translateX(calc(var(--d) * var(--gap))) translateY(calc(var(--ad) * 18px)) scale(calc(1 - min(var(--ad), 3) * .2));
+  transform-origin: 50% 100%; opacity: calc(1 - max(var(--ad) - 2.2, 0)); z-index: calc(10 - round(var(--ad))); }
+.parade14__row button { display: flex; flex-direction: column; align-items: center; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.parade14__statue { width: 100%; height: auto; max-height: 34svh; object-fit: contain; object-position: bottom; transition: filter .4s; }
+.parade14__plinth { width: 56%; height: auto; max-height: 18svh; object-fit: contain; object-position: top; margin-top: -6px; }
+.parade14__row li:not(.is-mid) .parade14__statue { filter: saturate(.7) brightness(1.04); }
+.parade14__row button:focus-visible { outline: 3px solid var(--text12); outline-offset: 6px; border-radius: 12px; }
+.parade14__caption { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 16px; }
+.parade14__index { font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--p-coral); }
+.parade14__caption b { font: 700 32px/1.2 var(--font); color: var(--p-ink); animation: v14-rise .5s var(--ease-out) both; animation-timeline: auto; }
+html body .parade14__cta { position: relative; z-index: 2; margin-top: 16px !important; }
+.parade14--done .parade14__caption b { color: var(--p-coral); }
+@media (max-width: 760px) {
+  .parade14 { --gap: 52vw; height: calc(var(--n) * 45svh); }
+  .parade14__stage { padding-bottom: 104px; }   /* the floating tab bar sits over the last 90px */
+  .parade14__row li { width: 46vw; margin-left: -23vw; }
+  .parade14__caption b { font-size: 24px; }
+  html body .parade14__title { font-size: 30px !important; }
+  .parade14__statue { max-height: 30svh; }
+}
+
+/* section 4 — the question steps back, the notebook is the object (it leans towards the cursor and floats) */
+html body #join .join12__head .join9__q { font-size: 56px !important; line-height: 1.15 !important; margin-bottom: 0 !important; }
+@media (max-width: 1099px) { html body #join .join12__head .join9__q { font-size: 44px !important; } }
+@media (max-width: 760px) { html body #join .join12__head .join9__q { font-size: 30px !important; } }
+html body #join.join12 { gap: 40px; padding-top: 96px !important; }
+.nb12__book { --tx: 0; --ty: 0; transform: rotateY(calc(var(--tx) * 18deg)) rotateX(calc(var(--ty) * -14deg)); transform-style: preserve-3d; transition: transform .25s var(--ease-out); }
+.nb12:not(.is-open) .nb12__cover { animation: v14-float 6s ease-in-out infinite; }
+@keyframes v14-float { 50% { translate: 0 -10px; rotate: -1.5deg; } }
+.nb12__cover { box-shadow: none !important; }
+
+/* footer — one quiet row, the credits, and the name as the closing image */
+.foot14 { position: relative; margin: 8px; padding: 28px 32px 0; border-radius: 22px; overflow: clip; outline: 1px solid rgba(255, 61, 94, .14); outline-offset: -1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(247, 216, 221, .5)); }
+.foot14__row { display: flex; align-items: center; gap: 32px; }
+.foot14__nav { display: flex; gap: 28px; margin: 0 auto; }
+.foot14 a { color: rgba(217, 47, 76, .7); font: 500 14px/1 var(--font); text-decoration: none; transition: color .2s; }
+.foot14 a:hover { color: var(--p-ink); }
+.foot14__credit { margin: 28px 0 0; font: 400 13px/1.4 var(--font); color: rgba(217, 47, 76, .6); }
+.foot14__word { margin: 8px 0 0; font: 800 min(15.5vw, 230px)/.82 var(--font); letter-spacing: -.03em; text-align: center; white-space: nowrap; translate: 0 18%;
+  background: linear-gradient(180deg, var(--p-coral), var(--p-300)); -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; }
+@media (max-width: 760px) {
+  .foot14 { margin: 6px 6px 96px; padding: 22px 18px 0; border-radius: 18px; }
+  .foot14__row { flex-wrap: wrap; gap: 16px; }
+  .foot14__nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: 8px; }
+  .foot14__nav-end { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .nb12__cover { animation: none !important; } .nb12__book { transition: none; } }

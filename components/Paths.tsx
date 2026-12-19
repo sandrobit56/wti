@@ -3,7 +3,10 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v13.1 (2026-12-19): hovering a place shows the dish beside the cursor (quynh.moe). v13 polish: shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ * Version:     v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
+ *              distance), one primary button and a share icon; the dish name is written along the plate's rim;
+ *              the plate/map switch and the source line are gone (the map link is the primary button).
+ *              v13.1 (2026-12-19): hovering a place shows the dish beside the cursor (quynh.moe). v13 polish: shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
  *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
@@ -26,26 +29,20 @@
  */
 "use client";
 
-import { FavButton } from "./account/FavButton";
 import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import { mergePlacements, type Placement } from "@/lib/offers.ts";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { shareText } from "@/lib/share.ts";
 import type { Dish } from "@/lib/catalog.ts";
 import { dishImage } from "@/lib/cutouts.ts";
 import { Lines } from "./Lines";
-import { ReportButton } from "./ReportButton";
 import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
 
 // WebGL map: client-only and loaded on demand, so the page's first paint doesn't pay for it
-const VenueMap = dynamic(() => import("./VenueMap"), { ssr: false, loading: () => <div className="map9 map9--loading">რუკა იტვირთება…</div> });
 
-type View = "plate" | "map";
 const NO_OFFERS: Placement<VenueMatch>[] = [];   // filled from the offers API once partners exist (roadmap v12)
-const TBILISI = { lat: 41.6938, lng: 44.8015 };   // Freedom Square — the map's centre before a neighbourhood is chosen
 
 async function share(text: string, url: string): Promise<"shared" | "copied"> {
   if (navigator.share) { await navigator.share({ text, url }); return "shared"; }
@@ -122,25 +119,21 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
   const seat = table ? Math.min(active, table.length - 1) : 0;   // the table can shrink under us
   const dish = table ? table[seat].dish : single;
   const [way, setWay] = useState<Way>("go");
-  const [view, setView] = useState<View>("plate");
   const [peek, setPeek] = useState(false);
-  const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const venues = useNearbyVenues(dish, place, radius, 5);
   const nearArea = place && place.label !== MY_LOCATION ? place.label : null;
   const term = group?.searchTerm ?? dish?.search ?? "";
   const delivery = deliveryLinks({ district: place?.wolt ?? null, surface: "paths" });
   const all = venues.kind === "ready" ? venues.venues : [];
-  const organic = view === "map" ? all : all.slice(0, 3);
+  const organic = all.slice(0, 3);
   // paid placements go through one rule set (lib/offers.ts); none are sold yet, so this is the organic list
   const ranked = mergePlacements(organic, NO_OFFERS, (v) => v.id, () => true);
-  const near = ranked.map((r) => r.item);   // list and map show the same venues, same numbers
-  const chosen = near.find((v) => v.id === picked) ?? null;
-  const mapOn = view === "map" && !!dish && way === "go";
+  const near = ranked.map((r) => r.item);
 
   const onShare = async () => {
     if (!dish) return;
-    try { setNote((await share(shareText(dish.name, chosen?.name ?? null), location.origin)) === "copied" ? "ბმული დაკოპირდა" : null); }
+    try { setNote((await share(shareText(dish.name, null), location.origin)) === "copied" ? "ბმული დაკოპირდა" : null); }
     catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
   };
 
@@ -171,7 +164,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                 <div className="paths9__tablebox">
                   <ul className="paths9__table" role="radiogroup" aria-label="სუფრის კერძები">
                     {table.map((t, i) => (
-                      <li key={i}><button role="radio" aria-checked={i === seat} className={i === seat ? "on" : ""} onClick={() => { setActive(i); setPicked(null); }}>
+                      <li key={i}><button role="radio" aria-checked={i === seat} className={i === seat ? "on" : ""} onClick={() => setActive(i)}>
                         {t.dish.name} <span>{t.name}</span>
                       </button></li>
                     ))}
@@ -179,45 +172,37 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                 </div>
               )}
               <div className="paths9__act">
-                <ul className="rows9">
+                {/* places as an index: number, name, distance — the whole row is the link (quynh.moe's list rhythm) */}
+                <ol className="idx14">
                   {way === "go" && venues.kind === "no-place" && (
-                    <li className="rows9__note"><button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button></li>
+                    <li className="idx14__note"><button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button></li>
                   )}
-                  {way === "go" && venues.kind === "loading" && <li className="rows9__note">ვეძებ ახლოს…</li>}
-                  {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა — {venues.message}</li>}
-                  {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="rows9__note">{radius} კმ-ში ვერ ვიპოვე — სცადე რუკაზე.</li>}
+                  {way === "go" && venues.kind === "loading" && <li className="idx14__note">ვეძებ…</li>}
+                  {way === "go" && venues.kind === "error" && <li className="idx14__note">{venues.message}</li>}
+                  {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="idx14__note">{radius} კმ-ში არაფერია</li>}
                   {way === "go" && ranked.map(({ item: v, sponsor }, i) => (
-                    <li key={v.id}>{view === "map"
-                      ? <div className={v.id === picked ? "row9 row9--pick is-on" : "row9 row9--pick"}>
-                          <button className="row9__main" onClick={() => setPicked(v.id === picked ? null : v.id)} aria-expanded={v.id === picked}>
-                            <span><b className="row9__n">{i + 1}</b>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span>
-                          </button>
-                          {v.id === picked && (
-                            <div className="row9__more">
-                              {v.address && <span>{v.address}</span>}
-                              {v.byName && <span className="row9__why">✓ სახელშია</span>}
-                              <span className="row9__go">
-                                <a href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer">მარშრუტი ↗</a>
-                                {v.website && <a href={v.website} target="_blank" rel="noreferrer">საიტი ↗</a>}
-                                <FavButton kind="venue" id={v.id} name={v.name} />
-                                {dish && <ReportButton dish={dish.slug} dishName={dish.name} venue={{ id: v.id, name: v.name }} />}
-                              </span>
-                            </div>
-                          )}
-                        </div>
-                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}><span>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
+                    <li key={v.id}>
+                      <a className="idx14__row" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}>
+                        <small>{String(i + 1).padStart(2, "0")}</small>
+                        <b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</b>
+                        <span>{v.distanceKm < 1 ? Math.round(v.distanceKm * 1000) : v.distanceKm.toFixed(1)}<i>{v.distanceKm < 1 ? "მ" : "კმ"}</i></span>
+                      </a>
+                    </li>
                   ))}
-                  {way === "go" && ranked.length > 0 && (
-                    <li className="rows9__note rows9__src">ადგილები: Overture Maps</li>
-                  )}
-                  {way === "order" && delivery.slice(1).map((d) => (
-                    <li key={d.id}><a className="row9" href={d.url} target="_blank" rel="noreferrer"><span><i style={{ background: d.dot }} />{d.name}</span><span>↗</span></a></li>
+                  {way === "order" && delivery.slice(1).map((d, i) => (
+                    <li key={d.id}>
+                      <a className="idx14__row" href={d.url} target="_blank" rel="noreferrer">
+                        <small>{String(i + 1).padStart(2, "0")}</small><b>{d.name}</b><span>↗</span>
+                      </a>
+                    </li>
                   ))}
-                </ul>
-                {group && <p className="paths9__group"><strong>{group.summary}</strong><br />{group.dishes.join(" · ")}</p>}
+                </ol>
+                {group && <p className="paths9__group">{group.dishes.join(" · ")}</p>}
                 <div className="paths9__cta">
                   {main && <a className="btn9" href={main.href} target="_blank" rel="noreferrer">{main.label}</a>}
-                  <button className="btn9 btn9--light" onClick={onShare}>გაუზიარე</button>
+                  <button className="icon9" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  </button>
                 </div>
                 {note && <p className="paths9__note" role="status">{note}</p>}
               </div>
@@ -225,26 +210,18 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
           )}
         </div>
 
-        {mapOn ? (
-          <figure className="mapbox9">
-            <VenueMap center={place?.center ?? TBILISI} radiusKm={radius} venues={near} selected={picked} onSelect={setPicked} />
-          </figure>
-        ) : (
-        /* Figma 211:100: the dish served on a ceramic plate; its name in a coral pill at the rim */
+        {/* Figma 211:100: the dish served on a ceramic plate; its name is written along the rim, not in a pill */}
         <figure className={dish ? "dish9" : "dish9 dish9--empty"}>
           <Image className="dish9__rim" src="/fig/plate-rim.webp" alt="" aria-hidden="true" width={1233} height={1252} sizes="(max-width: 760px) 92vw, 493px" />
           <div className="dish9__food">
             {dish && <Image key={dish.slug} className="dish9__photo" src={dishImage(dish.slug).src} alt={dish.name} width={726} height={726} sizes="(max-width: 760px) 70vw, 363px" />}
-            <figcaption className="dish9__pill"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
           </div>
+          <svg className="dish9__name" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="dish9-arc" d="M22 100 a78 78 0 0 0 156 0" /></defs>
+            <text><textPath href="#dish9-arc" startOffset="50%" textAnchor="middle" key={dish?.slug ?? "none"}>{dish ? dish.name : "შენი კერძი"}</textPath></text>
+          </svg>
+          <figcaption className="sr-only"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
         </figure>
-        )}
-        {dish && way === "go" && (
-          <div className="seg9 paths9__view" role="radiogroup" aria-label="ხედი">
-            <button role="radio" aria-checked={view === "plate"} className={view === "plate" ? "on" : ""} onClick={() => setView("plate")}>თეფში</button>
-            <button role="radio" aria-checked={view === "map"} className={view === "map" ? "on" : ""} onClick={() => setView("map")}>რუკა</button>
-          </div>
-        )}
       </div>
       <div className="paths9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
       <Image className="paths9__courier" src="/collage/courier-scooter.webp" alt="" aria-hidden="true" width={458} height={456} sizes="183px" />

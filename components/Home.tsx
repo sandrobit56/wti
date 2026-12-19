@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-18
- * Version:     v1.2 — "სად შეჭამ?" flies the dish from the hero plate onto section 2's plate.
+ * Version:     v1.3 — the persona parade replaces the gallery popup.
+ *              v1.2 — "სად შეჭამ?" flies the dish from the hero plate onto section 2's plate.
  *              v1.1 — the hero no longer opens the dish card (two buttons per step); quiz and gallery still do.
  *              v1.0 — replaces Randomizer.tsx (the wheel). The hero is <HeroField/>; its pick flows into
  *              "სად შეჭამ?" (dish + who eats), the quiz persona and the "არ მიყვარს" / "დღეს არა" lists flow
@@ -24,7 +25,6 @@ import { AccountProvider, useAccount } from "./account/AccountProvider";
 import { HeroField, type HeroPick } from "./HeroField";
 import { Paths } from "./Paths";
 import { PersonaSection } from "./PersonaSection";
-import { PersonaGallery } from "./PersonaGallery";
 import { Quiz } from "./Quiz";
 import { ResultModal } from "./ResultModal";
 import { JoinCritics } from "./JoinCritics";
@@ -80,7 +80,6 @@ function App() {
   const [pick, setPick] = useState<HeroPick>(null);
   const [card, setCard] = useState<Dish | null>(null);         // the dish card (ResultModal)
   const [quizOpen, setQuizOpen] = useState(false);
-  const [galleryOpen, setGalleryOpen] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
   const heroRef = useRef<HTMLDivElement>(null);
   const pathsRef = useRef<HTMLDivElement>(null);
@@ -195,8 +194,7 @@ function App() {
         </div>
       </div>
       <div className="chapter chapter--plain chapter--dots">
-        <PersonaSection persona={persona} onStart={() => setQuizOpen(true)} onGallery={() => setGalleryOpen(true)} />
-        {galleryOpen && <PersonaGallery current={prefs.persona} onClose={() => setGalleryOpen(false)} onStart={() => { setGalleryOpen(false); setQuizOpen(true); }} onDish={(slug) => { setGalleryOpen(false); openDish(slug); }} />}
+        <PersonaSection persona={persona} onStart={() => setQuizOpen(true)} />
       </div>
       <div className="chapter chapter--plain chapter--paper">
         <JoinCritics />

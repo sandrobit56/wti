@@ -3,23 +3,34 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v13 polish (2026-12-19): no tagline. copy without the wheel (2026-12-18). v1.0 — v12 (Figma 334:1771, also on 363:2089/2155/2238/2360)
- * Description: The one footer for every page (home, account, privacy): logo, tagline, privacy link on
- *   a cream→blush gradient with the rings shader and the cloud pattern (styles in app/v12.css).
- *   One component so the pages can't drift apart again.
+ * Version:     v14.0 — a refined last frame: one quiet row (logo · the four sections · privacy),
+ *              the data credits that used to sit in section 2, and the name set very large and cropped
+ *              by the frame's bottom edge, as one closing image. v13 — logo + privacy link on the rings shader.
+ * Description: The one footer for every page (home, account, privacy). Links point to "/#section" so the
+ *              same footer works away from the home page. Styles: app/v14.css (.foot14).
  */
 import Image from "next/image";
 import Link from "next/link";
-import { FigmaFill9 } from "./FigmaShaders";
+
+const LINKS = [
+  { id: "wheel", label: "აირჩიე" },
+  { id: "paths", label: "ადგილები" },
+  { id: "persona", label: "ტესტი" },
+  { id: "join", label: "კრიტიკოსი" },
+] as const;
 
 export function SiteFooter() {
   return (
-    <footer className="footer footer11 footer12">
-      <FigmaFill9 name="footerRings" className="footer12__rings" />
-      <div className="footer11__row">
-        <Image src="/logo.svg" alt="რა ვჭამოთ?" width={45} height={45} />
-        <Link href="/privacy" className="footer__link">კონფიდენციალურობა</Link>
+    <footer className="foot14">
+      <div className="foot14__row">
+        <Link href="/#wheel" className="foot14__logo" aria-label="რა ვჭამოთ? — მთავარი"><Image src="/logo.svg" alt="" width={44} height={40} /></Link>
+        <nav className="foot14__nav" aria-label="სექციები">
+          {LINKS.map((l) => <Link key={l.id} href={`/#${l.id}`}>{l.label}</Link>)}
+        </nav>
+        <Link href="/privacy" className="foot14__nav-end">კონფიდენციალურობა</Link>
       </div>
+      <p className="foot14__credit">თბილისი · ადგილები: Overture Maps · ფოტოები: Wikimedia Commons</p>
+      <p className="foot14__word" aria-hidden="true">რა ვჭამოთ?</p>
     </footer>
   );
 }

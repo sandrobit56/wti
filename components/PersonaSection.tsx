@@ -4,90 +4,67 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v13 polish (2026-12-19): no lead line before the quiz — the cards say it. copy without the wheel (2026-12-18). v6.0 — v12 (Figma 334:1739): a plain header band (title, one line, coral badge to the critics)
- *              over a cloud stage (Figma "Clouds", new params) with three marble columns; your card stands on
- *              the middle one, two other personas on the sides (decoration). v5.0 — Sandro's frame 277:2: one stage for both states — a cloud sky (Figma "Clouds"
- *              shader, 20%), the card centred on a marble column, the two buttons on the column's capital.
- *              The name stays the section heading for screen readers; visually the card speaks.
- *              v4.0 — after the test: no text column. The card that came out sits in the centre,
- *              its name as the title; tapping the card flips it to the details (what it means +
- *              which dishes the wheel now favours). Below: "ტესტი თავიდან" and "12 პერსონა".
- *              Before the test: unchanged (eyebrow → title → lead → buttons, card on the right).
- * Description: The persona section of the home page.
+ * Version:     v14.0 — the persona parade. The twelve statues (cut out of their coloured cards, so they
+ *              stand on our pink) pass by on pedestals while you scroll; the one in the middle grows and
+ *              its name sits under it. Your own persona, once you have one, is where the parade stops.
+ *              One button: the quiz. The gallery popup and the side badge are gone: the parade is the gallery.
+ *              v13 — Figma 334:1754: three cards on columns.
+ * Description: Section 3, "გაიგე შენი პერსონა". A tall section with a sticky stage; scroll progress (--p) moves
+ *              the row, so the motion is the reader's own scrolling (nothing plays by itself).
  */
-import { DISHES } from "@/lib/catalog.ts";
-import type { Persona } from "@/lib/personas.ts";
 import Image from "next/image";
-import { useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { PERSONAS, type Persona } from "@/lib/personas.ts";
 import { FigmaFill9 } from "./FigmaShaders";
-import { Badge12 } from "./Badge12";
+import { useScrollProgress } from "./useScrollProgress";
 
-type Props = { persona: Persona | null; onStart: () => void; onGallery: () => void };
+type Props = { persona: Persona | null; onStart: () => void };
 
-/** The two side cards are decoration: other personas, never the one in the middle. */
-const SIDES = ["khinkali", "sushi", "grandma"];
-const sides = (mid: string) => SIDES.filter((id) => id !== mid).slice(0, 2);
+const ALL = Object.values(PERSONAS);
 
-/** Middle card: before the quiz it starts it; after, it flips to show what the persona means. */
-function MiddleCard({ persona, onStart }: { persona: Persona | null; onStart: () => void }) {
-  const [flipped, setFlipped] = useState(false);
-  if (!persona) {
-    return (
-      <button type="button" className="pcard9 persona12__card" onClick={onStart} aria-label="ტესტის დაწყება">
-        <span className="pcard9__inner"><span className="pcard9__face pcard9__front">
-          <Image className="persona9__art" src="/illustrations/personas/tamada.webp" alt="" width={450} height={600} sizes="266px" />
-        </span></span>
-      </button>
-    );
+export function PersonaSection({ persona, onStart }: Props) {
+  const scene = useRef<HTMLElement>(null);
+  // with a result, the parade is ordered so yours is the last stop
+  const order = useMemo(() => (persona ? [...ALL.filter((x) => x.id !== persona.id), persona] : ALL), [persona]);
+  const [mid, setMid] = useState(0);
+  const onProgress = useCallback((p: number) => setMid(Math.round(p * (order.length - 1))), [order.length]);
+  useScrollProgress(scene, true, onProgress);
+  const here = order[mid];
+
+  /** A side statue is a way to get there: scroll until it is the middle one. */
+  function goTo(i: number) {
+    const el = scene.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (span * i) / (order.length - 1), behavior: "smooth" });
   }
-  const favours = DISHES.filter(persona.matches).slice(0, 4).map((d) => d.name);
-  return (
-    <button type="button" className={flipped ? "pcard9 persona12__card is-flipped" : "pcard9 persona12__card"} onClick={() => setFlipped((f) => !f)}
-      aria-pressed={flipped} aria-label={flipped ? "ბარათის წინა მხარე" : "გადააბრუნე ბარათი — დეტალები"}>
-      <span className="pcard9__inner">
-        <span className="pcard9__face pcard9__front">
-          <Image className="persona9__art" src={`/illustrations/personas/${persona.id}.webp`} alt="" width={450} height={600} sizes="266px" />
-        </span>
-        <span className="pcard9__face pcard9__back" aria-hidden={!flipped}>
-          <b>{persona.name}</b>
-          <span className="pcard9__line">{persona.line}</span>
-          {favours.length > 0 && <span className="pcard9__fav">{favours.join(" · ")}</span>}
-        </span>
-      </span>
-    </button>
-  );
-}
 
-export function PersonaSection({ persona, onStart, onGallery }: Props) {
-  const [left, right] = sides(persona?.id ?? "tamada");
   return (
-    <section className={persona ? "persona12 persona12--done sect" : "persona12 sect"} id="persona" aria-labelledby="persona-title">
-      <div className="persona12__head">
-        <div>
-          <h2 id="persona-title" className="persona12__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
-          {persona && <p className="persona12__lead">{persona.line}</p>}
+    <section ref={scene} className={persona ? "parade14 parade14--done sect" : "parade14 sect"} id="persona" aria-labelledby="persona-title"
+      style={{ ["--n" as string]: order.length }}>
+      <div className="parade14__stage">
+        <FigmaFill9 name="personaSky12" className="parade14__sky" />
+        <h2 id="persona-title" className="parade14__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
+
+        <ol className="parade14__row" aria-label="12 პერსონა">
+          {order.map((x, i) => (
+            <li key={x.id} style={{ ["--i" as string]: i }} className={i === mid ? "is-mid" : undefined}>
+              <button type="button" onClick={() => goTo(i)} aria-label={x.name} aria-current={i === mid ? "true" : undefined} tabIndex={i === mid ? 0 : -1}>
+                <Image className="parade14__statue" src={`/illustrations/personas-cut/${x.id}.webp`} alt="" width={640} height={1000} sizes="(max-width: 760px) 50vw, 340px" />
+                <Image className="parade14__plinth" src="/collage/column.webp" alt="" aria-hidden="true" width={388} height={411} sizes="(max-width: 760px) 40vw, 240px" />
+              </button>
+            </li>
+          ))}
+        </ol>
+
+        <div className="parade14__caption" aria-live="polite">
+          <span className="parade14__index">{String(mid + 1).padStart(2, "0")} / {order.length}</span>
+          <b key={here.id}>{persona && here.id === persona.id ? "შენ" : here.name}</b>
         </div>
-        <Badge12 className="persona12__badge" href="#join" words="გახდი კრიტიკოსი" arrow="down" label="გახდი კრიტიკოსი" />
-      </div>
-      <div className="persona12__stage">
-        <FigmaFill9 name="personaSky12" className="persona12__sky" />
-        <div className="persona12__col persona12__col--l" aria-hidden="true">
-          <Image className="persona12__side" src={`/illustrations/personas/${left}.webp`} alt="" width={450} height={600} sizes="178px" />
-          <Image className="persona12__marble" src="/collage/column.webp" alt="" width={388} height={411} sizes="254px" />
-        </div>
-        <div className="persona12__col persona12__col--m">
-          <MiddleCard key={persona?.id ?? "none"} persona={persona} onStart={onStart} />
-          <div className="persona9__btns persona12__btns">
-            <button className="btn9" onClick={onStart}>{persona ? "ტესტი თავიდან" : "გაიარე ტესტი"}</button>
-            <button className="btn9 btn9--light" onClick={onGallery}>12 პერსონა</button>
-          </div>
-          <Image className="persona12__marble" src="/collage/column.webp" alt="" aria-hidden="true" width={388} height={411} sizes="293px" />
-        </div>
-        <div className="persona12__col persona12__col--r" aria-hidden="true">
-          <Image className="persona12__side" src={`/illustrations/personas/${right}.webp`} alt="" width={450} height={600} sizes="203px" />
-          <Image className="persona12__marble" src="/collage/column.webp" alt="" width={388} height={411} sizes="213px" />
-        </div>
+        <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? "ხელახლა" : "გაიარე ტესტი"}</button>
       </div>
     </section>
   );
 }
+
