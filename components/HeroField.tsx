@@ -4,7 +4,10 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-18
- * Version:     1.2 — fewer words: no hint line alone, the table line is just names / „არა“ · N / "X იხდის".
+ * Version:     1.3 — quynh.moe techniques in our style: a thin line from the hub to every dish (the
+ *              reference's radial clock), the order text slowly travels round the rim (its curved
+ *              kinetic type), and the dish name rolls like a slot column before it lands.
+ *              v1.2 — fewer words: no hint line alone, the table line is just names / „არა“ · N / "X იხდის".
  *              v1.1 — simpler: six filters, guests set before the pick (one "+ მეგობრები" chip), and every
  *              step after the pick shows exactly two buttons in Sandro's Figma style (primary coral,
  *              secondary outline); no underlined text links. Tapping the dish on the plate goes back
@@ -148,6 +151,13 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
       <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
         <div className="hf12__scene">
           <HeroRays />
+          {/* quynh.moe's radial clock lines: from the plate's rim out through each dish to the edge; they redraw when the ring changes */}
+          <svg className="hf12__rays14" viewBox="-100 -100 200 200" aria-hidden="true" key={shown.join()}>
+            {shown.map((slug, i) => {
+              const a = ((360 / shown.length) * i - 90) * Math.PI / 180;
+              return <line key={slug} x1={Math.cos(a) * 62} y1={Math.sin(a) * 62} x2={Math.cos(a) * 99} y2={Math.sin(a) * 99} style={{ ["--i" as string]: i }} />;
+            })}
+          </svg>
           <div className="hf12__field" aria-hidden="true">
             {DISHES.map((d) => {
               const seat = shown.indexOf(d.slug);
@@ -167,7 +177,9 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
               <svg className="hf12__rim" viewBox="0 0 200 200" aria-hidden="true">
                 {/* starts at the bottom and runs clockwise, so 50% is the top and the words read upright */}
                 <defs><path id="hf12-rim" d="M100 184 a84 84 0 1 1 0 -168 a84 84 0 1 1 0 168" /></defs>
-                <text><textPath href="#hf12-rim" startOffset="50%" textAnchor="middle">{order}</textPath></text>
+                <text><textPath href="#hf12-rim" startOffset="50%" textAnchor="middle">{order}
+                  <animate attributeName="startOffset" values="50%;54%;46%;50%" dur="9s" repeatCount="indefinite" />
+                </textPath></text>
               </svg>
             )}
             {phase.kind === "idle" && (
@@ -207,7 +219,12 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
               </p>
             </>
           ) : phase.kind === "stirring" ? (
-            <p className="hf12__count" aria-live="polite">ვურევთ…</p>
+            // the reference's rolling column: the names on the ring roll past and stop on the one that lands
+            <div className="hf12__slot" aria-live="polite" aria-label="ვურევთ">
+              <span style={{ ["--n" as string]: shown.length }}>
+                {[...shown.filter((x) => x !== phase.dish.slug), phase.dish.slug].map((slug) => <b key={slug}>{DISHES.find((d) => d.slug === slug)!.name}</b>)}
+              </span>
+            </div>
           ) : (
             <After dish={phase.dish} step={step} names={names} noLeft={noLeft} payer={payer}
               onAnother={another} onAgree={() => setStep("agreed")} onPay={() => { setStep("pay"); whoPays(); }} onWhere={onWhere} />

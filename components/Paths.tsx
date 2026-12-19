@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v13 polish (2026-12-19): shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ * Version:     v13.1 (2026-12-19): hovering a place shows the dish beside the cursor (quynh.moe). v13 polish: shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
  *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
@@ -104,6 +104,18 @@ function useFitScale(): number {
   return k;
 }
 
+/** quynh.moe's hover image: over a place, the dish follows the cursor (mouse only, never on touch). */
+function Peek({ on, src }: { on: boolean; src: string }) {
+  const [pos, setPos] = useState({ x: -999, y: -999 });
+  useEffect(() => {
+    const move = (e: PointerEvent) => { if (e.pointerType === "mouse") setPos({ x: e.clientX, y: e.clientY }); };
+    window.addEventListener("pointermove", move);
+    return () => window.removeEventListener("pointermove", move);
+  }, []);
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={on ? "peek14 is-on" : "peek14"} src={src} alt="" aria-hidden="true" style={{ translate: `${pos.x + 24}px ${pos.y - 80}px` }} />;
+}
+
 export function Paths({ dish: single, table, place, radius, group, onPickPlace, onSpin }: Props) {
   const k = useFitScale();
   const [active, setActive] = useState(0);
@@ -111,6 +123,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
   const dish = table ? table[seat].dish : single;
   const [way, setWay] = useState<Way>("go");
   const [view, setView] = useState<View>("plate");
+  const [peek, setPeek] = useState(false);
   const [picked, setPicked] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const venues = useNearbyVenues(dish, place, radius, 5);
@@ -192,7 +205,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                             </div>
                           )}
                         </div>
-                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
+                      : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}><span>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
                   ))}
                   {way === "go" && ranked.length > 0 && (
                     <li className="rows9__note rows9__src">ადგილები: Overture Maps</li>
@@ -235,6 +248,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
       </div>
       <div className="paths9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
       <Image className="paths9__courier" src="/collage/courier-scooter.webp" alt="" aria-hidden="true" width={458} height={456} sizes="183px" />
+      {dish && <Peek on={peek} src={dishImage(dish.slug).src} />}
     </section>
   );
 }

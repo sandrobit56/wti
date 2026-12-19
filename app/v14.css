@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v14.0 — one style for the whole site, loaded last.
+ * Version:     v14.1 — quynh.moe in our style: framed panels with a gutter, a quiet text nav, section
+ *              numbers in the corner, radial lines on the plate, slot roll, hover image. v14.0 — one style, loaded last.
  * Description: The single visual system on top of the older layers (globals → collage → v8 → v9 → v11 → v12):
  *              - ground: one continuous pink gradient that slowly breathes behind every section (no section
  *                has its own colour block any more, so the story reads as one scene);
@@ -142,3 +143,51 @@ html body .nb12__hint { display: grid; place-items: center; color: var(--p-coral
 /* while the flying copy is on its way, section 2's own photo waits, then fades in under it */
 html body .paths-anchor.is-arriving .dish9__photo { opacity: 0; }
 html body .paths-anchor .dish9__photo { transition: opacity .3s .2s; object-fit: contain !important; }
+
+
+/* ── v14.1: quynh.moe, translated into our pink ───────────────────────────────────────────────────
+   Reference techniques: every screen is a rounded frame sitting in a thin gutter; the nav is quiet text
+   with the current item simply brighter; a small index sits in each frame's corner; lines run from a
+   centre to the items around it; a rolling text column; a picture that follows the cursor. */
+html body main { counter-reset: frame; padding: 8px 8px 0; display: flex; flex-direction: column; gap: 8px; }
+html body main > div { counter-increment: frame; position: relative; border-radius: 22px; overflow: clip;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(253, 247, 248, .35)); outline: 1px solid rgba(255, 61, 94, .14); outline-offset: -1px; }
+html body main > div::after { content: counter(frame, decimal-leading-zero); position: absolute; z-index: 7; left: 24px; bottom: 20px; pointer-events: none;
+  font: 500 13px/1 var(--font); font-variant-numeric: tabular-nums; color: var(--p-coral); opacity: .7; }
+html body main > div:first-child::after { left: auto; right: 24px; }
+html body footer { margin: 8px; border-radius: 22px; overflow: clip; outline: 1px solid rgba(255, 61, 94, .14); outline-offset: -1px; }
+
+/* nav: quiet text inside the first frame; the glass appears only once you scroll */
+html body .header9 { padding: 16px 24px 0 !important; }
+html body .header9 .header9__pill { max-width: none; height: 56px !important; padding: 0 8px 0 16px !important; background: transparent !important; border-color: transparent !important;
+  box-shadow: none !important; backdrop-filter: none; -webkit-backdrop-filter: none; transition: background .35s, border-color .35s, box-shadow .35s; }
+html body .header9.header9--scrolled .header9__pill { background: rgba(253, 247, 248, .78) !important; border-color: rgba(255, 61, 94, .14) !important;
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); }
+html body .header9 .header9__nav::before { display: none; }
+html body .header9 .header9__nav { gap: 28px !important; }
+html body .header9 .header9__nav a { padding: 8px 0 !important; font: 500 14px/1 var(--font) !important; color: rgba(217, 47, 76, .55) !important; transition: color .3s; }
+html body .header9 .header9__nav a:hover, html body .header9 .header9__nav a.on { color: var(--p-ink) !important; }
+html body .header9 .header9__nav a { background-image: none !important; }   /* an older layer drew an underline as a gradient */
+html body .header9 .header9__nav a.on::before { content: ""; position: absolute; left: 50%; bottom: -2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--p-coral); }
+@media (max-width: 760px) { html body .header9 { padding: 14px 16px 0 !important; } html body main { padding: 6px 6px 0; gap: 6px; } html body main > div { border-radius: 18px; } }
+
+/* radial lines (the reference's clock): rim → through each dish → edge, drawn one after another */
+.hf12__rays14 { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: opacity .4s; }
+.hf12__rays14 line { stroke: var(--p-coral); stroke-width: .35; stroke-opacity: .55; stroke-dasharray: 40; stroke-dashoffset: 40; animation: hf12-draw .7s var(--ease-out) forwards; animation-delay: calc(var(--i) * 40ms); }
+@keyframes hf12-draw { to { stroke-dashoffset: 0; } }
+.hf12--landed .hf12__rays14, .hf12--pay .hf12__rays14 { opacity: .25; }
+.hf12--stirring .hf12__rays14 { opacity: 0; }
+
+/* slot: the names roll past and stop on the dish that lands (1.5s, like the stir) */
+.hf12__slot { height: calc(var(--f-m) * 1.2); overflow: hidden; mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+.hf12__slot span { display: flex; flex-direction: column; animation: hf12-slot 1.5s cubic-bezier(.6, 0, .2, 1) forwards; }
+.hf12__slot b { height: calc(var(--f-m) * 1.2); display: grid; place-items: center; font: 700 var(--f-m)/1.2 var(--font); color: var(--p-ink); white-space: nowrap; }
+@keyframes hf12-slot { to { translate: 0 calc((var(--n) - 1) * var(--f-m) * -1.2); } }
+
+/* hover image: the dish beside the cursor over a place (desktop mouse only) */
+.peek14 { position: fixed; left: 0; top: 0; z-index: 70; width: 150px; height: 150px; object-fit: contain; pointer-events: none; opacity: 0; scale: .6; rotate: -8deg;
+  transition: opacity .25s, scale .35s var(--ease-spring), rotate .35s var(--ease-spring); }
+.peek14.is-on { opacity: 1; scale: 1; rotate: -3deg; }
+@media (hover: none) { .peek14 { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .hf12__rays14 line { animation: none; stroke-dashoffset: 0; } .hf12__slot span { animation: none; translate: 0 calc((var(--n) - 1) * var(--f-m) * -1.2); } .peek14 { transition: none; } }
