@@ -3,8 +3,9 @@
  * File:        components/JoinCritics.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width
+ * Date:        2026-12-16
+ * Version:     3.0 — our v12 heading (Mtavruli bold + body text) restored, centred above a centred notebook. v2.9 — critic notebook object +
+ *              a scroll scene, the form button at its end); rows and badge removed. v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width
  *              pink rows, and the coral badge (Figma 356:2849) is the one "გახდი კრიტიკოსი" action. v2.7 — v11 editorial: the question in normal case like every other title (one case
  *              site-wide); Mtavruli dropped. v2.6 — Figma 277:2: the question in Mtavruli capitals (lib/mtavruli), 55px ExtraBold.
  *              v2.5 — network failure no longer leaves the form stuck on "sending"; server codes are
@@ -21,11 +22,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { checkSignup, DISTRICTS, LIMITS } from "@/lib/critics.ts";
-import Image from "next/image";
-import { Lines } from "./Lines";
-import { Sticker9 } from "./Stickers9";
 import { Sheet } from "./Sheet";
-import { Badge12 } from "./Badge12";
+import { CriticNotebook } from "./CriticNotebook";
 
 const JOIN_Q = "ჭამ, აკვირდები, გული გწყდება ცუდ ხინკალზე";
 
@@ -63,30 +61,15 @@ export function JoinCritics() {
   const bad = (name: string) => (status.kind === "open" && status.field === name ? true : undefined);
 
   return (
-    <section className="join9 sect" id="join" aria-labelledby="join-title">
-      <Lines kind="page" />
-      <Image className="join9__disco" src="/collage/discobolus-sushi.webp" alt="" aria-hidden="true" width={459} height={671} sizes="184px" />
-      <div className="join9__inner">
-        {/* editorial layout: the title + action stay put on the left while the manifesto reads on the right */}
-        <div className="join9__side">
-          {/* Figma 281:30: Mtavruli capitals. Browsers leave Georgian alone under text-transform, so convert in code;
-              the plain sentence stays the accessible name. */}
-          <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
-          <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
-          {status.kind === "done" && <p className="join__done join9__cta" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>}
-        </div>
-        <div className="join9__body">
-          {/* Figma 356:2849: the badge sits on the step rows — the one way in to the form */}
-          {status.kind !== "done" && <Badge12 className="join12__badge" words="გახდი კრიტიკოსი" arrow="right" label="გახდი კრიტიკოსი"
-            onClick={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />}
-          <ol className="rows9x">
-            <li><Sticker9 kind="join" /><b>შემოგვიერთდი</b></li>
-            <li><Sticker9 kind="taste" /><b>გასინჯე</b></li>
-            <li><Sticker9 kind="write" /><b>დაწერე პირდაპირ</b></li>
-          </ol>
-
-        </div>
+    <section className="join9 join12 sect" id="join" aria-labelledby="join-title">
+      {/* v12.2: the question as scattered type (sizes, tracking and one coral word carry the rhythm);
+          the accessible name stays the plain sentence */}
+      {/* our established v12 heading (Figma 281:30: Mtavruli, bold) + body text, centred above the notebook */}
+      <div className="join12__head">
+        <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
+        <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
       </div>
+      <CriticNotebook done={status.kind === "done"} onJoin={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />
       {open && (
         <Sheet className="join-sheet" labelledBy="join-form-title" onClose={() => setOpen(false)}
           top={<div className="fsheet__top"><h2 id="join-form-title">გახდი კრიტიკოსი</h2></div>}>

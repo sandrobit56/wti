@@ -1,0 +1,281 @@
+"use client";
+/**
+ * File:        components/HeroField.tsx
+ * Application: რა ვჭამოთ? (WTI)
+ * Author:      Sandro Germanishvili
+ * Date:        2026-12-18
+ * Version:     1.1 — simpler: six filters, guests set before the pick (one "+ მეგობრები" chip), and every
+ *              step after the pick shows exactly two buttons in Sandro's Figma style (primary coral,
+ *              secondary outline); no underlined text links. Tapping the dish on the plate goes back
+ *              to the filters. Who-says-no is one shared count ("არა, სხვა · 2"), not a row per person.
+ *              v1.0 — the home hero. Plate and filter are one object: the filters sit right under the
+ *              plate and what you pick is written round its rim (at most four = the filter limit).
+ *              After a pick everything happens under the dish, centred: alone / with friends → one
+ *              "არა" each → "სად შეჭამ?" hands the dish (and the table) to the next section.
+ *              Livelier ground: Figma's blush gradient, the hero rays, both clouds drifting.
+ *              v0.5 — Figma v12 pass. v0.4 — ring of 12, order pad. v0.3 — after-pick flow,
+ *              real-food cut-outs. v0.1–0.2 — lab prototype.
+ * Description: Hero "სუფრის ველი". Twelve dishes ring an empty porcelain plate; filters pull in the ones
+ *              that fit. The coral hub "მომიტანე" stirs them and one lands on the plate. Matching,
+ *              picking and "who pays" reuse lib/spin.ts and lib/table.ts, so the rules stay in one place.
+ */
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import { DISHES, type Dish } from "@/lib/catalog.ts";
+import { dishImage } from "@/lib/cutouts.ts";
+import { DEFAULT_FILTERS, NO_PREFS, isAllowed, spin, SpinError, type Filters, type Mood, type Prefs, type SpinContext, type Taste, type Diet, type Win } from "@/lib/spin.ts";
+import { SITUATIONS, applySituation, type SituationId } from "@/lib/situations.ts";
+import { TABLE_MAX, addGuest, removeGuest, renameGuest, payerSteps } from "@/lib/table.ts";
+import { HeroRays } from "./FigmaShaders";
+import { Badge12 } from "./Badge12";
+
+/** More than four filters empties the ring too often and stops feeling like a choice. */
+export const MAX_ACTIVE = 4;
+/** How many dishes the ring shows at once: enough to feel like a choice, few enough to read. */
+const RING = 12;
+
+type Chip =
+  | { kind: "situation"; id: SituationId; label: string }
+  | { kind: "taste"; id: Taste; label: string }
+  | { kind: "diet"; id: Diet; label: string };
+
+const CHIPS: Chip[] = [
+  ...SITUATIONS.map((s) => ({ kind: "situation" as const, id: s.id, label: s.label })),
+  { kind: "taste", id: "spicy", label: "ცხარე" },
+  { kind: "taste", id: "georgian", label: "ქართული" },
+  { kind: "diet", id: "vegetarian", label: "ვეგეტარიანული" },
+];
+
+/** A fixed shuffle (hash of the slug), so each filter set shows a varied but stable dozen. */
+const ORDER = [...DISHES].sort((x, y) => hash(x.slug) - hash(y.slug)).map((d) => d.slug);
+function hash(t: string): number { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
+
+type Phase = { kind: "idle" } | { kind: "stirring"; dish: Dish } | { kind: "landed"; dish: Dish };
+type Step = "pick" | "agreed" | "pay";   // pick: the table may still say "არა"; agreed: go / who pays
+type Payer = { lit: number; done: boolean } | null;
+
+/** What the hero hands to the page: the dish and who eats it (one name = alone). null = nothing picked. */
+export type HeroPick = { dish: Dish; names: string[] } | null;
+
+type Props = {
+  prefs?: Prefs;             // the quiz persona's soft weights
+  hidden?: string[];         // "არ მიყვარს" + "დღეს არა": never on the ring
+  history?: Win[];
+  onPick?: (p: HeroPick) => void;
+  onWhere?: () => void;      // "სად შეჭამ?" → the next section
+};
+
+export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, onPick, onWhere }: Props) {
+  const [situation, setSituation] = useState<SituationId | null>(null);
+  const [tastes, setTastes] = useState<Taste[]>([]);
+  const [diet, setDiet] = useState<Diet[]>([]);
+  const [phase, setPhase] = useState<Phase>({ kind: "idle" });
+  const [step, setStep] = useState<Step>("pick");
+  const [names, setNames] = useState<string[]>(["შენ"]);  // one name = eating alone
+  const [guestsOpen, setGuestsOpen] = useState(false);
+  const [noLeft, setNoLeft] = useState(0);                 // "არა"s the table still has (one each, minus you)
+  const [turnedDown, setTurnedDown] = useState<string[]>([]);
+  const [payer, setPayer] = useState<Payer>(null);
+
+  const picked: Chip[] = CHIPS.filter((c) =>
+    c.kind === "situation" ? c.id === situation : c.kind === "taste" ? tastes.includes(c.id) : diet.includes(c.id));
+  const full = picked.length >= MAX_ACTIVE;
+
+  const ctx = useMemo<SpinContext>(() => {
+    const base: { filters: Filters; mood: Mood | null } = situation
+      ? applySituation(SITUATIONS.find((s) => s.id === situation)!)
+      : { filters: DEFAULT_FILTERS, mood: null };
+    const filters: Filters = { ...base.filters, tastes: [...new Set([...base.filters.tastes, ...tastes])], diet };
+    return { filters, now: new Date(), excluded: [...hidden, ...turnedDown], random: false, available: null, prefs, mood: base.mood, history };
+  }, [situation, tastes, diet, hidden, turnedDown, prefs, history]);
+
+  const fits = useMemo(() => new Set(DISHES.filter((d) => isAllowed(d, ctx)).map((d) => d.slug)), [ctx]);
+  const tooFew = fits.size < 3;
+  const winner = phase.kind === "idle" ? null : phase.dish;
+  // the dozen on the ring; the winner always keeps a seat
+  const shown = useMemo(() => {
+    const ring = ORDER.filter((slug) => fits.has(slug)).slice(0, RING);
+    if (winner && !ring.includes(winner.slug)) { if (ring.length < RING) ring.push(winner.slug); else ring[RING - 1] = winner.slug; }
+    return ring;
+  }, [fits, winner]);
+
+  function toggle(c: Chip) {
+    if (c.kind === "situation") setSituation((s) => (s === c.id ? null : c.id));
+    else if (c.kind === "taste") setTastes((t) => (t.includes(c.id) ? t.filter((x) => x !== c.id) : [...t, c.id]));
+    else setDiet((t) => (t.includes(c.id) ? t.filter((x) => x !== c.id) : [...t, c.id]));
+  }
+
+  /** Stir and land one dish for `table`. Returns false when too few dishes are left to make it a choice. */
+  function bring(table: string[], extra: string[] = []): boolean {
+    let r;
+    try { r = spin(DISHES, { ...ctx, excluded: [...ctx.excluded, ...extra] }, Math.random); }
+    catch (e) { if (e instanceof SpinError) return false; throw e; }   // anything else is a bug: let it surface
+    const dish = r.wheel[r.winnerIndex];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setPhase({ kind: "stirring", dish });
+    window.setTimeout(() => { setPhase({ kind: "landed", dish }); onPick?.({ dish, names: table }); }, calm ? 0 : 1500);
+    return true;
+  }
+
+  function start() { setStep("pick"); setNoLeft(names.length); setTurnedDown([]); setPayer(null); setGuestsOpen(false); bring(names); }
+  function backToFilters() { setPhase({ kind: "idle" }); setStep("pick"); setTurnedDown([]); setPayer(null); onPick?.(null); }
+  /** "არა, სხვა": alone it is free; at a table each person has one, shared as a count. */
+  function another() {
+    if (phase.kind !== "landed") return;
+    const slug = phase.dish.slug;
+    if (!bring(names, [slug])) return;                // nothing left to offer: keep the current dish
+    setTurnedDown((x) => [...x, slug]);
+    if (names.length > 1) setNoLeft((n) => n - 1);
+  }
+  function whoPays() {
+    const steps = payerSteps(names.length, Math.random);
+    let t = 0;
+    setPayer({ lit: steps[0].index, done: false });
+    steps.forEach((s, k) => { t += s.delay; window.setTimeout(() => setPayer({ lit: s.index, done: k === steps.length - 1 }), t); });
+  }
+
+  const order = picked.map((c) => c.label).join(" · ");
+
+  return (
+    <section id="wheel" className="hf12" aria-labelledby="hf12-title">
+      {/* Figma's ground and pieces: two clouds (slowly drifting), Hermes, the coral badge */}
+      <div className="hf12__clouds hf12__clouds--l" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="900px" /></div>
+      <div className="hf12__clouds hf12__clouds--r" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1098px" /></div>
+      <Image className="hf12__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} sizes="256px" />
+      <Badge12 className="hf12__badge" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" href="#paths" label="ადგილებზე გადასვლა" />
+
+      <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
+        <div className="hf12__scene">
+          <HeroRays />
+          <div className="hf12__field" aria-hidden="true">
+            {DISHES.map((d) => {
+              const seat = shown.indexOf(d.slug);
+              const angle = seat < 0 ? 0 : (360 / shown.length) * seat - 90;
+              return (
+                <span key={d.slug} className={`hf12__dish${seat >= 0 ? " is-on" : ""}${winner?.slug === d.slug ? " is-winner" : ""}`}
+                  style={{ ["--a" as string]: `${angle}deg` }}>
+                  <Image src={dishImage(d.slug).src} alt="" width={384} height={384} sizes="(max-width: 760px) 56px, 96px" loading={seat >= 0 ? "eager" : "lazy"} />
+                </span>
+              );
+            })}
+          </div>
+
+          {/* white porcelain; your order is written round the rim, the coral hub is the button */}
+          <div className="hf12__plate">
+            {order && phase.kind === "idle" && (
+              <svg className="hf12__rim" viewBox="0 0 200 200" aria-hidden="true">
+                {/* starts at the bottom and runs clockwise, so 50% is the top and the words read upright */}
+                <defs><path id="hf12-rim" d="M100 184 a84 84 0 1 1 0 -168 a84 84 0 1 1 0 168" /></defs>
+                <text><textPath href="#hf12-rim" startOffset="50%" textAnchor="middle">{order}</textPath></text>
+              </svg>
+            )}
+            {phase.kind === "idle" && (
+              <button type="button" className="hf12__hub" onClick={start} disabled={tooFew}>მომიტანე</button>
+            )}
+            {phase.kind === "landed" && step !== "pay" && (
+              <button type="button" className="hf12__back" onClick={backToFilters} aria-label="ფილტრებზე დაბრუნება" />
+            )}
+            {step === "pay" && (
+              <ol className="hf12__seats" aria-label="ვინ ზის სუფრასთან">
+                {names.map((n, i) => (
+                  <li key={i} style={{ ["--i" as string]: i, ["--n" as string]: names.length }}
+                    className={payer?.lit === i ? (payer.done ? "is-payer" : "is-lit") : undefined}>{n}</li>
+                ))}
+              </ol>
+            )}
+          </div>
+        </div>
+
+        <div className="hf12__below">
+          <h1 id="hf12-title" className="sr-only">რა ვჭამოთ? აირჩიე ფილტრები და დააჭირე „მომიტანე“</h1>
+          {phase.kind === "idle" ? (
+            <>
+              <div className="hf12__chips" role="group" aria-label={`ფილტრები, მაქსიმუმ ${MAX_ACTIVE}`}>
+                {CHIPS.map((c) => {
+                  const on = picked.includes(c);
+                  const locked = full && !on && !(c.kind === "situation" && situation);   // a situation swaps, it never adds
+                  return <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{c.label}</button>;
+                })}
+                <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={guestsOpen} onClick={() => setGuestsOpen((o) => !o)}>
+                  {names.length > 1 ? `სუფრა · ${names.length}` : "+ მეგობრები"}
+                </button>
+              </div>
+              {guestsOpen && <Guests names={names} setNames={setNames} />}
+              <p className="hf12__count" aria-live="polite">
+                {tooFew ? "ცოტა კერძი დარჩა: მოხსენი ერთი ფილტრი." : `${fits.size} კერძი ერგება`}
+              </p>
+            </>
+          ) : phase.kind === "stirring" ? (
+            <p className="hf12__count" aria-live="polite">ვურევთ…</p>
+          ) : (
+            <After dish={phase.dish} step={step} names={names} noLeft={noLeft} payer={payer}
+              onAnother={another} onAgree={() => setStep("agreed")} onPay={() => { setStep("pay"); whoPays(); }} onWhere={onWhere} />
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const NONE: string[] = [];
+const NO_WINS: Win[] = [];
+
+/** Who sits at the table: the first seat is you, the rest you name. Pure state, no buttons beyond × and +. */
+function Guests({ names, setNames }: { names: string[]; setNames: (n: string[]) => void }) {
+  return (
+    <ul className="hf12__names" aria-label="ვინ ზის სუფრასთან">
+      {names.map((n, i) => (
+        <li key={`${i}-${n}`}>
+          {i === 0 ? <span>{n}</span> : (
+            <>
+              <input aria-label={`სტუმარი ${i + 1}`} defaultValue={n} maxLength={20}
+                onBlur={(e) => setNames(renameGuest(names, i, e.currentTarget.value))} />
+              <button type="button" className="hf12__x" aria-label={`${n} წაშალე`} onClick={() => setNames(removeGuest(names, i))}>×</button>
+            </>
+          )}
+        </li>
+      ))}
+      {names.length < TABLE_MAX && (
+        <li className="hf12__add"><button type="button" aria-label="დაამატე სტუმარი" onClick={() => setNames(addGuest(names))}>+</button></li>
+      )}
+    </ul>
+  );
+}
+
+type AfterProps = {
+  dish: Dish; step: Step; names: string[]; noLeft: number; payer: Payer;
+  onAnother: () => void; onAgree: () => void; onPay: () => void; onWhere?: () => void;
+};
+
+/** After the pick: one line of context and exactly two buttons, primary (coral) and secondary (outline). */
+function After(p: AfterProps) {
+  const img = dishImage(p.dish.slug);
+  const table = p.names.length > 1;
+  const where = <button type="button" className="btn9" onClick={p.onWhere} disabled={!p.onWhere}>სად შეჭამ?</button>;
+
+  let line: string; let primary: React.ReactNode; let secondary: React.ReactNode;
+  if (!table) {
+    line = "სხვა გინდა? თეფშზე დააჭირე და ფილტრებს შეცვლი.";
+    primary = where;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother}>სხვა კერძი</button>;
+  } else if (p.step === "pick") {
+    line = p.noLeft > 0 ? `ყველას ერთი „არა“ აქვს. დარჩა ${p.noLeft}.` : "„არა“ აღარ დარჩა: ეს კერძი ჭამეთ.";
+    primary = <button type="button" className="btn9" onClick={p.onAgree}>ყველა თანახმაა</button>;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother} disabled={p.noLeft === 0}>არა, სხვა</button>;
+  } else {
+    line = p.payer?.done ? `დღეს ${p.names[p.payer.lit]} იხდის.` : p.payer ? "სახელები ტრიალებს…" : `${p.names.length} ადამიანი, ერთი სუფრა.`;
+    primary = where;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onPay} disabled={!!p.payer && !p.payer.done}>{p.payer ? "კიდევ ერთხელ" : "ვინ გადაიხდის?"}</button>;
+  }
+
+  return (
+    <>
+      <div className="hf12__picked">
+        <h2 className="hf12__dishname">{p.dish.name}</h2>
+        {img.real && <p className="hf12__credit">ფოტო: <a href={img.source} target="_blank" rel="noopener noreferrer">{img.author}</a>, {img.license}</p>}
+      </div>
+      <p className="hf12__ask" aria-live="polite">{line}</p>
+      <div className="hf12__row">{primary}{secondary}</div>
+    </>
+  );
+}

@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-15
- * Version:     v2.6 — v12 (Figma 349:2473 / 358:830): game removed (4 links, 4 tabs); the coral profile block
+ * Version:     v2.7 — the first link and tab read „აირჩიე" (the hero is no longer a wheel).
+ *              v2.6 — v12 (Figma 349:2473 / 358:830): game removed (4 links, 4 tabs); the coral profile block
  *              is in the header on phones too, so the tab bar drops its "პროფილი" tab. v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
  *              item is exactly the section on screen. v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
  *              nav and tabs follow the page order (ტესტი before თამაში). v2.3 — the profile icon (desktop) and the "პროფილი" tab (phone) open /account (v12a).
@@ -33,7 +34,7 @@ import { useEffect, useState, type ReactNode } from "react";
 type SectionId = "wheel" | "paths" | "persona" | "join";
 /** Figma 211:8 header: logo + these three, in a tab hanging from the top edge. */
 const NAV: { id: SectionId; label: string }[] = [
-  { id: "wheel", label: "ბორბალი" },
+  { id: "wheel", label: "აირჩიე" },
   { id: "paths", label: "ადგილები" },
   { id: "persona", label: "ტესტი" },
   { id: "join", label: "კრიტიკოსი" },
@@ -125,7 +126,7 @@ export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
   );
   return (
     <nav className="tabbar only-mobile" aria-label="ნავიგაცია">
-      {tab("wheel", "ბორბალი", <HomeIcon />)}
+      {tab("wheel", "აირჩიე", <HomeIcon />)}
       {tab("paths", "ადგილები", <PinIcon />)}
       {tab("persona", "ტესტი", <SparkIcon />)}
       {tab("join", "კრიტიკა", <PenIcon />)}   {/* short label: fits four tabs at 390px */}
