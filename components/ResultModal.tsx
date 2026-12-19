@@ -2,8 +2,8 @@
  * File:        components/ResultModal.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v3.5 — v12 (Figma 359:1150): name + "შეინახე" share one row, the "დღეს ჭამ" eyebrow is gone; v3.4 — Credit exported; v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
+ * Date:        2026-12-19
+ * Version:     v13 polish (2026-12-19): two buttons (primary + secondary); 'არ მიყვარს' is an icon by the title; no text links. v3.5 — v12 (Figma 359:1150): name + "შეინახე" share one row, the "დღეს ჭამ" eyebrow is gone; v3.4 — Credit exported; v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;
  *              v2.1 — live Google map + on-tap Google Places nearby;
  *              v2.0 — 4–5 real versions of the dish (photo + credit, description,
@@ -96,7 +96,6 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
         <div className="modal__actions">
           <button className="pill pill--dark" onClick={onAgain}>↻ ხელახლა</button>
           <button className="pill pill--outline" onClick={onNotToday}>დღეს არა</button>
-          <button className="link modal__never" onClick={onNever}>„{dish.name}“ არ მიყვარს</button>
         </div>
       }
     >
@@ -116,6 +115,9 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           <div className="modal__titlerow">
             <h2 id="modal-title" className="modal__name">{dish.name}</h2>
             <FavButton kind="dish" id={dish.slug} name={dish.name} />
+            <button className="icon9" onClick={onNever} aria-label={`„${dish.name}“ არ მიყვარს`} title="არ მიყვარს">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4l16 16M7 7a7 7 0 0 0 10 10M9.5 4.5A7 7 0 0 1 19.5 14.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            </button>
           </div>
           <p className="modal__meta">
             სავარაუდოდ {dish.priceGel[0]}–{dish.priceGel[1]} ₾ · {"₾".repeat(priceBand(dish))} · {dish.cuisine}
@@ -132,7 +134,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           <h3>
             <span className="dot dot--pink" />ვერსიები
             {versions.length > 1 && (
-              <button className="link modal__reshuffle" onClick={() => setVersions(pickVersions(VERSIONS))}>სხვა ვერსიები ↻</button>
+              <button className="icon9 modal__reshuffle" aria-label="სხვა ვერსიები" title="სხვა ვერსიები" onClick={() => setVersions(pickVersions(VERSIONS))}>↻</button>
             )}
           </h3>
           {versions.length === 0 && <p className="modal__hint">შენს ფილტრებს ვერსია არ ერგება.</p>}
@@ -171,7 +173,7 @@ export function ResultModal({ dish, place, radius, onClose, onAgain, onNotToday,
           {venues.kind === "no-place" && (
             <div className="row-card row-card--empty">
               <span>აირჩიე უბანი ან ჩართე ლოკაცია — გაჩვენებ, სად არის ახლოს.</span>
-              <button className="link" onClick={onPickPlace}>უბნის არჩევა →</button>
+              <button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button>
             </div>
           )}
           {venues.kind === "loading" && <div className="row-card row-card--empty"><span>ვეძებ…</span></div>}

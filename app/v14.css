@@ -1,0 +1,144 @@
+/**
+ * File:        app/v14.css
+ * Application: რა ვჭამოთ? (WTI)
+ * Author:      Sandro Germanishvili
+ * Date:        2026-12-19
+ * Version:     v14.0 — one style for the whole site, loaded last.
+ * Description: The single visual system on top of the older layers (globals → collage → v8 → v9 → v11 → v12):
+ *              - ground: one continuous pink gradient that slowly breathes behind every section (no section
+ *                has its own colour block any more, so the story reads as one scene);
+ *              - two buttons only: primary (coral, Figma) and secondary (outline); every old button family
+ *                (.pill, .btn, .acc-btn, .link, .acc-link) maps onto them; no underlined text links;
+ *              - the old yellow/cream accents are retired: their variables now point at the pink family;
+ *              - a floating glass navigation with a sliding pill for the current section;
+ *              - popups: one sheet look, opening with a spring (motion/react already does the movement);
+ *              - scroll-driven reveals (CSS view timelines) so headings, statues and cards arrive as you read.
+ *              Reduced motion turns every animation here off.
+ */
+
+/* ── tokens: the old accents now live in the pink family ─────────────────────────────────────── */
+:root {
+  --p-50: #fdf7f8; --p-100: #fbeef0; --p-200: #f7d8dd; --p-300: #f2bcc6; --p-ink: #d92f4c; --p-coral: #ff3d5e;
+  --yellow: var(--p-200); --mustard: var(--p-200); --cream: var(--p-50); --lavender: var(--p-100);
+  --orange: var(--p-300); --pink-soft: var(--p-100); --mint: var(--p-50);
+  --ease-out: cubic-bezier(.2, .8, .2, 1); --ease-spring: cubic-bezier(.3, 1.4, .5, 1);
+}
+
+/* ── ground: one breathing gradient behind everything ────────────────────────────────────────── */
+html body { background: var(--p-50) !important; }
+html body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgba(255, 61, 94, .10), transparent 70%),
+    radial-gradient(45% 40% at 80% 70%, rgba(242, 188, 198, .55), transparent 70%),
+    radial-gradient(60% 50% at 50% 50%, var(--p-100), var(--p-50) 80%);
+  animation: v14-breathe 26s ease-in-out infinite alternate; }
+@keyframes v14-breathe { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3%, -2%) scale(1.06); } 100% { transform: translate(-3%, 2%) scale(1.02); } }
+/* sections stop painting their own blocks; their clouds and statues stay */
+html body main div.chapter.chapter, html.no-webgpu body main div.chapter.chapter, html body main div.chapter.chapter::before, html body main div.chapter.chapter::after,
+html body main .persona12__head, html body main section#join.join12, html body main section#paths, html body main section#persona,
+html body footer, html body footer * { background-color: transparent !important; background-image: none !important; }
+html body .hf12, html.no-webgpu body .hf12 { background-color: transparent !important; }
+html body::after { display: none !important; }   /* the old film grain is not part of the Figma style */
+html body .hf12 { background-image: none !important; }
+/* no WebGPU: the baked rays sit on their own layer and multiply into the shared ground (white = see-through) */
+html.no-webgpu body .hf12 { background: none !important; }
+html.no-webgpu body .hf12::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; mix-blend-mode: multiply;
+  background: url("/collage/hero-rays.webp") calc(50% - 18px) calc(var(--hh12) + 300px - 636px) / 1527px 1140px no-repeat; }
+@media (max-width: 760px) { html.no-webgpu body .hf12::before { background-size: 760px 568px; background-position: calc(50% - 9px) calc(var(--hh12) + 188px - 316px); } }
+
+/* ── two buttons ─────────────────────────────────────────────────────────────────────────────── */
+html body :is(.btn9, .pill--dark, .pill.pill--dark, .btn, .acc-btn, .modal__actions .pill--dark, .join__form .btn9) {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 28px !important; border-radius: 999px !important;
+  border: 1px solid var(--ink11) !important; background: var(--p-coral) !important; color: var(--paper11) !important; box-shadow: none !important;
+  font: 700 15px/1 var(--font) !important; text-decoration: none !important; cursor: pointer; transform: none !important; translate: none !important;
+  transition: background .2s, transform .25s var(--ease-spring), box-shadow .25s !important; }
+html body :is(.btn9, .pill--dark, .btn, .acc-btn):hover:not(:disabled) { background: #f2304f !important; transform: translateY(-2px) !important; box-shadow: 0 10px 20px -12px rgba(217, 47, 76, .7) !important; }
+html body :is(.btn9, .pill--dark, .btn, .acc-btn):active:not(:disabled) { transform: translateY(0) scale(.98) !important; }
+/* secondary */
+html body :is(.btn9.btn9--light, .pill--outline, .pill--white, .acc-btn--sm, .link, .acc-link) {
+  display: inline-flex !important; align-items: center; justify-content: center; height: 48px; padding: 0 24px !important; border-radius: 999px !important;
+  border: 1px solid var(--p-coral) !important; background: rgba(253, 247, 248, .75) !important; color: var(--p-coral) !important; box-shadow: none !important;
+  font: 700 15px/1 var(--font) !important; text-decoration: none !important; cursor: pointer; transition: background .2s, color .2s, transform .25s var(--ease-spring) !important; }
+html body :is(.btn9.btn9--light, .pill--outline, .pill--white, .acc-btn--sm, .link, .acc-link):hover:not(:disabled) { background: var(--p-coral) !important; color: var(--paper11) !important; transform: translateY(-2px) !important; }
+html body :is(.btn9--sm, .link, .acc-link, .acc-btn--sm) { height: 36px; padding: 0 16px !important; font-size: 13px !important; }
+html body :is(.btn9, .pill, .btn, .acc-btn, .link, .acc-link):disabled { opacity: .45; cursor: not-allowed; }
+html body :is(.btn9, .pill, .btn, .acc-btn, .link, .acc-link):focus-visible { outline: 3px solid var(--text12) !important; outline-offset: 3px !important; }
+/* an inline link inside a sentence (consent text) is coloured, not underlined */
+html body :is(.acc-check, .join__consent, p) a:not([class]) { color: var(--p-ink); font-weight: 700; text-decoration: none; }
+/* round icon buttons (versions ↻, not-for-me) */
+.icon9 { display: inline-grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--p-coral); background: rgba(253, 247, 248, .75);
+  color: var(--p-coral); font: 700 18px/1 var(--font); cursor: pointer; transition: background .2s, color .2s, rotate .5s var(--ease-spring); }
+.icon9:hover { background: var(--p-coral); color: #fff; }
+.modal__reshuffle.icon9:hover { rotate: 180deg; }
+/* hovers that were yellow/cream in older layers */
+html body :is(.tabbar a.on, .seg9 button.on, .row9:hover, .rows9 li:hover, .qcard__a--on) { background: var(--p-100) !important; background-image: none !important; }
+
+/* ── navigation: a floating glass bar; the current section gets a sliding pill ─────────────── */
+html body .header9 { padding: 12px 16px 0 !important; pointer-events: none; background: none !important; }
+html body .header9 .header9__pill { pointer-events: auto; max-width: 1200px; margin: 0 auto; height: 64px !important; padding: 0 8px 0 20px !important; border-radius: 999px !important;
+  background: rgba(253, 247, 248, .72) !important; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 61, 94, .18) !important; box-shadow: 0 12px 30px -20px rgba(217, 47, 76, .45) !important; }
+html body .header9 .header9__pill::after { display: none !important; }
+html body .header9 .header9__nav { position: relative; margin: 0 auto !important; gap: 4px !important; padding: 4px; border-radius: 999px; }
+html body .header9 .header9__nav a { position: relative; z-index: 1; padding: 10px 18px !important; border-radius: 999px; text-decoration: none !important; color: var(--ink11) !important;
+  font: 600 14px/1 var(--font) !important; transition: color .3s; }
+html body .header9 .header9__nav a.on { text-decoration: none !important; color: var(--paper11) !important; }
+/* the pill slides: its left/width come from SiteNav (--pill-x / --pill-w) */
+html body .header9 .header9__nav::before { content: ""; position: absolute; z-index: 0; top: 4px; bottom: 4px; left: var(--pill-x, 4px); width: var(--pill-w, 0); border-radius: 999px;
+  background: var(--p-coral); transition: left .45s var(--ease-spring), width .45s var(--ease-spring); }
+html body .header9 .header9__me { width: 48px !important; height: 48px !important; align-self: center; margin: 0 !important; border-radius: 50% !important; background: var(--p-coral) !important; }
+html body .header9 .header9__me:hover { background: #f2304f !important; }
+html body .header9 .header9__me img { width: 20px !important; height: 20px !important; }
+html body .scroll9 { display: none !important; }
+:root { --hh12: 88px; }
+@media (max-width: 760px) {
+  html body .header9 { padding: 8px 10px 0 !important; }
+  html body .header9 .header9__pill { height: 56px !important; padding: 0 6px 0 14px !important; }
+  html body .header9 .header9__me { width: 44px !important; height: 44px !important; margin-left: auto !important; }
+  :root { --hh12: 72px; }
+}
+/* phone tab bar: the same glass, floating, with a pink pill on the current tab */
+html body .tabbar.tabbar { left: 10px !important; right: 10px !important; bottom: calc(10px + env(safe-area-inset-bottom)) !important; width: auto !important; border-radius: 999px !important;
+  padding: 6px !important; background: rgba(253, 247, 248, .8) !important; backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255, 61, 94, .18) !important; box-shadow: 0 12px 30px -18px rgba(217, 47, 76, .5) !important; }
+html body .tabbar a { border-radius: 999px !important; transition: background .3s, color .3s; }
+html body .tabbar a.on { background: var(--p-coral) !important; color: #fff !important; }
+html body .tabbar a.on :is(svg, img) { filter: brightness(0) invert(1); }
+
+/* ── popups: one sheet look ──────────────────────────────────────────────────────────────────── */
+html body dialog.modal::backdrop { background: rgba(79, 20, 31, .28); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+html body .modal .modal__card, html body .bsheet .modal__card { border-radius: 28px !important; border: 1px solid rgba(255, 61, 94, .18) !important;
+  background: linear-gradient(180deg, #fff 0%, var(--p-50) 60%, var(--p-100) 100%) !important; box-shadow: 0 40px 80px -40px rgba(79, 20, 31, .55) !important; }
+html body .modal__actions { display: flex !important; gap: 10px !important; }
+html body .modal__actions > * { flex: 1 1 0 !important; }
+
+/* ── scroll-driven reveals: things arrive as you read (Chrome/Edge; elsewhere they are simply there) */
+@supports (animation-timeline: view()) {
+  html body :is(.persona12__title, .paths9 h2, .join9__q, .persona12__card, .dish9, .nb12__book, .persona12__col--l, .persona12__col--r) {
+    animation: v14-rise linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+  html body :is(.persona12__col--l) { animation-name: v14-from-left; }
+  html body :is(.persona12__col--r) { animation-name: v14-from-right; }
+  html body :is(.paths9__clouds, .paths9__courier, .persona12__sky) { animation: v14-drift-up linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+}
+@keyframes v14-rise { from { opacity: 0; transform: translateY(40px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes v14-from-left { from { opacity: 0; transform: translateX(-60px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@keyframes v14-from-right { from { opacity: 0; transform: translateX(60px) rotate(4deg); } to { opacity: 1; transform: none; } }
+@keyframes v14-drift-up { from { translate: 0 60px; } to { translate: 0 -60px; } }
+/* the courier rides in when section 2 has a dish */
+html body .paths9__courier { transition: transform 1.2s var(--ease-out); }
+
+/* ── the hero's dish travelling to section 2 (Home.tsx flies a copy; this is its look) ───────── */
+.v14-flight { position: fixed; z-index: 60; pointer-events: none; object-fit: contain; will-change: transform; filter: drop-shadow(0 20px 24px rgba(79, 20, 31, .25)); }
+
+/* critics' scroll cue: an arrow that breathes instead of a sentence */
+html body .nb12__hint { display: grid; place-items: center; color: var(--p-coral); animation: v14-cue 1.6s ease-in-out infinite; }
+@keyframes v14-cue { 50% { transform: translateY(8px); opacity: .6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html body::before, html body .nb12__hint { animation: none !important; }
+  html body :is(.persona12__title, .paths9 h2, .join9__q, .persona12__card, .dish9, .nb12__book, .persona12__col--l, .persona12__col--r, .paths9__clouds, .paths9__courier, .persona12__sky) { animation: none !important; }
+  html body .header9 .header9__nav::before { transition: none; }
+}
+/* while the flying copy is on its way, section 2's own photo waits, then fades in under it */
+html body .paths-anchor.is-arriving .dish9__photo { opacity: 0; }
+html body .paths-anchor .dish9__photo { transition: opacity .3s .2s; object-fit: contain !important; }

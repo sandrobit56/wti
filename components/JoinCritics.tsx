@@ -3,8 +3,8 @@
  * File:        components/JoinCritics.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-16
- * Version:     3.0 — our v12 heading (Mtavruli bold + body text) restored, centred above a centred notebook. v2.9 — critic notebook object +
+ * Date:        2026-12-19
+ * Version:     v13 polish (2026-12-19): the heading and the notebook tell it; the body line is gone. 3.0 — our v12 heading (Mtavruli bold + body text) restored, centred above a centred notebook. v2.9 — critic notebook object +
  *              a scroll scene, the form button at its end); rows and badge removed. v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width
  *              pink rows, and the coral badge (Figma 356:2849) is the one "გახდი კრიტიკოსი" action. v2.7 — v11 editorial: the question in normal case like every other title (one case
  *              site-wide); Mtavruli dropped. v2.6 — Figma 277:2: the question in Mtavruli capitals (lib/mtavruli), 55px ExtraBold.
@@ -67,7 +67,6 @@ export function JoinCritics() {
       {/* our established v12 heading (Figma 281:30: Mtavruli, bold) + body text, centred above the notebook */}
       <div className="join12__head">
         <h2 id="join-title" className="join9__q" aria-label={`${JOIN_Q}?`}><span aria-hidden="true">{mtavruli(JOIN_Q)}?</span></h2>
-        <p className="join9__body-text">ვეძებთ ადამიანებს, ვინც რესტორნებს ჩვეულებრივ სტუმრად შეამოწმებს და გულწრფელად დაწერს.</p>
       </div>
       <CriticNotebook done={status.kind === "done"} onJoin={() => { setStatus({ kind: "open", error: null, field: null }); setOpen(true); }} />
       {open && (

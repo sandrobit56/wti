@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-18
- * Version:     1.1 — simpler: six filters, guests set before the pick (one "+ მეგობრები" chip), and every
+ * Version:     1.2 — fewer words: no hint line alone, the table line is just names / „არა“ · N / "X იხდის".
+ *              v1.1 — simpler: six filters, guests set before the pick (one "+ მეგობრები" chip), and every
  *              step after the pick shows exactly two buttons in Sandro's Figma style (primary coral,
  *              secondary outline); no underlined text links. Tapping the dish on the plate goes back
  *              to the filters. Who-says-no is one shared count ("არა, სხვა · 2"), not a row per person.
@@ -255,15 +256,15 @@ function After(p: AfterProps) {
 
   let line: string; let primary: React.ReactNode; let secondary: React.ReactNode;
   if (!table) {
-    line = "სხვა გინდა? თეფშზე დააჭირე და ფილტრებს შეცვლი.";
+    line = "";
     primary = where;
     secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother}>სხვა კერძი</button>;
   } else if (p.step === "pick") {
-    line = p.noLeft > 0 ? `ყველას ერთი „არა“ აქვს. დარჩა ${p.noLeft}.` : "„არა“ აღარ დარჩა: ეს კერძი ჭამეთ.";
+    line = p.noLeft > 0 ? `„არა“ · ${p.noLeft}` : "„არა“ აღარ დარჩა";
     primary = <button type="button" className="btn9" onClick={p.onAgree}>ყველა თანახმაა</button>;
     secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother} disabled={p.noLeft === 0}>არა, სხვა</button>;
   } else {
-    line = p.payer?.done ? `დღეს ${p.names[p.payer.lit]} იხდის.` : p.payer ? "სახელები ტრიალებს…" : `${p.names.length} ადამიანი, ერთი სუფრა.`;
+    line = p.payer?.done ? `${p.names[p.payer.lit]} იხდის` : p.payer ? "…" : p.names.join(" · ");
     primary = where;
     secondary = <button type="button" className="btn9 btn9--light" onClick={p.onPay} disabled={!!p.payer && !p.payer.done}>{p.payer ? "კიდევ ერთხელ" : "ვინ გადაიხდის?"}</button>;
   }
@@ -274,7 +275,7 @@ function After(p: AfterProps) {
         <h2 className="hf12__dishname">{p.dish.name}</h2>
         {img.real && <p className="hf12__credit">ფოტო: <a href={img.source} target="_blank" rel="noopener noreferrer">{img.author}</a>, {img.license}</p>}
       </div>
-      <p className="hf12__ask" aria-live="polite">{line}</p>
+      {line && <p className="hf12__ask" aria-live="polite">{line}</p>}
       <div className="hf12__row">{primary}{secondary}</div>
     </>
   );

@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-18
- * Version:     v1.1 — the hero no longer opens the dish card (two buttons per step); quiz and gallery still do.
+ * Version:     v1.2 — "სად შეჭამ?" flies the dish from the hero plate onto section 2's plate.
+ *              v1.1 — the hero no longer opens the dish card (two buttons per step); quiz and gallery still do.
  *              v1.0 — replaces Randomizer.tsx (the wheel). The hero is <HeroField/>; its pick flows into
  *              "სად შეჭამ?" (dish + who eats), the quiz persona and the "არ მიყვარს" / "დღეს არა" lists flow
  *              back into the hero. Same storage key and shape as before, so nobody loses their settings.
@@ -100,7 +101,38 @@ function App() {
   }, []);
 
   const toHero = () => heroRef.current?.scrollIntoView({ behavior: "smooth" });
-  const toPaths = () => pathsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  /** "სად შეჭამ?": the dish itself travels from the hero's plate onto section 2's plate (one object, one story). */
+  function toPaths() {
+    const anchor = pathsRef.current;
+    if (!anchor) throw new Error("toPaths: section 2 is not mounted");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const src = document.querySelector<HTMLImageElement>(".hf12__dish.is-winner img");
+    // on a phone section 2's plate sits below its buttons, off screen after the scroll: no flight there
+    const phone = window.matchMedia("(max-width: 760px)").matches;
+    if (calm || phone || !src) { anchor.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); return; }
+    const from = src.getBoundingClientRect();
+    const ghost = src.cloneNode() as HTMLImageElement;
+    ghost.className = "v14-flight";
+    Object.assign(ghost.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
+    document.body.append(ghost);
+    anchor.classList.add("is-arriving");
+    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+    let landed = false;
+    const land = () => {
+      if (landed) return;
+      landed = true;
+      const target = anchor.querySelector(".dish9__food")?.getBoundingClientRect();
+      const done = () => { ghost.remove(); anchor.classList.remove("is-arriving"); };
+      if (!target) { done(); return; }
+      const now = ghost.getBoundingClientRect();
+      const dx = target.left + target.width / 2 - (now.left + now.width / 2);
+      const dy = target.top + target.height / 2 - (now.top + now.height / 2);
+      const k = Math.min(target.width, target.height) / now.width * 0.9;
+      ghost.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], { duration: 650, easing: "cubic-bezier(.3,1.2,.5,1)", fill: "forwards" }).finished.then(done, done);
+    };
+    window.addEventListener("scrollend", land, { once: true });
+    window.setTimeout(land, 1100);   // browsers without scrollend
+  }
 
   function onPick(p: HeroPick) {
     // a new dish is a pick; the same dish again (the table changed) is not

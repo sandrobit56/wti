@@ -2,8 +2,8 @@
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-18
- * Version:     copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
+ * Date:        2026-12-19
+ * Version:     v13 polish (2026-12-19): shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
  *              delivery links come from the provider adapters. v7.3 — fits one screen: the plate/map column scales with the viewport height (--k,
  *              around the plate centre, so rings stay concentric); denser left column. v7.2 — "each" table mode: every person's dish as a chip; the active chip drives
  *              venues and the map; ordering lists the table's different dishes. v7.1 — round map in the plate's exact place (symmetry with the background rings);
@@ -34,8 +34,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { shareText } from "@/lib/share.ts";
 import type { Dish } from "@/lib/catalog.ts";
-import { stickerSrc } from "@/lib/stickers.ts";
-import { typePhoto } from "@/lib/photos.ts";
+import { dishImage } from "@/lib/cutouts.ts";
 import { Lines } from "./Lines";
 import { ReportButton } from "./ReportButton";
 import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
@@ -146,7 +145,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
           <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
           {!dish ? (
             <>
-              <p className="paths9__hint">კერძი ჯერ არ აგირჩევია. ზემოთ დააჭირე „მომიტანე“, მერე აქ გაჩვენებ, სად შეჭამ.</p>
+              <p className="paths9__hint">ჯერ კერძი აირჩიე.</p>
               <button className="btn9" onClick={onSpin}>აირჩიე კერძი</button>
             </>
           ) : (
@@ -169,7 +168,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
               <div className="paths9__act">
                 <ul className="rows9">
                   {way === "go" && venues.kind === "no-place" && (
-                    <li className="rows9__note"><button className="link" onClick={onPickPlace}>აირჩიე უბანი</button> — და ახლომახლო ადგილებს გაჩვენებ.</li>
+                    <li className="rows9__note"><button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button></li>
                   )}
                   {way === "go" && venues.kind === "loading" && <li className="rows9__note">ვეძებ ახლოს…</li>}
                   {way === "go" && venues.kind === "error" && <li className="rows9__note">ადგილები ვერ ჩაიტვირთა — {venues.message}</li>}
@@ -183,7 +182,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                           {v.id === picked && (
                             <div className="row9__more">
                               {v.address && <span>{v.address}</span>}
-                              <span className="row9__why">{v.byName ? "სახელში ჩანს ეს კერძი" : "შერჩეულია კატეგორიით — მენიუ ადგილზე დააზუსტე"} · წყარო: {v.source}</span>
+                              {v.byName && <span className="row9__why">✓ სახელშია</span>}
                               <span className="row9__go">
                                 <a href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer">მარშრუტი ↗</a>
                                 {v.website && <a href={v.website} target="_blank" rel="noreferrer">საიტი ↗</a>}
@@ -196,7 +195,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                       : <a className="row9" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer"><span>{v.name}{v.byName && <i className="row9__ok" aria-label="სახელით ემთხვევა"> ✓</i>}{sponsor && <em className="ad9">რეკლამა</em>}</span><span>{km(v.distanceKm)}</span></a>}</li>
                   ))}
                   {way === "go" && ranked.length > 0 && (
-                    <li className="rows9__note rows9__src">ადგილები: Overture Maps. ✓ = სახელში ჩანს კერძი; დანარჩენი კატეგორიით არის შერჩეული.</li>
+                    <li className="rows9__note rows9__src">ადგილები: Overture Maps</li>
                   )}
                   {way === "order" && delivery.slice(1).map((d) => (
                     <li key={d.id}><a className="row9" href={d.url} target="_blank" rel="noreferrer"><span><i style={{ background: d.dot }} />{d.name}</span><span>↗</span></a></li>
@@ -222,7 +221,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
         <figure className={dish ? "dish9" : "dish9 dish9--empty"}>
           <Image className="dish9__rim" src="/fig/plate-rim.webp" alt="" aria-hidden="true" width={1233} height={1252} sizes="(max-width: 760px) 92vw, 493px" />
           <div className="dish9__food">
-            {dish && <Image key={dish.slug} className="dish9__photo" src={typePhoto(dish.slug)?.src ?? stickerSrc(dish.slug)} alt={dish.name} width={726} height={726} sizes="(max-width: 760px) 70vw, 363px" />}
+            {dish && <Image key={dish.slug} className="dish9__photo" src={dishImage(dish.slug).src} alt={dish.name} width={726} height={726} sizes="(max-width: 760px) 70vw, 363px" />}
             <figcaption className="dish9__pill"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
           </div>
         </figure>

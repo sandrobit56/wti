@@ -2,8 +2,8 @@
  * File:        components/PersonaGallery.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-21
- * Version:     v2.0 — tarot deck: 12 illustrated cards dealt in, tap flips a card
+ * Date:        2026-12-19
+ * Version:     v13 polish (2026-12-19): no instruction line, the cards turn on touch. v2.0 — tarot deck: 12 illustrated cards dealt in, tap flips a card
  *              to its back (line, signature dishes → places, habit tag)
  * Description: "12 პერსონა" in the shared Sheet. The user's persona is marked and
  *              dealt first. SIGNATURE is exported — the game and teaser reuse it.
@@ -65,7 +65,6 @@ export function PersonaGallery({ current, onClose, onStart, onDish }: { current:
       <header>
         <p className="caps">12 პერსონა</p>
         <h2 id="gallery-title" className="gallery__title">ვინ ხარ სუფრასთან?</h2>
-        <p className="gallery__lead">შეეხე ბარათს და გადააბრუნე.</p>
       </header>
       <ul className="gallery__deck">
         {order.map((id, i) => (

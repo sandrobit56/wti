@@ -2,8 +2,8 @@
  * File:        components/CriticNotebook.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-16
- * Version:     v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
+ * Date:        2026-12-19
+ * Version:     v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
  *              open, then a slow-scroll scene that scatters things out of it; only the technique, our style)
  * Description: The critic's notebook. Closed: a scattered-type question and a coral collage notebook
  *   that says "გახსენი". Opened: the cover swings open and the section becomes a scroll scene — our
@@ -36,9 +36,9 @@ const PIECES = [
 ] as const;
 
 const STEPS = [
-  { n: "01", t: "შემოგვიერთდი", s: "ფორმა ერთი წუთია" },
-  { n: "02", t: "გასინჯე", s: "ჩვეულებრივ სტუმრად, გაფრთხილების გარეშე" },
-  { n: "03", t: "დაწერე პირდაპირ", s: "რაც ნახე და რაც გასინჯე — გულწრფელად" },
+  { n: "01", t: "შემოგვიერთდი" },
+  { n: "02", t: "გასინჯე" },
+  { n: "03", t: "დაწერე პირდაპირ" },
 ] as const;
 
 /** Writes scroll progress through `el` (0 at its top, 1 when its end reaches the viewport bottom) into --p. */
@@ -114,7 +114,7 @@ export function CriticNotebook({ onJoin, done }: Props) {
             <ol className="nb12__steps">
               {STEPS.map((s, i) => (
                 <li key={s.n} style={{ "--t": 0.3 + i * 0.17 } as React.CSSProperties}>
-                  <small>{s.n}</small><b>{s.t}</b><span>{s.s}</span>
+                  <small>{s.n}</small><b>{s.t}</b>
                 </li>
               ))}
             </ol>
@@ -123,7 +123,7 @@ export function CriticNotebook({ onJoin, done }: Props) {
                 ? <p className="join__done" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>
                 : <button type="button" className="btn9 nb12__cta" onClick={onJoin}>გახდი კრიტიკოსი</button>}
             </div>
-            <span className="nb12__hint" aria-hidden="true">ნელა ჩამოსქროლე</span>
+            <span className="nb12__hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 4v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
           </div>
         </div>
       )}

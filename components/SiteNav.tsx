@@ -2,8 +2,9 @@
  * File:        components/SiteNav.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v2.7 — the first link and tab read „აირჩიე" (the hero is no longer a wheel).
+ * Date:        2026-12-19
+ * Version:     v2.8 — the lit link's position feeds the sliding pill (v14.css).
+ *              v2.7 — the first link and tab read „აირჩიე" (the hero is no longer a wheel).
  *              v2.6 — v12 (Figma 349:2473 / 358:830): game removed (4 links, 4 tabs); the coral profile block
  *              is in the header on phones too, so the tab bar drops its "პროფილი" tab. v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
  *              item is exactly the section on screen. v2.4 — one navigation on every page (page="account" | "privacy" links back to /#…);
@@ -29,7 +30,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, useRef, useLayoutEffect } from "react";
 
 type SectionId = "wheel" | "paths" | "persona" | "join";
 /** Figma 211:8 header: logo + these three, in a tab hanging from the top edge. */
@@ -93,6 +94,20 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
 
   // every section has its own link, so the lit one is exactly the section on screen
   const lit: SectionId | null = page ? null : active;
+  // the sliding pill (v14.css) sits under the lit link: measure it after every change of section or size
+  const navRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+    const place = () => {
+      const a = nav.querySelector<HTMLAnchorElement>("a.on");
+      nav.style.setProperty("--pill-x", a ? `${a.offsetLeft}px` : "0px");
+      nav.style.setProperty("--pill-w", a ? `${a.offsetWidth}px` : "0px");
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [lit]);
   return (
     <header className={scrolled || page ? "header9 header9--scrolled" : "header9"} data-on={page ?? active}>
       <div className="scroll9" aria-hidden="true" />
@@ -100,7 +115,7 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
         <a href={`${base}#wheel`} className="header9__logo" aria-label="რა ვჭამოთ? — მთავარი">
           <Image src="/logo.svg" alt="რა ვჭამოთ?" width={52} height={47} priority />
         </a>
-        <nav className="header9__nav only-desktop" aria-label="მთავარი">
+        <nav ref={navRef} className="header9__nav only-desktop" aria-label="მთავარი">
           {NAV.map((l) => (
             <a key={l.id} href={`${base}#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
           ))}

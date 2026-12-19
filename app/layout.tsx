@@ -17,7 +17,8 @@ import "./collage.css";   // collage art direction (v7)
 import "./v8.css";        // Sandro's Figma v8 frame, 1:1
 import "./v9.css";        // Sandro's simplified Figma frame 191:615
 import "./v11.css";       // v11 editorial base (Noto Sans Georgian, coral ink)
-import "./v12.css";       // v12 unified style (Figma 334:1685) — loaded last
+import "./v12.css";       // v12 unified style (Figma 334:1685)
+import "./v14.css";       // v14: one style for the whole site — loaded last
 import { SITE_DESC, SITE_NAME, SITE_URL } from "@/lib/site.ts";
 
 export const metadata: Metadata = {
