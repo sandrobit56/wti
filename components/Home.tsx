@@ -4,7 +4,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-18
- * Version:     v1.0 — replaces Randomizer.tsx (the wheel). The hero is <HeroField/>; its pick flows into
+ * Version:     v1.1 — the hero no longer opens the dish card (two buttons per step); quiz and gallery still do.
+ *              v1.0 — replaces Randomizer.tsx (the wheel). The hero is <HeroField/>; its pick flows into
  *              "სად შეჭამ?" (dish + who eats), the quiz persona and the "არ მიყვარს" / "დღეს არა" lists flow
  *              back into the hero. Same storage key and shape as before, so nobody loses their settings.
  * Description: The home page's client app: hero → places → persona → critics, plus the sheets they open
@@ -137,7 +138,7 @@ function App() {
   return (
     <>
       <div ref={heroRef}>
-        <HeroField prefs={prefs} hidden={hidden} history={history} onPick={onPick} onWhere={toPaths} onDetails={(d) => setCard(d)} />
+        <HeroField prefs={prefs} hidden={hidden} history={history} onPick={onPick} onWhere={toPaths} />
       </div>
 
       {card && (
