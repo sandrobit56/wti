@@ -3,8 +3,9 @@
  * File:        components/PersonaSection.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-19
- * Version:     v14.0 — the persona parade. The twelve statues (cut out of their coloured cards, so they
+ * Date:        2026-12-20
+ * Version:     v14.1 — Figma 412:3: the caption is the name alone (the "NN / 12" counter is gone).
+ *              v14.0 — the persona parade. The twelve statues (cut out of their coloured cards, so they
  *              stand on our pink) pass by on pedestals while you scroll; the one in the middle grows and
  *              its name sits under it. Your own persona, once you have one, is where the parade stops.
  *              One button: the quiz. The gallery popup and the side badge are gone: the parade is the gallery.
@@ -59,7 +60,6 @@ export function PersonaSection({ persona, onStart }: Props) {
         </ol>
 
         <div className="parade14__caption" aria-live="polite">
-          <span className="parade14__index">{String(mid + 1).padStart(2, "0")} / {order.length}</span>
           <b key={here.id}>{persona && here.id === persona.id ? "შენ" : here.name}</b>
         </div>
         <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? "ხელახლა" : "გაიარე ტესტი"}</button>

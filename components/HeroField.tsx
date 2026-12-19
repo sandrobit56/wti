@@ -3,8 +3,12 @@
  * File:        components/HeroField.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-18
- * Version:     1.3 — quynh.moe techniques in our style: a thin line from the hub to every dish (the
+ * Date:        2026-12-20
+ * Version:     1.4 — Sandro's Figma pass (412:3): the coral badge is the plate's hub (the separate
+ *              badge, the coral rim ring and the "მომიტანე" disc are gone); filters sit in two rows —
+ *              "ფილტრი" (opens every filter) + "+ მეგობრები", then the quick ones (4 on desktop, 2 + "+N"
+ *              on a phone); the photo credit moved to the privacy page's sources list.
+ *              v1.3 — quynh.moe techniques in our style: a thin line from the hub to every dish (the
  *              reference's radial clock), the order text slowly travels round the rim (its curved
  *              kinetic type), and the dish name rolls like a slot column before it lands.
  *              v1.2 — fewer words: no hint line alone, the table line is just names / „არა“ · N / "X იხდის".
@@ -37,6 +41,9 @@ import { Badge12 } from "./Badge12";
 export const MAX_ACTIVE = 4;
 /** How many dishes the ring shows at once: enough to feel like a choice, few enough to read. */
 const RING = 12;
+/** Filters shown before "ფილტრი" opens the rest (Sandro's Figma: four on desktop, two on a phone). */
+const QUICK_DESKTOP = 4;
+const QUICK_PHONE = 2;
 
 type Chip =
   | { kind: "situation"; id: SituationId; label: string }
@@ -77,6 +84,7 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
   const [step, setStep] = useState<Step>("pick");
   const [names, setNames] = useState<string[]>(["შენ"]);  // one name = eating alone
   const [guestsOpen, setGuestsOpen] = useState(false);
+  const [allOpen, setAllOpen] = useState(false);          // "ფილტრი": every filter, not only the quick ones
   const [noLeft, setNoLeft] = useState(0);                 // "არა"s the table still has (one each, minus you)
   const [turnedDown, setTurnedDown] = useState<string[]>([]);
   const [payer, setPayer] = useState<Payer>(null);
@@ -84,6 +92,8 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
   const picked: Chip[] = CHIPS.filter((c) =>
     c.kind === "situation" ? c.id === situation : c.kind === "taste" ? tastes.includes(c.id) : diet.includes(c.id));
   const full = picked.length >= MAX_ACTIVE;
+  /** chips a phone keeps behind "+N" (the ones already on always show) */
+  const phoneHidden = CHIPS.filter((c, i) => i >= QUICK_PHONE && !picked.includes(c)).length;
 
   const ctx = useMemo<SpinContext>(() => {
     const base: { filters: Filters; mood: Mood | null } = situation
@@ -121,7 +131,7 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
     return true;
   }
 
-  function start() { setStep("pick"); setNoLeft(names.length); setTurnedDown([]); setPayer(null); setGuestsOpen(false); bring(names); }
+  function start() { setStep("pick"); setNoLeft(names.length); setTurnedDown([]); setPayer(null); setGuestsOpen(false); setAllOpen(false); bring(names); }
   function backToFilters() { setPhase({ kind: "idle" }); setStep("pick"); setTurnedDown([]); setPayer(null); onPick?.(null); }
   /** "არა, სხვა": alone it is free; at a table each person has one, shared as a count. */
   function another() {
@@ -142,11 +152,10 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
 
   return (
     <section id="wheel" className="hf12" aria-labelledby="hf12-title">
-      {/* Figma's ground and pieces: two clouds (slowly drifting), Hermes, the coral badge */}
+      {/* Figma's ground and pieces: two clouds (slowly drifting) and Hermes, who rises when a dish lands */}
       <div className="hf12__clouds hf12__clouds--l" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="900px" /></div>
       <div className="hf12__clouds hf12__clouds--r" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1098px" /></div>
       <Image className="hf12__hermes" src="/collage/hermes.webp" alt="" aria-hidden="true" width={888} height={1519} sizes="256px" />
-      <Badge12 className="hf12__badge" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" href="#paths" label="ადგილებზე გადასვლა" />
 
       <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
         <div className="hf12__scene">
@@ -171,7 +180,7 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
             })}
           </div>
 
-          {/* white porcelain; your order is written round the rim, the coral hub is the button */}
+          {/* white porcelain; your order is written round the rim, the coral badge in the middle is the button */}
           <div className="hf12__plate">
             {order && phase.kind === "idle" && (
               <svg className="hf12__rim" viewBox="0 0 200 200" aria-hidden="true">
@@ -183,7 +192,7 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
               </svg>
             )}
             {phase.kind === "idle" && (
-              <button type="button" className="hf12__hub" onClick={start} disabled={tooFew}>მომიტანე</button>
+              <Badge12 className="hf12__hub14" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" label="მომიტანე: დაატრიალე და აირჩიე კერძი" onClick={start} disabled={tooFew} />
             )}
             {phase.kind === "landed" && step !== "pay" && (
               <button type="button" className="hf12__back" onClick={backToFilters} aria-label="ფილტრებზე დაბრუნება" />
@@ -203,15 +212,28 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
           <h1 id="hf12-title" className="sr-only">რა ვჭამოთ? აირჩიე ფილტრები და დააჭირე „მომიტანე“</h1>
           {phase.kind === "idle" ? (
             <>
-              <div className="hf12__chips" role="group" aria-label={`ფილტრები, მაქსიმუმ ${MAX_ACTIVE}`}>
-                {CHIPS.map((c) => {
-                  const on = picked.includes(c);
-                  const locked = full && !on && !(c.kind === "situation" && situation);   // a situation swaps, it never adds
-                  return <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{c.label}</button>;
-                })}
-                <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={guestsOpen} onClick={() => setGuestsOpen((o) => !o)}>
-                  {names.length > 1 ? `სუფრა · ${names.length}` : "+ მეგობრები"}
-                </button>
+              {/* two rows: what opens things (every filter / friends), then the quick filters */}
+              <div className="hf12__chips14">
+                <div className="hf12__tools">
+                  <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={allOpen} aria-controls="hf12-filters" onClick={() => setAllOpen((o) => !o)}>
+                    {picked.length ? `ფილტრი · ${picked.length}` : "ფილტრი"}
+                  </button>
+                  <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={guestsOpen} onClick={() => setGuestsOpen((o) => !o)}>
+                    {names.length > 1 ? `სუფრა · ${names.length}` : "+ მეგობრები"}
+                  </button>
+                </div>
+                <div id="hf12-filters" className={`hf12__chips${allOpen ? " is-open" : ""}`} role="group" aria-label={`ფილტრები, მაქსიმუმ ${MAX_ACTIVE}`}>
+                  {CHIPS.map((c, i) => {
+                    const on = picked.includes(c);
+                    const locked = full && !on && !(c.kind === "situation" && situation);   // a situation swaps, it never adds
+                    // beyond the quick ones a chip waits behind "ფილტრი"/"+N" — unless it is on, so you always see what you chose
+                    const extra = on ? undefined : i >= QUICK_DESKTOP ? "d" : i >= QUICK_PHONE ? "m" : undefined;
+                    return <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" data-extra={extra} aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{c.label}</button>;
+                  })}
+                  {phoneHidden > 0 && !allOpen && (
+                    <button type="button" className="hf12__chip hf12__more" onClick={() => setAllOpen(true)} aria-label={`კიდევ ${phoneHidden} ფილტრი`}>+{phoneHidden}</button>
+                  )}
+                </div>
               </div>
               {guestsOpen && <Guests names={names} setNames={setNames} />}
               <p className="hf12__count" aria-live="polite">
@@ -267,7 +289,6 @@ type AfterProps = {
 
 /** After the pick: one line of context and exactly two buttons, primary (coral) and secondary (outline). */
 function After(p: AfterProps) {
-  const img = dishImage(p.dish.slug);
   const table = p.names.length > 1;
   const where = <button type="button" className="btn9" onClick={p.onWhere} disabled={!p.onWhere}>სად შეჭამ?</button>;
 
@@ -290,7 +311,6 @@ function After(p: AfterProps) {
     <>
       <div className="hf12__picked">
         <h2 className="hf12__dishname">{p.dish.name}</h2>
-        {img.real && <p className="hf12__credit">ფოტო: <a href={img.source} target="_blank" rel="noopener noreferrer">{img.author}</a>, {img.license}</p>}
       </div>
       {line && <p className="hf12__ask" aria-live="polite">{line}</p>}
       <div className="hf12__row">{primary}{secondary}</div>

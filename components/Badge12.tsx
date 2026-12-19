@@ -2,8 +2,9 @@
  * File:        components/Badge12.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-15
- * Version:     v1.1 — v12 details: still (Figma does not turn), words fill the ring only when `around`
+ * Date:        2026-12-20
+ * Version:     v1.2 — a button badge can be disabled (the hero's plate hub when too few dishes fit).
+ *              v1.1 — v12 details: still (Figma does not turn), words fill the ring only when `around`
  *              (hero badge); the critics badges run one phrase over the top like in Figma. v1.0
  * Description: The coral round badge Sandro uses as the "next step" link in every section: a #ff3d5e
  *   disc with a soft white ring (Figma's "Concentric patterns" shader, 20%), white words running round
@@ -18,9 +19,9 @@ import { FigmaFill9 } from "./FigmaShaders";
 const RING = Math.round(2 * Math.PI * 47) - 4;
 
 type Common = { words: string; arrow: "down" | "right"; label: string; className?: string; around?: boolean };
-type Props = Common & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
+type Props = Common & ({ href: string; onClick?: never; disabled?: never } | { onClick: () => void; href?: never; disabled?: boolean });
 
-export function Badge12({ words, arrow, label, className, href, onClick, around = false }: Props) {
+export function Badge12({ words, arrow, label, className, href, onClick, disabled, around = false }: Props) {
   const id = useId().replace(/:/g, "");
   const inner = (
     <>
@@ -37,5 +38,5 @@ export function Badge12({ words, arrow, label, className, href, onClick, around 
   const cls = `badge12${around ? "" : " badge12--phrase"}${className ? ` ${className}` : ""}`;
   return href
     ? <a href={href} className={cls} aria-label={label}>{inner}</a>
-    : <button type="button" className={cls} onClick={onClick} aria-label={label}>{inner}</button>;
+    : <button type="button" className={cls} onClick={onClick} disabled={disabled} aria-label={label}>{inner}</button>;
 }

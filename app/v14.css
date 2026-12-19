@@ -275,3 +275,63 @@ html body #join.join12 { gap: 40px; padding-top: 96px !important; }
   .foot14__nav-end { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .nb12__cover { animation: none !important; } .nb12__book { transition: none; } }
+
+
+/* ───────────────────────── v14.3 — Sandro's Figma pass (412:3, 2026-12-20) ───────────────────────── */
+
+/* hero: the coral badge is the hub; the plate is plain porcelain (no coral rim ring) */
+html body .hf12__plate { background: radial-gradient(circle, #fff 0 62%, #f7f4f1 64%, #fff 66% 100%) !important; }
+html body .hf12__hub14 { position: relative; z-index: 3; width: 126px; height: 126px; transition: transform .25s var(--ease-out); }
+html body .hf12__hub14:hover:not(:disabled) { transform: scale(1.04); }
+html body .hf12__hub14:disabled { opacity: .45; cursor: not-allowed; }
+html body .hf12__hub14:focus-visible { outline: 3px solid var(--text12); outline-offset: 4px; }
+
+/* filters: row 1 opens things ("ფილტრი" / "+ მეგობრები"), row 2 the quick filters */
+.hf12__chips14 { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.hf12__tools { display: flex; justify-content: center; gap: 6px; }
+html body .hf12__chips:not(.is-open) .hf12__chip[data-extra="d"] { display: none; }
+.hf12__more { display: none; }
+
+/* desktop: frames edge to edge, the index only in the first frame, Hermes rises when a dish lands */
+@media (min-width: 761px) {
+  html body main { padding: 0; gap: 0; }
+  html body main > div:not(:first-child)::after { content: none; }
+  html body .foot14 { margin: 0; }
+  html body .hf12__clouds--r { display: none; }
+  html body .hf12__clouds--l { left: -59px; top: 932px; width: 1238px; height: 314px; transition: left .9s var(--ease-out), top .9s var(--ease-out), width .9s var(--ease-out), height .9s var(--ease-out); }
+  html body .hf12:has(.hf12--landed) .hf12__clouds--l { left: -262px; top: 848px; width: 1588px; height: 417px; }
+  html body .hf12__hermes { right: 69px; top: 870px; transition: translate 1.1s var(--ease-out); }
+  html body .hf12:has(.hf12--landed) .hf12__hermes { translate: -29px -237px; }
+}
+
+/* phone: two wide tool chips, two quick filters and "+N" */
+@media (max-width: 760px) {
+  html body .hf12__hub14 { width: 91px; height: 91px; }
+  .hf12__chips14 { gap: 15px; }
+  .hf12__tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; max-width: 318px; }
+  html body .hf12__chips:not(.is-open) .hf12__chip[data-extra="m"] { display: none; }
+  html body .hf12__chips:not(.is-open) .hf12__more { display: inline-block; }
+  html body .paths9 > :is(.paths9__clouds, .paths9__courier) { display: none !important; }
+}
+
+/* section 2: a larger question; cloud and courier move to the bottom-right */
+@media (min-width: 1100px) {
+  html body #paths h2.title9 { font-size: 67px !important; line-height: 1.1; }
+  html body .paths9 > .paths9__clouds { display: block !important; left: 826px !important; top: 702px !important; right: auto !important; bottom: auto !important; width: 1359px !important; height: 345px !important; transform: none !important; }
+  html body .paths9 > .paths9__courier { display: block !important; left: 839px !important; top: 762px !important; bottom: auto !important; width: 118px !important; height: auto !important; rotate: none; }
+}
+
+/* section 4: Figma's concentric rings (shader: 5 rings, #f1c0d0, fading out) behind the notebook */
+html body main > div:has(#join) {
+  background-image:
+    radial-gradient(circle farthest-side at 50% 50%, rgba(253, 247, 248, 0) 25%, rgba(253, 247, 248, .85) 100%),
+    repeating-radial-gradient(circle farthest-side at 50% 50%, rgba(241, 192, 208, 0) 0 4%, rgba(241, 192, 208, .32) 10%, rgba(241, 192, 208, 0) 16% 20%),
+    linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(253, 247, 248, .35)) !important;
+}
+html body .foot14 .foot14__nav-end { margin-left: auto; }
+html body main section#join.join9.join12.sect { background: none !important; }   /* its own grey wash hid the rings */
+
+/* privacy: the sources list */
+.privacy__credits { columns: 2 260px; column-gap: 24px; font-size: 13px; line-height: 1.5; color: var(--text12); }
+.privacy__credits li { break-inside: avoid; margin-bottom: 4px; }
+.privacy__credits a { color: var(--p-ink); }
