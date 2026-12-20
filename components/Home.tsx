@@ -3,8 +3,10 @@
  * File:        components/Home.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-18
- * Version:     v1.3 — the persona parade replaces the gallery popup.
+ * Date:        2026-12-21
+ * Version:     v1.4 — page scrolls go through lib/scroller (Lenis when it runs); <Motion14/> owns the
+ *              choreography (intro, split headings, frames rising, parallax).
+ *              v1.3 — the persona parade replaces the gallery popup.
  *              v1.2 — "სად შეჭამ?" flies the dish from the hero plate onto section 2's plate.
  *              v1.1 — the hero no longer opens the dish card (two buttons per step); quiz and gallery still do.
  *              v1.0 — replaces Randomizer.tsx (the wheel). The hero is <HeroField/>; its pick flows into
@@ -28,6 +30,8 @@ import { PersonaSection } from "./PersonaSection";
 import { Quiz } from "./Quiz";
 import { ResultModal } from "./ResultModal";
 import { JoinCritics } from "./JoinCritics";
+import { Motion14 } from "./Motion14";
+import { scrollToEl } from "@/lib/scroller.ts";
 import { Sheet } from "./Sheet";
 
 const KEY = "wti:v2";   // unchanged from the wheel era: old settings keep working
@@ -95,11 +99,11 @@ function App() {
   useEffect(() => {
     const id = decodeURIComponent(location.hash.slice(1));
     if (!id) return;
-    const raf = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }));
+    const raf = requestAnimationFrame(() => { const el = document.getElementById(id); if (el) scrollToEl(el, { instant: true }); });
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const toHero = () => heroRef.current?.scrollIntoView({ behavior: "smooth" });
+  const toHero = () => { if (heroRef.current) scrollToEl(heroRef.current); };
   /** "სად შეჭამ?": the dish itself travels from the hero's plate onto section 2's plate (one object, one story). */
   function toPaths() {
     const anchor = pathsRef.current;
@@ -108,14 +112,13 @@ function App() {
     const src = document.querySelector<HTMLImageElement>(".hf12__dish.is-winner img");
     // on a phone section 2's plate sits below its buttons, off screen after the scroll: no flight there
     const phone = window.matchMedia("(max-width: 760px)").matches;
-    if (calm || phone || !src) { anchor.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" }); return; }
+    if (calm || phone || !src) { scrollToEl(anchor, { instant: calm }); return; }
     const from = src.getBoundingClientRect();
     const ghost = src.cloneNode() as HTMLImageElement;
     ghost.className = "v14-flight";
     Object.assign(ghost.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px` });
     document.body.append(ghost);
     anchor.classList.add("is-arriving");
-    anchor.scrollIntoView({ behavior: "smooth", block: "start" });
     let landed = false;
     const land = () => {
       if (landed) return;
@@ -129,8 +132,7 @@ function App() {
       const k = Math.min(target.width, target.height) / now.width * 0.9;
       ghost.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], { duration: 650, easing: "cubic-bezier(.3,1.2,.5,1)", fill: "forwards" }).finished.then(done, done);
     };
-    window.addEventListener("scrollend", land, { once: true });
-    window.setTimeout(land, 1100);   // browsers without scrollend
+    scrollToEl(anchor, { onDone: land });
   }
 
   function onPick(p: HeroPick) {
@@ -199,6 +201,7 @@ function App() {
       <div className="chapter chapter--plain chapter--paper">
         <JoinCritics />
       </div>
+      <Motion14 />
     </>
   );
 }

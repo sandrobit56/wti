@@ -335,3 +335,15 @@ html body main section#join.join9.join12.sect { background: none !important; }  
 .privacy__credits { columns: 2 260px; column-gap: 24px; font-size: 13px; line-height: 1.5; color: var(--text12); }
 .privacy__credits li { break-inside: avoid; margin-bottom: 4px; }
 .privacy__credits a { color: var(--p-ink); }
+
+
+/* ───────────────────────── v14.4 — motion with GSAP + Lenis (components/Motion14.tsx) ─────────────────────────
+   html.gsap14 is set once the script runs; the CSS view() reveals step aside for what GSAP now moves. */
+html.lenis, html.lenis body { height: auto; }
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+html.lenis.lenis-stopped { overflow: clip; }
+html.lenis.lenis-smooth iframe { pointer-events: none; }
+html.gsap14 body :is(.paths9 h2, .join9__q, .dish9, .nb12__book, .paths9__clouds, .paths9__courier, .parade14__title) { animation-name: none; animation-timeline: auto; }
+/* SplitText's masks must not clip Georgian ascenders/descenders */
+html.gsap14 body :is(.paths9 h2, .join9__q) [class*="-mask"], html.gsap14 body :is(.paths9 h2, .join9__q) div[style*="overflow"] { padding-block: .12em; margin-block: -.12em; }
