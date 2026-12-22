@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
+ * Version:     v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
+ *              v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
  *              distance), one primary button and a share icon; the dish name is written along the plate's rim;
  *              the plate/map switch and the source line are gone (the map link is the primary button).
  *              v13.1 (2026-12-19): hovering a place shows the dish beside the cursor (quynh.moe). v13 polish: shorter copy, the hero's cut-out travels onto this plate, place picker is a secondary button. copy without the wheel (2026-12-18). v7.9 — v12: the empty-state button loses its arrow (Figma 334:1736); v7.8 — ♥ on a venue's details (v12a accounts); v7.7 — Figma 277:2: soft pink cloud at the bottom-left, courier rides above it; was v7.6 — report link in venue details; was v7.5 — venue rows show match basis (✓ name / category guess) + source line; was v7.4 — venue rows go through lib/offers.ts (sponsored rows are always marked "რეკლამა");
@@ -29,6 +30,7 @@
  */
 "use client";
 
+import { distParts, formatKm } from "@/lib/distance.ts";
 import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import { mergePlacements, type Placement } from "@/lib/offers.ts";
 import Image from "next/image";
@@ -85,7 +87,8 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
   return !place ? { kind: "no-place" } : fetched?.key === key ? fetched.state : { kind: "loading" };
 }
 
-export const km = (d: number) => (d < 1 ? `${Math.round(d * 1000)} მ` : `${d.toFixed(1)} კმ`);
+/** kept for GoogleNearby / ResultModal: the rule itself lives in lib/distance.ts */
+export const km = formatKm;
 
 /** Scale for the right column so the whole section fits the viewport. Card coordinates: the plate
  *  centre sits 314px below the card top, the switch's bottom is 314 + 284k + 48; the card starts
@@ -185,7 +188,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                       <a className="idx14__row" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}>
                         <small>{String(i + 1).padStart(2, "0")}</small>
                         <b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</b>
-                        <span>{v.distanceKm < 1 ? Math.round(v.distanceKm * 1000) : v.distanceKm.toFixed(1)}<i>{v.distanceKm < 1 ? "მ" : "კმ"}</i></span>
+                        <span>{distParts(v.distanceKm).value}<i>{distParts(v.distanceKm).unit}</i></span>
                       </a>
                     </li>
                   ))}
