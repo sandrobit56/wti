@@ -2,22 +2,24 @@
  * File:        scripts/pull-corrections.mjs
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-05
- * Version:     v1.0
+ * Date:        2026-12-22
+ * Version:     v1.1 — only a PRODUCTION build requires the pull. Preview builds (branches) have no
+ *              Supabase env, so they failed every time; they now use the committed snapshot.
+ *              v1.0
  * Description: Prebuild step. Supabase `venue_corrections` (edited in /admin) is the
  *              source of truth; this writes it to data/venue-corrections.json, which
  *              lib/corrections.ts applies and the tests validate before deploy.
- *              On Vercel the pull is REQUIRED: missing env or a failed request fails
- *              the build (the previous deploy stays live). Locally, without env, the
- *              committed snapshot is used so dev and tests work offline.
+ *              On a Vercel PRODUCTION build the pull is REQUIRED: missing env or a failed
+ *              request fails the build (the previous deploy stays live). Previews and local
+ *              builds without env use the committed snapshot.
  */
 import { writeFileSync } from "node:fs";
 
 const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY;
-const onVercel = !!process.env.VERCEL;
+const production = process.env.VERCEL_ENV === "production";   // previews must not need the secret
 
 if (!url || !key) {
-  if (onVercel) { console.error("pull-corrections: SUPABASE_URL / SUPABASE_SECRET_KEY missing on Vercel"); process.exit(1); }
+  if (production) { console.error("pull-corrections: SUPABASE_URL / SUPABASE_SECRET_KEY missing on the production build"); process.exit(1); }
   console.log("pull-corrections: no Supabase env — using committed snapshot");
   process.exit(0);
 }
