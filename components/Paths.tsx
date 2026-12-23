@@ -3,7 +3,10 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
+ * Version:     v14.2 (2026-12-23): one form = one job. The way switch is two words, not a pill; at most one
+ *              button at a time ("აირჩიე უბანი" before a place); "იპოვე რუკაზე" is the index\'s last row
+ *              ("მეტი რუკაზე ↗"), the duplicate "შეუკვეთე" button is gone, share is a bare icon by the title.
+ *              v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
  *              v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
  *              distance), one primary button and a share icon; the dish name is written along the plate's rim;
  *              the plate/map switch and the source line are gone (the map link is the primary button).
@@ -140,10 +143,8 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
     catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
   };
 
-  // the one main action for the chosen way (Figma: "იპოვე რუკაზე" under the venue rows)
-  const main = !dish ? null
-    : way === "order" ? { href: delivery[0].url, label: `შეუკვეთე ${delivery[0].name}-ზე` }
-    : { href: mapsSearchUrl(term, nearArea), label: "იპოვე რუკაზე" };
+  // more places than the three rows: a last row, not another button (ordering = the rows themselves)
+  const more = dish && way === "go" && venues.kind === "ready" ? mapsSearchUrl(term, nearArea) : null;
 
   return (
     <section className="paths9 sect" id="paths" aria-labelledby="paths-title">
@@ -151,7 +152,14 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
         {/* drawn inside the card so the rings share the plate/map centre at every viewport width */}
         <Lines kind="plate" className="lines9--anchored" />
         <div className="paths9__how">
-          <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
+          <div className="paths9__head">
+            <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
+            {dish && (
+              <button className="paths9__share" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            )}
+          </div>
           {!dish ? (
             <>
               <p className="paths9__hint">ჯერ კერძი აირჩიე.</p>
@@ -178,7 +186,7 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                 {/* places as an index: number, name, distance — the whole row is the link (quynh.moe's list rhythm) */}
                 <ol className="idx14">
                   {way === "go" && venues.kind === "no-place" && (
-                    <li className="idx14__note"><button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button></li>
+                    <li className="idx14__note"><button className="btn9" onClick={onPickPlace}>აირჩიე უბანი</button></li>
                   )}
                   {way === "go" && venues.kind === "loading" && <li className="idx14__note">ვეძებ…</li>}
                   {way === "go" && venues.kind === "error" && <li className="idx14__note">{venues.message}</li>}
@@ -192,7 +200,10 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                       </a>
                     </li>
                   ))}
-                  {way === "order" && delivery.slice(1).map((d, i) => (
+                  {more && (
+                    <li><a className="idx14__row idx14__more" href={more} target="_blank" rel="noreferrer"><small aria-hidden="true">＋</small><b>მეტი რუკაზე</b><span>↗</span></a></li>
+                  )}
+                  {way === "order" && delivery.map((d, i) => (
                     <li key={d.id}>
                       <a className="idx14__row" href={d.url} target="_blank" rel="noreferrer">
                         <small>{String(i + 1).padStart(2, "0")}</small><b>{d.name}</b><span>↗</span>
@@ -201,12 +212,6 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                   ))}
                 </ol>
                 {group && <p className="paths9__group">{group.dishes.join(" · ")}</p>}
-                <div className="paths9__cta">
-                  {main && <a className="btn9" href={main.href} target="_blank" rel="noreferrer">{main.label}</a>}
-                  <button className="icon9" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </button>
-                </div>
                 {note && <p className="paths9__note" role="status">{note}</p>}
               </div>
             </>

@@ -347,3 +347,24 @@ html.lenis.lenis-smooth iframe { pointer-events: none; }
 html.gsap14 body :is(.paths9 h2, .join9__q, .dish9, .nb12__book, .paths9__clouds, .paths9__courier, .parade14__title) { animation-name: none; animation-timeline: auto; }
 /* SplitText's masks must not clip Georgian ascenders/descenders */
 html.gsap14 body :is(.paths9 h2, .join9__q) [class*="-mask"], html.gsap14 body :is(.paths9 h2, .join9__q) div[style*="overflow"] { padding-block: .12em; margin-block: -.12em; }
+
+
+/* ───────────────────────── v14.5 — section 2: one form = one job (2026-12-23) ─────────────────────────
+   Pills are for actions only. The way switch is a choice → two words with the nav's dot; places are
+   links → rows; at most one button is on screen (before a place: "აირჩიე უბანი"). */
+/* the old pill rules (v9/v11/v12) are !important, so these must be too — another reason to consolidate the CSS layers */
+html body main #paths .seg9 { display: flex !important; gap: 28px; width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+html body main #paths .seg9 button { flex: none !important; position: relative; height: auto !important; min-height: 40px; padding: 6px 0 12px !important; border: 0 !important; border-radius: 0 !important; background: none !important;
+  font: 600 17px/1.2 var(--font) !important; color: var(--p-ink) !important; opacity: .5; box-shadow: none !important; transition: opacity .2s; }
+html body main #paths .seg9 button.on { opacity: 1; color: var(--ink11) !important; background: none !important; }
+html body main #paths .seg9 button::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--p-coral); opacity: 0; transition: opacity .2s; }
+html body main #paths .seg9 button.on::after { opacity: 1; }
+html body main #paths .seg9 button:hover { opacity: .85; }
+html body main #paths .seg9 button:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+.paths9__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.paths9__share { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--p-ink); cursor: pointer; transition: background .2s; }
+.paths9__share:hover { background: var(--p-100); }
+.paths9__share:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 2px; }
+html body .idx14__note .btn9 { width: auto; }
+.idx14__more b { color: var(--p-ink); font-weight: 600; }
+.idx14__more small { color: var(--p-coral); }
