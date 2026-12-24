@@ -3,8 +3,10 @@
  * File:        components/HeroField.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-20
- * Version:     1.4 — Sandro's Figma pass (412:3): the coral badge is the plate's hub (the separate
+ * Date:        2026-12-24
+ * Version:     1.5 — the light rays stay behind the filters (they lay over them and washed them out);
+ *              the thin lines stop before each dish; more air under the ring.
+ *              1.4 — Sandro's Figma pass (412:3): the coral badge is the plate's hub (the separate
  *              badge, the coral rim ring and the "მომიტანე" disc are gone); filters sit in two rows —
  *              "ფილტრი" (opens every filter) + "+ მეგობრები", then the quick ones (4 on desktop, 2 + "+N"
  *              on a phone); the photo credit moved to the privacy page's sources list.
@@ -160,11 +162,11 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
       <div className={`hf12__stage hf12--${phase.kind}${step === "pay" ? " hf12--pay" : ""}`}>
         <div className="hf12__scene">
           <HeroRays />
-          {/* quynh.moe's radial clock lines: from the plate's rim out through each dish to the edge; they redraw when the ring changes */}
+          {/* quynh.moe's radial clock lines: from the plate's rim to just before each dish; they redraw when the ring changes */}
           <svg className="hf12__rays14" viewBox="-100 -100 200 200" aria-hidden="true" key={shown.join()}>
             {shown.map((slug, i) => {
               const a = ((360 / shown.length) * i - 90) * Math.PI / 180;
-              return <line key={slug} x1={Math.cos(a) * 62} y1={Math.sin(a) * 62} x2={Math.cos(a) * 99} y2={Math.sin(a) * 99} style={{ ["--i" as string]: i }} />;
+              return <line key={slug} x1={Math.cos(a) * 62} y1={Math.sin(a) * 62} x2={Math.cos(a) * 69} y2={Math.sin(a) * 69} style={{ ["--i" as string]: i }} />;
             })}
           </svg>
           <div className="hf12__field" aria-hidden="true">

@@ -2,8 +2,11 @@
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-19
- * Version:     v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
+ * Date:        2026-12-24
+ * Version:     v14.2 (2026-12-24): one next step at a time. Going: pick a district, then the places and the map
+ *              button. Ordering: the three apps are the actions, no extra button. The district can be changed
+ *              after it is picked; share only shows next to a result; the rows lost their numbers.
+ *              v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
  *              v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
  *              distance), one primary button and a share icon; the dish name is written along the plate's rim;
  *              the plate/map switch and the source line are gone (the map link is the primary button).
@@ -140,10 +143,8 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
     catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
   };
 
-  // the one main action for the chosen way (Figma: "იპოვე რუკაზე" under the venue rows)
-  const main = !dish ? null
-    : way === "order" ? { href: delivery[0].url, label: `შეუკვეთე ${delivery[0].name}-ზე` }
-    : { href: mapsSearchUrl(term, nearArea), label: "იპოვე რუკაზე" };
+  // going somewhere needs a place first; until then "აირჩიე უბანი" is the only action
+  const mapHref = dish && way === "go" && place ? mapsSearchUrl(term, nearArea) : null;
 
   return (
     <section className="paths9 sect" id="paths" aria-labelledby="paths-title">
@@ -175,38 +176,48 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                 </div>
               )}
               <div className="paths9__act">
-                {/* places as an index: number, name, distance — the whole row is the link (quynh.moe's list rhythm) */}
-                <ol className="idx14">
-                  {way === "go" && venues.kind === "no-place" && (
-                    <li className="idx14__note"><button className="btn9 btn9--light btn9--sm" onClick={onPickPlace}>აირჩიე უბანი</button></li>
-                  )}
-                  {way === "go" && venues.kind === "loading" && <li className="idx14__note">ვეძებ…</li>}
-                  {way === "go" && venues.kind === "error" && <li className="idx14__note">{venues.message}</li>}
-                  {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="idx14__note">{radius} კმ-ში არაფერია</li>}
-                  {way === "go" && ranked.map(({ item: v, sponsor }, i) => (
-                    <li key={v.id}>
-                      <a className="idx14__row" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}>
-                        <small>{String(i + 1).padStart(2, "0")}</small>
-                        <b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</b>
-                        <span>{distParts(v.distanceKm).value}<i>{distParts(v.distanceKm).unit}</i></span>
-                      </a>
-                    </li>
-                  ))}
-                  {way === "order" && delivery.slice(1).map((d, i) => (
-                    <li key={d.id}>
-                      <a className="idx14__row" href={d.url} target="_blank" rel="noreferrer">
-                        <small>{String(i + 1).padStart(2, "0")}</small><b>{d.name}</b><span>↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
+                {way === "go" && !place && (
+                  <div className="paths14__ask">
+                    <p>აირჩიე უბანი და გაჩვენებთ უახლოეს ადგილებს.</p>
+                    <button type="button" className="btn9" onClick={onPickPlace}>აირჩიე უბანი</button>
+                  </div>
+                )}
+                {way === "go" && place && (
+                  <p className="paths14__where">
+                    <span>{place.label} · {radius} კმ</span>
+                    <button type="button" onClick={onPickPlace}>შეცვალე</button>
+                  </p>
+                )}
+                {/* the rows are the actions: a place opens directions, an app opens the app */}
+                {(way === "order" || place) && (
+                  <ol className="idx14">
+                    {way === "go" && venues.kind === "loading" && <li className="idx14__note">ვეძებ…</li>}
+                    {way === "go" && venues.kind === "error" && <li className="idx14__note">{venues.message}</li>}
+                    {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="idx14__note">{radius} კმ-ში არაფერია</li>}
+                    {way === "go" && ranked.map(({ item: v, sponsor }) => (
+                      <li key={v.id}>
+                        <a className="idx14__row" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}>
+                          <b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</b>
+                          <span>{distParts(v.distanceKm).value}<i>{distParts(v.distanceKm).unit}</i></span>
+                        </a>
+                      </li>
+                    ))}
+                    {way === "order" && delivery.map((d) => (
+                      <li key={d.id}>
+                        <a className="idx14__row" href={d.url} target="_blank" rel="noreferrer"><b>{d.name}</b><span>↗</span></a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {group && <p className="paths9__group">{group.dishes.join(" · ")}</p>}
-                <div className="paths9__cta">
-                  {main && <a className="btn9" href={main.href} target="_blank" rel="noreferrer">{main.label}</a>}
-                  <button className="icon9" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
-                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                  </button>
-                </div>
+                {mapHref && (
+                  <div className="paths9__cta">
+                    <a className="btn9" href={mapHref} target="_blank" rel="noreferrer">იპოვე რუკაზე</a>
+                    <button type="button" className="icon9" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
+                      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    </button>
+                  </div>
+                )}
                 {note && <p className="paths9__note" role="status">{note}</p>}
               </div>
             </>

@@ -3,8 +3,9 @@
  * File:        components/Motion14.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-21
- * Version:     v1.0 — the home page's choreography, with GSAP (ScrollTrigger, SplitText) and Lenis.
+ * Date:        2026-12-24
+ * Version:     v1.1 — the notebook drops in without its waves (.nb12__lift).
+ *              v1.0 — the home page's choreography, with GSAP (ScrollTrigger, SplitText) and Lenis.
  * Description: One place owns every scripted movement on the home page, so the components stay plain:
  *   1. Lenis: smooth, inertial scrolling; anchor links (#paths…) glide; sheets and dialogs scroll natively.
  *   2. Opening scene: the plate opens, the twelve dishes burst out of it round the ring, the badge spins
@@ -91,7 +92,7 @@ export function Motion14() {
         ScrollTrigger.create({ trigger: "#paths", start: "top 70%", once: true,
           onEnter: () => gsap.from(".idx14__row", { x: -24, opacity: 0, duration: 0.7, ease: "expo.out", stagger: 0.07, clearProps: "transform,opacity" }) });
         // the closed notebook drops onto the table
-        gsap.from(".nb12__closed", { y: 120, rotate: 10, opacity: 0, duration: 1.3, ease: "expo.out", clearProps: "transform,opacity",   // the wrapper, not the book: the book keeps its CSS tilt and transition
+        gsap.from(".nb12__lift", { y: 120, rotate: 10, opacity: 0, duration: 1.3, ease: "expo.out", clearProps: "transform,opacity",   // the wrapper, not the book: the book keeps its CSS tilt and transition
           scrollTrigger: { trigger: "#join", start: "top 70%", once: true } });
 
         // ── 4. frames rise like cards, pieces get depth (desktop: frames are edge to edge there)

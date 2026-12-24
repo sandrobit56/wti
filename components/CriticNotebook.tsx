@@ -2,8 +2,11 @@
  * File:        components/CriticNotebook.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-19
- * Version:     v14 (2026-12-19): the closed notebook leans towards the cursor; scroll hook shared. v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
+ * Date:        2026-12-24
+ * Version:     v14.1 (2026-12-24): "გახსენი" is a button under the book; the book opens on real paper and can be
+ *              read first, then the pieces slide out from behind it (never over the text) and float; steps
+ *              without numbers; waves behind both states; opening scrolls through lib/scroller.
+ *              v14 (2026-12-19): the closed notebook leans towards the cursor; scroll hook shared. v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
  *              open, then a slow-scroll scene that scatters things out of it; only the technique, our style)
  * Description: The critic's notebook. Closed: a scattered-type question and a coral collage notebook
  *   that says "გახსენი". Opened: the cover swings open and the section becomes a scroll scene — our
@@ -18,7 +21,9 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { scrollToEl } from "@/lib/scroller.ts";
 import { useScrollProgress } from "./useScrollProgress";
+import { Waves } from "./Waves";
 
 type Props = { onJoin: () => void; done: boolean };
 
@@ -37,9 +42,7 @@ const PIECES = [
 ] as const;
 
 const STEPS = [
-  { n: "01", t: "შემოგვიერთდი" },
-  { n: "02", t: "გასინჯე" },
-  { n: "03", t: "დაწერე პირდაპირ" },
+  "შემოგვიერთდი", "გასინჯე", "დაწერე პირდაპირ",
 ] as const;
 
 /** Writes scroll progress through `el` (0 at its top, 1 when its end reaches the viewport bottom) into --p. */
@@ -53,8 +56,10 @@ export function CriticNotebook({ onJoin, done }: Props) {
     // start the scene from its first frame: the section top meets the viewport top
     // the button is gone after this, so focus moves to the scene (keyboard and screen-reader users keep their place)
     requestAnimationFrame(() => {
-      scene.current?.focus({ preventScroll: true });
-      scene.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      const el = scene.current;
+      if (!el) return;
+      el.focus({ preventScroll: true });
+      scrollToEl(el, { instant: window.matchMedia("(prefers-reduced-motion: reduce)").matches });
     });
   }
 
@@ -62,6 +67,8 @@ export function CriticNotebook({ onJoin, done }: Props) {
     <div className={open ? "nb12 is-open" : "nb12"}>
       {!open && (
         <div className="nb12__closed">
+          <Waves />
+          <div className="nb12__lift">
           <button type="button" className="nb12__book" onClick={openBook} aria-expanded={false} aria-controls="nb12-scene"
             onPointerMove={(e) => {
               // the closed notebook leans towards the cursor (mouse only): a small, physical invitation to open it
@@ -78,16 +85,19 @@ export function CriticNotebook({ onJoin, done }: Props) {
               <Image className="nb12__stk nb12__stk--a" src="/stickers/khinkali.webp" alt="" width={256} height={256} sizes="96px" />
               <Image className="nb12__stk nb12__stk--b" src="/stickers/pizza.webp" alt="" width={256} height={256} sizes="72px" />
               <Image className="nb12__stk nb12__stk--c" src="/collage/chili.webp" alt="" width={438} height={423} sizes="80px" />
-              <span className="nb12__stamp" aria-hidden="true">№ 01 · თბილისი</span>
-              <span className="nb12__tag">გახსენი ↓</span>
+              <span className="nb12__stamp" aria-hidden="true">თბილისი</span>
             </span>
           </button>
+          {/* the book itself is the same button for pointer and keyboard; this is its visible label */}
+          <button type="button" className="btn9 nb14__open" onClick={openBook} tabIndex={-1} aria-hidden="true">გახსენი</button>
+          </div>
         </div>
       )}
 
       {open && (
         <div className="nb12__scene" id="nb12-scene" ref={scene} tabIndex={-1} role="region" aria-label="კრიტიკოსის ბლოკნოტი — სამი ნაბიჯი">
           <div className="nb12__stage">
+            <Waves />
             <span className="nb12__glow" aria-hidden="true" />
             <div className="nb12__opened" aria-hidden="true">
               <span className="nb12__page">
@@ -98,12 +108,12 @@ export function CriticNotebook({ onJoin, done }: Props) {
             {PIECES.map((p) => (
               <Image key={p.src} className={"wide" in p ? "nb12__piece nb12__piece--wide" : "nb12__piece"} src={p.src} alt="" aria-hidden="true"
                 width={p.w} height={p.h} sizes={`${Math.round(p.size * 14)}px`}
-                style={{ "--x": p.x, "--y": p.y, "--r": p.r, "--s": p.size, "--d": p.d } as React.CSSProperties} />
+                style={{ "--x": p.x, "--y": p.y, "--r": p.r, "--s": p.size, "--d": p.d + 0.16 } as React.CSSProperties} />
             ))}
             <ol className="nb12__steps">
               {STEPS.map((s, i) => (
-                <li key={s.n} style={{ "--t": 0.3 + i * 0.17 } as React.CSSProperties}>
-                  <small>{s.n}</small><b>{s.t}</b>
+                <li key={s} style={{ "--t": 0.5 + i * 0.1 } as React.CSSProperties}>
+                  <b>{s}</b>
                 </li>
               ))}
             </ol>

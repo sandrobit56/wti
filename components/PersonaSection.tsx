@@ -3,68 +3,94 @@
  * File:        components/PersonaSection.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-20
- * Version:     v14.1 — Figma 412:3: the caption is the name alone (the "NN / 12" counter is gone).
- *              v14.0 — the persona parade. The twelve statues (cut out of their coloured cards, so they
- *              stand on our pink) pass by on pedestals while you scroll; the one in the middle grows and
- *              its name sits under it. Your own persona, once you have one, is where the parade stops.
- *              One button: the quiz. The gallery popup and the side badge are gone: the parade is the gallery.
+ * Date:        2026-12-24
+ * Version:     v14.2 — the parade walks by itself, slowly, and no longer follows the scroll: one screen, an
+ *              endless ring, a new persona every few seconds. It waits while you point at it, focus it or it is
+ *              off screen, and stops for good once you pick a statue. Names cross-fade; the button is compact.
+ *              v14.1 — Figma 412:3: the caption is the name alone (the "NN / 12" counter is gone).
+ *              v14.0 — the persona parade: twelve statues on pedestals, the middle one large, its name under it.
  *              v13 — Figma 334:1754: three cards on columns.
- * Description: Section 3, "გაიგე შენი პერსონა". A tall section with a sticky stage; scroll progress (--p) moves
- *              the row, so the motion is the reader's own scrolling (nothing plays by itself).
+ * Description: Section 3, "გაიგე შენი პერსონა". Each statue gets --d, its signed distance from the middle on the
+ *              ring; CSS turns that into place, size and opacity and eases between values. With a result the
+ *              parade stands still on your persona. Reduced motion: no autoplay.
  */
 import Image from "next/image";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAS, type Persona } from "@/lib/personas.ts";
 import { FigmaFill9 } from "./FigmaShaders";
-import { useScrollProgress } from "./useScrollProgress";
 
 type Props = { persona: Persona | null; onStart: () => void };
 
 const ALL = Object.values(PERSONAS);
+const N = ALL.length;
+const STEP_MS = 4200;
+
+/** Signed distance from the middle on the ring: -N/2 … N/2-1. The wrap happens far outside the visible five. */
+const ringOffset = (i: number, mid: number) => ((i - mid + N + N / 2) % N) - N / 2;
+const seatOf = (p: Persona | null) => (p ? ALL.findIndex((x) => x.id === p.id) : 0);
 
 export function PersonaSection({ persona, onStart }: Props) {
   const scene = useRef<HTMLElement>(null);
-  // with a result, the parade is ordered so yours is the last stop
-  const order = useMemo(() => (persona ? [...ALL.filter((x) => x.id !== persona.id), persona] : ALL), [persona]);
-  const [mid, setMid] = useState(0);
-  const onProgress = useCallback((p: number) => setMid(Math.round(p * (order.length - 1))), [order.length]);
-  useScrollProgress(scene, true, onProgress);
-  const here = order[mid];
+  const calm = useReducedMotion();
+  const [mid, setMid] = useState(() => seatOf(persona));
+  const [picked, setPicked] = useState(false);   // you chose a statue: the parade stays there
+  const [held, setHeld] = useState(false);       // pointer or focus is on the parade
+  const [seen, setSeen] = useState(false);       // the section is on screen
+  // a new quiz result moves the parade to your persona
+  const [shownFor, setShownFor] = useState(persona?.id);
+  if (shownFor !== persona?.id) { setShownFor(persona?.id); setMid(seatOf(persona)); setPicked(false); }
 
-  /** A side statue is a way to get there: scroll until it is the middle one. */
-  function goTo(i: number) {
+  useEffect(() => {
     const el = scene.current;
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (span * i) / (order.length - 1), behavior: "smooth" });
-  }
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const playing = seen && !held && !picked && !persona && !calm;
+  useEffect(() => {
+    if (!playing) return;
+    const t = window.setInterval(() => setMid((m) => (m + 1) % N), STEP_MS);
+    return () => window.clearInterval(t);
+  }, [playing]);
+
+  const here = ALL[mid];
+  const mine = persona?.id === here.id;
 
   return (
-    <section ref={scene} className={persona ? "parade14 parade14--done sect" : "parade14 sect"} id="persona" aria-labelledby="persona-title"
-      style={{ ["--n" as string]: order.length }}>
+    <section ref={scene} className={persona ? "parade14 parade14--done sect" : "parade14 sect"} id="persona" aria-labelledby="persona-title">
       <div className="parade14__stage">
         <FigmaFill9 name="personaSky12" className="parade14__sky" />
         <h2 id="persona-title" className="parade14__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
 
-        <ol className="parade14__row" aria-label="12 პერსონა">
-          {order.map((x, i) => (
-            <li key={x.id} style={{ ["--i" as string]: i }} className={i === mid ? "is-mid" : undefined}>
-              <button type="button" onClick={() => goTo(i)} aria-label={x.name} aria-current={i === mid ? "true" : undefined} tabIndex={i === mid ? 0 : -1}>
-                <Image className="parade14__statue" src={`/illustrations/personas-cut/${x.id}.webp`} alt="" width={640} height={1000} sizes="(max-width: 760px) 50vw, 340px" />
-                <Image className="parade14__plinth" src="/collage/column.webp" alt="" aria-hidden="true" width={388} height={411} sizes="(max-width: 760px) 40vw, 240px" />
-              </button>
-            </li>
-          ))}
+        <ol className="parade14__row" aria-label="12 პერსონა"
+          onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }} onPointerLeave={() => setHeld(false)}
+          onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+          {ALL.map((x, i) => {
+            const d = ringOffset(i, mid);
+            const away = Math.abs(d) > 2;   // off stage: not clickable, not in the tab order
+            return (
+              <li key={x.id} style={{ ["--d" as string]: d, zIndex: 10 - Math.abs(d) }} className={d === 0 ? "is-mid" : away ? "is-away" : undefined}>
+                <button type="button" onClick={() => { setMid(i); setPicked(true); }} aria-label={x.name} aria-current={d === 0 ? "true" : undefined} tabIndex={away ? -1 : 0}>
+                  <Image className="parade14__statue" src={`/illustrations/personas-cut/${x.id}.webp`} alt="" width={640} height={1000} sizes="(max-width: 760px) 50vw, 340px" />
+                  <Image className="parade14__plinth" src="/collage/column.webp" alt="" aria-hidden="true" width={388} height={411} sizes="(max-width: 760px) 40vw, 240px" />
+                </button>
+              </li>
+            );
+          })}
         </ol>
 
-        <div className="parade14__caption" aria-live="polite">
-          <b key={here.id}>{persona && here.id === persona.id ? "შენ" : here.name}</b>
+        {/* both names share one grid cell, so nothing jumps while they cross */}
+        <div className="parade14__caption" aria-live={playing ? "off" : "polite"}>
+          <AnimatePresence initial={false}>
+            <motion.b key={here.id} initial={{ opacity: 0, y: calm ? 0 : 14 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.35 } }}
+              exit={{ opacity: 0, y: calm ? 0 : -14, transition: { duration: 0.35 } }}>{mine ? "შენ" : here.name}</motion.b>
+          </AnimatePresence>
         </div>
         <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? "ხელახლა" : "გაიარე ტესტი"}</button>
       </div>
     </section>
   );
 }
-
