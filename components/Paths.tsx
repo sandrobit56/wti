@@ -3,9 +3,11 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-24
- * Version:     v14.2 (2026-12-24): one next step at a time. Going: pick a district, then the places and the map
- *              button. Ordering: the three apps are the actions, no extra button. The district can be changed
- *              after it is picked; share only shows next to a result; the rows lost their numbers.
+ * Version:     v14.3 (2026-12-24): v14.2 joined with Sandro's review: text left, plate right; the picked district is
+ *              shown and can be changed; rows without numbers; the map row also shows when nothing is near.
+ *              v14.2 (2026-12-23): one form = one job. The way switch is two words, not a pill; at most one
+ *              button at a time ("აირჩიე უბანი" before a place); "იპოვე რუკაზე" is the index's last row
+ *              ("მეტი რუკაზე ↗"), the duplicate "შეუკვეთე" button is gone, share is a bare icon by the title.
  *              v14.1 (2026-12-22): one distance rule (lib/distance.ts) — 999.6 m reads "1.0 კმ", not "1000 მ".
  *              v14.0 (2026-12-19): calmer — one way switch, an index of three places (number · name · big
  *              distance), one primary button and a share icon; the dish name is written along the plate's rim;
@@ -143,8 +145,8 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
     catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
   };
 
-  // going somewhere needs a place first; until then "აირჩიე უბანი" is the only action
-  const mapHref = dish && way === "go" && place ? mapsSearchUrl(term, nearArea) : null;
+  // the list's last row, not another button; it stays useful when nothing is near or the search failed
+  const more = dish && way === "go" && place && venues.kind !== "loading" ? mapsSearchUrl(term, nearArea) : null;
 
   return (
     <section className="paths9 sect" id="paths" aria-labelledby="paths-title">
@@ -152,7 +154,14 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
         {/* drawn inside the card so the rings share the plate/map centre at every viewport width */}
         <Lines kind="plate" className="lines9--anchored" />
         <div className="paths9__how">
-          <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
+          <div className="paths9__head">
+            <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
+            {dish && (
+              <button type="button" className="paths9__share" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            )}
+          </div>
           {!dish ? (
             <>
               <p className="paths9__hint">ჯერ კერძი აირჩიე.</p>
@@ -202,6 +211,9 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                         </a>
                       </li>
                     ))}
+                    {more && (
+                      <li><a className="idx14__row idx14__more" href={more} target="_blank" rel="noreferrer"><b>{near.length ? "მეტი რუკაზე" : "ნახე რუკაზე"}</b><span>↗</span></a></li>
+                    )}
                     {way === "order" && delivery.map((d) => (
                       <li key={d.id}>
                         <a className="idx14__row" href={d.url} target="_blank" rel="noreferrer"><b>{d.name}</b><span>↗</span></a>
@@ -210,14 +222,6 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
                   </ol>
                 )}
                 {group && <p className="paths9__group">{group.dishes.join(" · ")}</p>}
-                {mapHref && (
-                  <div className="paths9__cta">
-                    <a className="btn9" href={mapHref} target="_blank" rel="noreferrer">იპოვე რუკაზე</a>
-                    <button type="button" className="icon9" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
-                      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                    </button>
-                  </div>
-                )}
                 {note && <p className="paths9__note" role="status">{note}</p>}
               </div>
             </>

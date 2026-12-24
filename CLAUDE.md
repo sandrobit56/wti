@@ -35,4 +35,10 @@
 - Home app: `components/Home.tsx` → `HeroField` (hero), `Paths` (section 2), `PersonaSection` (parade),
   `JoinCritics`/`CriticNotebook` (section 4), `SiteFooter`.
 - Rules: `lib/spin.ts`, `lib/table.ts`, `lib/distance.ts`, `lib/places.ts`, `lib/offers.ts`.
-- State of the project and open decisions: claude.ai Project "what to eat", doc `claude/handoff-v14.md`.
+- **Start every session with `docs/handoff.md`** (where we are, open decisions, debt). Index: `docs/README.md`
+  (Figma IDs, architecture, accounts, admin, data rules, ideas). Update `docs/handoff.md` when a version ships.
+
+## Tools Claude Code needs (set up once)
+- **Figma:** connect the Figma MCP server (`claude mcp add` / Figma's Claude Code plugin) to read or edit the design file.
+- **Supabase (optional):** `.env.local` with the values from Vercel → Settings → Environment Variables (never commit it).
+- **GitHub CLI:** `gh` for deploy statuses (`gh api repos/sandrobit56/wti/commits/<sha>/statuses`).
