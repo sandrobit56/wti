@@ -5,6 +5,7 @@
  * Date:        2026-12-24
  * Version:     v14.3 (2026-12-24): v14.2 joined with Sandro's review: text left, plate right; the picked district is
  *              shown and can be changed; rows without numbers; the map row also shows when nothing is near.
+ *              The courier now drives along the edge of the next section (Bites.tsx); its clouds are gone.
  *              v14.2 (2026-12-23): one form = one job. The way switch is two words, not a pill; at most one
  *              button at a time ("აირჩიე უბანი" before a place); "იპოვე რუკაზე" is the index's last row
  *              ("მეტი რუკაზე ↗"), the duplicate "შეუკვეთე" button is gone, share is a bare icon by the title.
@@ -241,8 +242,6 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
           <figcaption className="sr-only"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
         </figure>
       </div>
-      <div className="paths9__clouds" aria-hidden="true"><Image src="/collage/clouds-soft.webp" alt="" width={1600} height={406} sizes="1023px" /></div>
-      <Image className="paths9__courier" src="/collage/courier-scooter.webp" alt="" aria-hidden="true" width={458} height={456} sizes="183px" />
       {dish && <Peek on={peek} src={dishImage(dish.slug).src} />}
     </section>
   );

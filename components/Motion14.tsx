@@ -4,7 +4,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-24
- * Version:     v1.1 — the notebook drops in without its waves (.nb12__lift).
+ * Version:     v1.1 — the notebook drops in without its waves (.nb12__lift); the courier moved to Bites.tsx; the footer stands still.
  *              v1.0 — the home page's choreography, with GSAP (ScrollTrigger, SplitText) and Lenis.
  * Description: One place owns every scripted movement on the home page, so the components stay plain:
  *   1. Lenis: smooth, inertial scrolling; anchor links (#paths…) glide; sheets and dialogs scroll natively.
@@ -12,7 +12,7 @@
  *      in, the filters rise.
  *   3. Headings arrive letter by letter (SplitText, masked); the footer's big name rises with the scroll
  *      (whole, not split: it is gradient text).
- *   4. Each frame after the first rises like a card (desktop); clouds, Hermes and the courier get depth.
+ *   4. Each frame after the first rises like a card (desktop); clouds and Hermes get depth.
  *
  *   Rules: nothing is hidden before this runs (every tween is a `from`, so if the script never loads the
  *   page is simply still); reduced motion loads none of it; everything is reverted on unmount.
@@ -82,10 +82,6 @@ export function Motion14() {
         gsap.from(".parade14__title", { y: 40, opacity: 0, duration: 1, ease: "expo.out",
           scrollTrigger: { trigger: ".parade14", start: "top 75%", once: true } });
 
-        // the footer's name is gradient text (background-clip), which splitting would break: it rises whole
-        gsap.from(".foot14__word", { yPercent: 55, scaleY: 1.25, transformOrigin: "50% 100%", ease: "none",
-          scrollTrigger: { trigger: ".foot14", start: "top bottom", end: "bottom bottom", scrub: 0.6 } });
-
         // section 2: the plate turns in, the places line up
         gsap.from(".dish9", { rotate: -18, scale: 0.9, opacity: 0, duration: 1.2, ease: "expo.out", clearProps: "transform,opacity",
           scrollTrigger: { trigger: "#paths", start: "top 70%", once: true } });
@@ -105,8 +101,6 @@ export function Motion14() {
           });
           gsap.to(".hf12__hermes", { y: -120, ease: "none", scrollTrigger: { trigger: ".hf12", start: "top top", end: "bottom top", scrub: true } });
           gsap.to(".hf12__clouds--l", { x: 80, ease: "none", scrollTrigger: { trigger: ".hf12", start: "top top", end: "bottom top", scrub: true } });
-          gsap.fromTo(".paths9__courier", { x: -160, y: 40 }, { x: 60, y: -30, ease: "none", scrollTrigger: { trigger: "#paths", start: "top bottom", end: "bottom top", scrub: true } });
-          gsap.fromTo(".paths9__clouds", { y: 60 }, { y: -60, ease: "none", scrollTrigger: { trigger: "#paths", start: "top bottom", end: "bottom top", scrub: true } });
         });
       });
 

@@ -4,7 +4,9 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-24
- * Version:     v14.2 — the parade walks by itself, slowly, and no longer follows the scroll: one screen, an
+ * Version:     v14.3 — a plain pink ground, both its edges get bitten (Bites.tsx). The columns stand behind a low round
+ *              hill that carries the name and the button; all clouds are gone.
+ *              v14.2 — the parade walks by itself, slowly, and no longer follows the scroll: one screen, an
  *              endless ring, a new persona every few seconds. It waits while you point at it, focus it or it is
  *              off screen, and stops for good once you pick a statue. Names cross-fade; the button is compact.
  *              v14.1 — Figma 412:3: the caption is the name alone (the "NN / 12" counter is gone).
@@ -18,7 +20,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAS, type Persona } from "@/lib/personas.ts";
-import { FigmaFill9 } from "./FigmaShaders";
+import { Bites } from "./Bites";
 
 type Props = { persona: Persona | null; onStart: () => void };
 
@@ -62,7 +64,7 @@ export function PersonaSection({ persona, onStart }: Props) {
   return (
     <section ref={scene} className={persona ? "parade14 parade14--done sect" : "parade14 sect"} id="persona" aria-labelledby="persona-title">
       <div className="parade14__stage">
-        <FigmaFill9 name="personaSky12" className="parade14__sky" />
+        <div className="parade14__air" aria-hidden="true" />
         <h2 id="persona-title" className="parade14__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
 
         <ol className="parade14__row" aria-label="12 პერსონა"
@@ -81,6 +83,7 @@ export function PersonaSection({ persona, onStart }: Props) {
             );
           })}
         </ol>
+        <span className="floor14" aria-hidden="true" />
 
         {/* both names share one grid cell, so nothing jumps while they cross */}
         <div className="parade14__caption" aria-live={playing ? "off" : "polite"}>
@@ -91,6 +94,8 @@ export function PersonaSection({ persona, onStart }: Props) {
         </div>
         <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? "ხელახლა" : "გაიარე ტესტი"}</button>
       </div>
+      <Bites edge="top" />
+      <Bites edge="bottom" />
     </section>
   );
 }
