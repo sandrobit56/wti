@@ -2,8 +2,8 @@
  * File:        app/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-18
- * Version:     copy without the wheel (2026-12-18). v2.2 — v12: Noto Sans Georgian (variable) everywhere, FiraGO removed. v2.1 — v11.css loaded last. v2.0 — three faces: Google Sans (body), Noto Sans Georgian (display),
+ * Date:        2026-12-25
+ * Version:     v2.3 — no false hydration warning from the intro flag on <html>. copy without the wheel (2026-12-18). v2.2 — v12: Noto Sans Georgian (variable) everywhere, FiraGO removed. v2.1 — v11.css loaded last. v2.0 — three faces: Google Sans (body), Noto Sans Georgian (display),
  *              Noto Serif Georgian (voice word)
  * Description: Root layout. All fonts are variable and self-hosted from npm — no
  *              request to Google Fonts. Browsers only fetch the unicode ranges a page uses.
@@ -36,7 +36,8 @@ export const viewport: Viewport = { themeColor: "#f1435e" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ka">
+    // the intro script (app/page.tsx) sets data-intro on <html> before React starts: expected, not a mismatch
+    <html lang="ka" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
