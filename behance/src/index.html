@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What to eat? Behance case study</title>
+<!--
+  File:        behance/src/index.html
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-27
+  Version:     v1.0
+  Description: The Behance case study. Every <section> becomes one image (behance/render.mjs).
+-->
+<link rel="stylesheet" href="../../node_modules/@fontsource-variable/noto-sans-georgian/standard.css">
+<style>
+:root { --blush:#fdf7f8; --pink:#f9d3dc; --rose:#f3b4c3; --coral:#ff3d5e; --yolk:#ffc93c; --ink:#35302f; --deep:#d92f4c; }
+* { box-sizing:border-box; margin:0; }
+body { width:1400px; font:400 24px/1.5 "Noto Sans Georgian Variable",sans-serif; color:var(--ink); background:var(--blush); }
+section { position:relative; width:1400px; overflow:hidden; background:var(--bg); }
+.pad { padding:150px 100px 170px; }
+h1,h2 { font-weight:800; letter-spacing:-.025em; line-height:1.02; text-wrap:balance; }
+h2 { font-size:92px; }
+p { max-width:620px; text-wrap:pretty; }
+.head { display:grid; grid-template-columns:1fr 480px; gap:80px; align-items:end; margin-bottom:90px; }
+.screen { display:block; width:100%; border-radius:26px; box-shadow:0 50px 90px -30px rgba(217,47,76,.28), 0 0 0 1px rgba(217,47,76,.1); }
+.phone { display:block; border-radius:52px; border:10px solid var(--ink); box-shadow:0 50px 80px -30px rgba(120,20,45,.4); }
+/* the bitten edge: the next section's colour takes its bites out of this one */
+.edge { position:absolute; left:0; right:0; bottom:-58px; height:116px; z-index:5; display:flex; }
+.edge i { flex:0 0 116.67px; height:116px; border-radius:50%; background:var(--next); }
+.edge i:nth-child(3n+2) { scale:1.16; }
+.on-coral { color:#fff; }
+
+#cover { height:1200px; --bg:linear-gradient(#fdf7f8,#fbe3e9); }
+#cover h1 { position:absolute; left:100px; top:90px; font-size:200px; font-weight:900; line-height:1.04; letter-spacing:-.045em; color:var(--coral); white-space:nowrap; }
+#cover h1 span { display:block; width:max-content; }
+#cover .meal { position:absolute; top:748px; width:150px; height:150px; object-fit:contain; }
+#cover .hero { position:absolute; width:440px; }
+#cover p { position:absolute; left:100px; bottom:120px; font-size:30px; line-height:1.4; max-width:640px; }
+#why { --bg:var(--coral); }
+#why p { max-width:1130px; font-size:68px; line-height:1.18; font-weight:700; letter-spacing:-.02em; text-wrap:pretty; }
+#why p+p { margin-top:56px; }
+
+#flow { --bg:var(--pink); }
+.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:56px; }
+.trio .phone { width:100%; }
+.trio figcaption { margin-top:34px; font-size:24px; line-height:1.45; }
+.trio b { display:block; font-size:34px; line-height:1.2; margin-bottom:8px; letter-spacing:-.01em; }
+
+#personas { --bg:var(--yolk); }
+#personas .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:70px 30px; }
+#personas figure { text-align:center; }
+#personas img { height:330px; width:100%; object-fit:contain; object-position:bottom; }
+#personas b { display:block; margin-top:22px; font-size:25px; line-height:1.2; letter-spacing:-.01em; }
+#personas span { display:block; font-size:19px; margin-top:4px; }
+
+#quiz { --bg:var(--blush); }
+#quiz .row { display:grid; grid-template-columns:1fr 340px 340px; gap:44px; align-items:start; }
+#quiz .phone { width:340px; }
+#quiz .phone+.phone { margin-top:110px; }
+
+#type { --bg:var(--coral); }
+#type .spec { font-weight:900; font-size:255px; line-height:1.06; letter-spacing:-.045em; white-space:nowrap; margin-left:-12px; }
+#type .cols { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; margin-top:70px; }
+#type .cols div { font-size:42px; line-height:1.35; }
+#type .foot { display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:80px; }
+
+#langs { --bg:var(--pink); }
+#langs .pair { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; }
+#langs .phone { width:100%; border-width:8px; border-radius:42px; }
+#langs .phone:nth-child(even) { margin-top:90px; }
+
+#parts { --bg:var(--blush); }
+#parts .logos { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:90px; }
+#parts .logos img { width:430px; justify-self:center; }
+#parts .sw { display:grid; grid-template-columns:3fr 2fr 2fr 1.4fr 1fr; height:330px; border-radius:32px; overflow:hidden; }
+#parts .sw div { padding:26px; display:flex; flex-direction:column; justify-content:flex-end; font-size:21px; line-height:1.35; }
+#parts .sw b { font-size:25px; }
+
+#end { --bg:var(--coral); text-align:center; }
+#end img { width:360px; filter:brightness(0) invert(1); }
+#end h2 { font-size:120px; margin:0 auto 40px; }
+#end p { margin:0 auto; max-width:760px; font-size:27px; }
+</style></head><body>
+
+<section id="cover">
+  <h1><span lang="ka">რა ვჭამოთ?</span><span>What to eat?</span></h1>
+  <p>A website that picks your next meal in Tbilisi, then shows you where to get it. In Georgian and English.</p>
+  <div id="chew"></div>
+  <div class="edge" style="--next:var(--coral)"></div>
+</section>
+
+<section id="why" class="pad on-coral">
+  <p>“რა ვჭამოთ?” is Georgian for “what should we eat?”. The more people at the table, the longer the answer takes.</p>
+  <p>So the site doesn’t hand you another list to scroll. It gives you one dish.</p>
+  <div class="edge" style="--next:var(--blush)"></div>
+</section>
+
+<section id="plate" class="pad" style="--bg:var(--blush)">
+  <div class="head"><h2>One plate, one button</h2><p>Twelve dishes wait around an empty plate. Filters narrow the 63 dishes behind them, the button in the middle stirs, and one lands.</p></div>
+  <img class="screen" src="shots/en-d-hero.webp">
+  <img class="screen" style="margin-top:56px" src="shots/en-d-landed.webp">
+  <div class="edge" style="--next:var(--pink)"></div>
+</section>
+
+<section id="flow" class="pad">
+  <div class="head"><h2>Hungry to on your way in three taps</h2><p>On a phone the plate stays on top, with the filters and buttons right under it, where your thumb already is.</p></div>
+  <div class="trio">
+    <figure><img class="phone" src="shots/en-m-hero.webp"><figcaption><b>Spin</b>Set a mood or a diet, or don’t.</figcaption></figure>
+    <figure><img class="phone" src="shots/en-m-landed.webp"><figcaption><b>Get one dish</b>Not feeling it? Ask for another.</figcaption></figure>
+    <figure><img class="phone" src="shots/en-m-places.webp"><figcaption><b>Go or order</b>A row opens directions. No extra page.</figcaption></figure>
+  </div>
+  <div class="edge" style="--next:var(--blush)"></div>
+</section>
+
+<section id="places" class="pad" style="--bg:var(--blush)">
+  <div class="head"><h2>The dish comes with you</h2><p>As you move down, the food leaves the first plate and lands on the next one. Its name is written along the rim, and the nearest places sit beside it.</p></div>
+  <img class="screen" src="shots/en-d-places.webp">
+  <div class="edge" style="--next:var(--yolk)"></div>
+</section>
+
+<section id="personas" class="pad">
+  <div class="head"><h2>Twelve ways to be hungry</h2><p>Classical statues with very Georgian appetites. The quiz tells you which one you are, and your persona nudges what the plate picks.</p></div>
+  <div class="grid"></div>
+  <div class="edge" style="--next:var(--blush)"></div>
+</section>
+
+<section id="quiz" class="pad">
+  <div class="row">
+    <div><h2 style="font-size:76px">Seven questions, no right answers</h2><p style="margin-top:44px">There’s ajika on the table. You? The questions are small scenes from a Georgian table, so answering feels like gossip, not a form.</p><p style="margin-top:28px">The result is a card with your statue on it, a few dishes to start with, and the filters it has set for you.</p></div>
+    <img class="phone" src="shots/en-m-quiz.webp"><img class="phone" src="shots/en-m-result.webp">
+  </div>
+  <img class="screen" style="margin-top:110px" src="shots/en-d-persona.webp">
+  <div class="edge" style="--next:var(--pink)"></div>
+</section>
+
+<section id="critic" class="pad" style="--bg:var(--pink)">
+  <div class="head"><h2>A notebook for critics</h2><p>People who care about bad khinkali can sign up to review. The notebook opens, and scrolling scatters its stickers around three plain steps.</p></div>
+  <img class="screen" src="shots/en-d-notebook.webp">
+  <img class="screen" style="margin-top:56px" src="shots/en-d-scene.webp">
+  <div class="edge" style="--next:var(--coral)"></div>
+</section>
+
+<section id="type" class="pad on-coral">
+  <div class="spec" lang="ka">ხინკალი</div><div class="spec">Khinkali</div>
+  <div class="cols"><div style="font-weight:300">მსუბუქი<br>Light</div><div style="font-weight:500">სწრაფი<br>Quick</div><div style="font-weight:700">ცხარე<br>Spicy</div><div style="font-weight:900">მშიერი<br>Starving</div></div>
+  <div class="foot"><h2 style="font-size:64px">One typeface, two alphabets</h2><p>Noto Sans Georgian draws both scripts, so the English version keeps the weight, the rhythm and the round corners of the Georgian one.</p></div>
+  <div class="edge" style="--next:var(--pink)"></div>
+</section>
+
+<section id="langs" class="pad">
+  <div class="head"><h2>Same page, either language</h2><p>Every dish, persona and question was rewritten in English. The switch in the header takes you to the same spot on the other side.</p></div>
+  <div class="pair">
+    <img class="phone" src="shots/ka-m-landed.webp"><img class="phone" src="shots/en-m-landed.webp"><img class="phone" src="shots/ka-m-notebook.webp"><img class="phone" src="shots/en-m-notebook.webp">
+  </div>
+  <div class="edge" style="--next:var(--blush)"></div>
+</section>
+
+<section id="parts" class="pad">
+  <div class="head"><h2>The logo is always eating</h2><p>He wears a crown and he’s never full. Between sections he follows your scroll and eats a row of dishes, which leaves the bitten edges you’ve been passing.</p></div>
+  <div class="logos"><img src="../../public/logo.svg"><img src="../../public/logo-en.svg"></div>
+  <div class="sw"><div style="background:var(--coral);color:#fff"><b>Coral</b>#FF3D5E</div><div style="background:var(--pink)"><b>Rose</b>#F9D3DC</div><div style="background:#fbeef0"><b>Blush</b>#FBEEF0</div><div style="background:var(--yolk)"><b>Yolk</b>#FFC93C</div><div style="background:var(--ink);color:#fff"><b>Ink</b>#35302F</div></div>
+  <div class="edge" style="--next:var(--coral)"></div>
+</section>
+
+<section id="end" class="pad on-coral">
+  <h2><span lang="ka">გემრიელად!</span></h2>
+  <p>Enjoy your meal. Design and development by Sandro Germanishvili, Tbilisi, 2026.</p>
+  <p style="margin-top:28px;font-size:21px">Built with Next.js, React and GSAP. Dish photos from Wikimedia Commons, place data from Overture Maps.</p>
+</section>
+
+<script type="module">
+const P = [["tamada","The Table Saver","სუფრის გადამრჩენი"],["khinkali","The Knot Collector","კუჭების კოლექციონერი"],["bakery","The Fresh-Bake Fan","ცხელ-ცხელის მოყვარული"],["grandma","Raised by Grandma","ბებიას გაზრდილი"],["green","The Eggplant Loyalist","ბადრიჯნის ერთგული"],["spice","The Chili Fury","წიწაკის რისხვა"],["mtsvadi","The Mtsvadi Maestro","მწვადის მაესტრო"],["shawarma","The Shawarma Rebel","შაურმის ხულიგანი"],["sushi","The Sushi Regular","სუშის კაცი"],["lunch","Hungry on the Clock","საქმიანი მშიერი"],["brunch","The Sleepy Gourmet","ძილისგუდა გურმანი"],["world","The Flavor Seeker","გემოს მაძიებელი"]];
+document.querySelector("#personas .grid").innerHTML = P.map(([id,en,ka]) => `<figure><img src="../../public/illustrations/personas-cut/${id}.webp"><b>${en}</b><span lang="ka">${ka}</span></figure>`).join("");
+document.querySelectorAll(".edge").forEach((e) => e.innerHTML = "<i></i>".repeat(12));
+// the cover: both names fill the same width, and the hero eats his way along a row of dishes
+await document.fonts.ready;
+document.querySelectorAll("#cover h1 span").forEach((s) => { s.style.fontSize = `${200 * 1200 / s.offsetWidth}px`; });
+document.querySelector("#chew").innerHTML = ["khinkali","khachapuri","mtsvadi","tolma"].map((s,i)=>`<img class="meal" style="left:${100+i*185}px" src="../../public/stickers/${s}.webp">`).join("") + `<svg class="hero" style="left:860px;top:530px;transform:scaleX(-1) rotate(-6deg)" viewBox="-100 -140 200 240"><g transform="rotate(30)"><path d="M-86 0A86 86 0 0 0 86 0Z" fill="#F2A91E"/></g><g transform="rotate(-26)"><path d="M-86 1A86 86 0 0 1 86 1Z" fill="#FFC93C"/><path d="M-39-68V-97L-19-82 0-114 20-82 39-97V-68Z" fill="#F1435E" stroke="#F1435E" stroke-width="6" stroke-linejoin="round"/><circle cx="12" cy="-42" r="12" fill="#163C3A"/><circle cx="16" cy="-46" r="3.6" fill="#fff"/></g></svg>`;
+</script></body></html>
