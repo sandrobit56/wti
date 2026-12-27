@@ -3,7 +3,8 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-19
- * Version:     v14.6 (2026-12-24) — review pass, see the last block. v14.1 — quynh.moe in our style: framed panels with a gutter, a quiet text nav, section
+ * Version:     v14.7 (2026-12-27) — English: language switch, one-line title; the dish card title row wraps on phones.
+ *              v14.6 (2026-12-24) — review pass, see the last block. v14.1 — quynh.moe in our style: framed panels with a gutter, a quiet text nav, section
  *              numbers in the corner, radial lines on the plate, slot roll, hover image. v14.0 — one style, loaded last.
  * Description: The single visual system on top of the older layers (globals → collage → v8 → v9 → v11 → v12):
  *              - ground: one continuous pink gradient that slowly breathes behind every section (no section
@@ -545,4 +546,17 @@ html body #join .join9__q { padding-inline: 24px; text-wrap: balance; }
   html body .header9 .header9__logo, html body .header9 .header9__logo img { width: 48px !important; height: 48px !important; }
   html body .header9 .header9__logo { align-self: center; }
   html body .header9 .header9__me { width: 44px !important; height: 44px !important; }
+}
+
+/* ── language switch (2026-12-27): quiet text beside the account button, on every width ── */
+html body .header9 .header14__lang { display: grid; place-items: center; min-width: 44px; height: 44px; margin-left: auto; color: var(--p-ink); font: 600 14px/1 var(--font); text-decoration: none; border-radius: 999px; }
+html body .header9 .header14__lang:hover { background: rgba(255, 61, 94, .1); }
+html body .header9 .header14__lang + .header9__me { margin: 0 0 0 4px !important; }
+/* English: "Where to eat?" is longer than "სად შეჭამ?" and must stay on one line beside the share icon */
+@media (min-width: 761px) { [lang="en"] .paths9 .title9 { font-size: clamp(36px, 3.9vw, 50px) !important; white-space: nowrap; } }
+/* phone: a long dish name ("ხინკალი", "Chakhokhbili") pushed "შეინახე" and "არ მიყვარს" off the card */
+@media (max-width: 760px) {
+  html body .modal__titlerow { flex-wrap: wrap; justify-content: flex-start; gap: 10px; padding-inline: 0 !important; }
+  html body .modal__titlerow > * { margin-inline: 0 !important; }
+  html body .modal__titlerow .modal__name { flex: 1 0 100%; padding: 0 !important; font-size: clamp(32px, 10vw, 44px) !important; }
 }

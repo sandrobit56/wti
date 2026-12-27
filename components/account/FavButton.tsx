@@ -2,8 +2,8 @@
  * File:        components/account/FavButton.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-09
- * Version:     v1.0 — v12a
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.0 — v12a
  * Description: Heart toggle for a dish or a venue. Signed out → it says so and links to sign-up,
  *              instead of silently doing nothing.
  */
@@ -12,20 +12,22 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAccount } from "./AccountProvider";
+import { useT } from "../Lang";
 
 export function FavButton({ kind, id, name }: { kind: "dish" | "venue"; id: string; name: string }) {
+  const { t } = useT();
   const { state, loaded, isFav, toggleFav } = useAccount();
   const [msg, setMsg] = useState<string | null>(null);
   if (!loaded) return null;
-  if (!state) return <Link className="fav9 fav9--out" href="/account/login?mode=signup" aria-label={`${name} ფავორიტებში — შექმენი ანგარიში`}><Heart /><span>შეინახე</span></Link>;
+  if (!state) return <Link className="fav9 fav9--out" href="/account/login?mode=signup" aria-label={t("{name} ფავორიტებში — შექმენი ანგარიში", { name })}><Heart /><span>{t("შეინახე")}</span></Link>;
   const on = isFav(kind, id);
   return (
     <span className="fav9__wrap">
-      <button type="button" className={on ? "fav9 on" : "fav9"} aria-pressed={on} aria-label={on ? `${name} ფავორიტებიდან ამოღება` : `${name} ფავორიტებში`}
+      <button type="button" className={on ? "fav9 on" : "fav9"} aria-pressed={on} aria-label={on ? t("{name} ფავორიტებიდან ამოღება", { name }) : t("{name} ფავორიტებში", { name })}
         onClick={async () => { setMsg(await toggleFav(kind, id)); }}>
-        <Heart /><span>{on ? "ფავორიტია" : "შეინახე"}</span>
+        <Heart /><span>{on ? t("ფავორიტია") : t("შეინახე")}</span>
       </button>
-      {msg && <span className="fav9__msg" role="status">{msg}</span>}
+      {msg && <span className="fav9__msg" role="status">{t(msg)}</span>}
     </span>
   );
 }

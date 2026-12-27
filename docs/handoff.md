@@ -1,4 +1,4 @@
-# Handoff: WTI v14 (განახლდა 2026-12-24)
+# Handoff: WTI v14 (განახლდა 2026-12-27)
 
 Author: Sandro Germanishvili. პასუხები ქართულად; ტონი — მენტორი, პირდაპირი. წესები: `../CLAUDE.md`.
 
@@ -27,9 +27,13 @@ Author: Sandro Germanishvili. პასუხები ქართულად;
   პროფილი; ჩარჩოების ნომრები მოხსნილია; მე-2 სექცია v14.5-ის წესებით, ტექსტი მარცხნივ, თეფში მარჯვნივ, უბანი იცვლება;
   პერსონები თავისით იცვლება; „გახსენი“ წიგნის ქვეშ; ფუტერი: ლოგო ცენტრში და ერთი ბმული; ბლოკნოტის რგოლები უძრავია; მე-3 სექციის ორივე კიდე
   „ნაკბენია“ (`components/Bites.tsx`): ლოგოს პერსონაჟი სქროლისას კერძებს ჭამს.
+- **v14.7 — ინგლისური ვერსია (`/en`, `/en/privacy`):** იგივე კომპონენტები და ფონტი. ქართული ტექსტი თვითონ არის გასაღები:
+  `useT()` (`components/Lang.tsx`) → `lib/en.ts`, კერძების ვერსიები `lib/en-variants.ts`-ში. ახალ ქართულ ტექსტს თარგმანი
+  სჭირდება, თორემ `lib/en.test.ts` ვარდება. ლოგო: `public/logo-en.svg`. ქართულად რჩება: `/account`, `/admin`, 404, OG სურათი.
+- **Behance:** `behance/images/` (ასატვირთი), წყარო `behance/src/`, ხელახლა აწყობა `node behance/render.mjs`.
 
 ## შემოწმება
-`npx tsc --noEmit` · `npx eslint components app lib proxy.ts` · `npm test` (103 გადის) · `npm run build`.
+`npx tsc --noEmit` · `npx eslint components app lib proxy.ts` · `npm test` (109 გადის) · `npm run build`.
 ლოკალურად `.env.local` საჭიროა მხოლოდ ანგარიშებისა და ადმინისთვის (მნიშვნელობები Vercel → Settings → Environment Variables).
 QA (Chromium): ფანჯრებში სქროლი, reduced motion, touch — გავლილია. Safari/Firefox — ხელით შესამოწმებელი.
 

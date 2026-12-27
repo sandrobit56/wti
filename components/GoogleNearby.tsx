@@ -2,8 +2,8 @@
  * File:        components/GoogleNearby.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-17
- * Version:     v1.0
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.0
  * Description: Inside the result popup: a live Google map of the dish around the
  *              chosen area (Maps Embed — free), and a button that asks Google for
  *              real nearby places (Places API — paid, so only on tap, never on open).
@@ -15,6 +15,7 @@ import { embedSearchUrl, TBILISI, type GooglePlace } from "@/lib/google.ts";
 import type { RadiusKm } from "@/lib/places.ts";
 import type { Place } from "./FilterPanel";
 import { km } from "./Paths";
+import { useT } from "./Lang";
 
 const EMBED_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY ?? "";
 
@@ -26,6 +27,7 @@ type State =
   | { kind: "error" };
 
 export function GoogleNearby({ term, category, cuisine, area, place, radius }: { term: string; category: string; cuisine: string; area: string | null; place: Place | null; radius: RadiusKm }) {
+  const { lang, t } = useT();
   const [state, setState] = useState<State>({ kind: "idle" });
   const center = place?.center ?? TBILISI;
   const r = place ? radius : 10; // whole city when no area chosen
@@ -46,29 +48,29 @@ export function GoogleNearby({ term, category, cuisine, area, place, radius }: {
       {EMBED_KEY && (
         <iframe
           className="gnear__map"
-          title={`${term} რუკაზე`}
-          src={embedSearchUrl(EMBED_KEY, term, area, center)}
+          title={t("{name} რუკაზე", { name: term })}
+          src={embedSearchUrl(EMBED_KEY, term, area, center, lang)}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       )}
 
-      {state.kind === "idle" && <button className="pill pill--outline pill--block" onClick={search}>ახლოს მყოფი ადგილები Google-იდან</button>}
-      {state.kind === "loading" && <div className="row-card row-card--empty"><span>Google-ში ვეძებ…</span></div>}
-      {state.kind === "limit" && <div className="row-card row-card--empty"><span>დღევანდელი Google-ის ლიმიტი ამოიწურა — ზემოთ ჩვენი სიაა, ან გახსენი რუკა.</span></div>}
-      {state.kind === "error" && <div className="row-card row-card--empty"><span>Google არ პასუხობს — სცადე მოგვიანებით.</span></div>}
-      {state.kind === "ready" && state.places.length === 0 && <div className="row-card row-card--empty"><span>Google-მა ამ არეალში ვერ იპოვა.</span></div>}
+      {state.kind === "idle" && <button className="pill pill--outline pill--block" onClick={search}>{t("ახლოს მყოფი ადგილები Google-იდან")}</button>}
+      {state.kind === "loading" && <div className="row-card row-card--empty"><span>{t("Google-ში ვეძებ…")}</span></div>}
+      {state.kind === "limit" && <div className="row-card row-card--empty"><span>{t("დღევანდელი Google-ის ლიმიტი ამოიწურა — ზემოთ ჩვენი სიაა, ან გახსენი რუკა.")}</span></div>}
+      {state.kind === "error" && <div className="row-card row-card--empty"><span>{t("Google არ პასუხობს — სცადე მოგვიანებით.")}</span></div>}
+      {state.kind === "ready" && state.places.length === 0 && <div className="row-card row-card--empty"><span>{t("Google-მა ამ არეალში ვერ იპოვა.")}</span></div>}
       {state.kind === "ready" && state.places.map((p) => (
         <a key={p.id} className="row-card" href={p.mapsUrl} target="_blank" rel="noreferrer">
           <span className="row-card__main">
             <strong>{p.name}</strong>
             {p.address && <span className="tag">{p.address}</span>}
           </span>
-          <span className="row-card__side">{km(p.distanceKm)} ↗</span>
+          <span className="row-card__side">{km(p.distanceKm, t)} ↗</span>
         </a>
       ))}
-      {state.kind === "ready" && <p className="gnear__attr">მონაცემები: Google Maps</p>}
+      {state.kind === "ready" && <p className="gnear__attr">{t("მონაცემები: Google Maps")}</p>}
     </div>
   );
 }

@@ -2,8 +2,8 @@
  * File:        components/CriticNotebook.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-24
- * Version:     v14.1 (2026-12-24): "გახსენი" is a button under the book; the book opens on real paper and can be
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.1 (2026-12-24): "გახსენი" is a button under the book; the book opens on real paper and can be
  *              read first, then the pieces slide out from behind it (never over the text) and float; steps
  *              without numbers; waves behind both states; opening scrolls through lib/scroller.
  *              v14 (2026-12-19): the closed notebook leans towards the cursor; scroll hook shared. v13 polish (2026-12-19): steps are titles only; the scroll cue is an arrow, not a sentence. v1.0 — v12 critics, object + motion (technique reference: kyoosangchoi.com — an object you
@@ -24,6 +24,7 @@ import { useRef, useState } from "react";
 import { scrollToEl } from "@/lib/scroller.ts";
 import { useScrollProgress } from "./useScrollProgress";
 import { Waves } from "./Waves";
+import { useT } from "./Lang";
 
 type Props = { onJoin: () => void; done: boolean };
 
@@ -47,6 +48,7 @@ const STEPS = [
 
 /** Writes scroll progress through `el` (0 at its top, 1 when its end reaches the viewport bottom) into --p. */
 export function CriticNotebook({ onJoin, done }: Props) {
+  const { t } = useT();
   const [open, setOpen] = useState(false);
   const scene = useRef<HTMLDivElement>(null);
   useScrollProgress(scene, open);
@@ -78,30 +80,30 @@ export function CriticNotebook({ onJoin, done }: Props) {
               e.currentTarget.style.setProperty("--ty", String(((e.clientY - b.top) / b.height - 0.5).toFixed(3)));
             }}
             onPointerLeave={(e) => { e.currentTarget.style.setProperty("--tx", "0"); e.currentTarget.style.setProperty("--ty", "0"); }}
-            aria-label="გახსენი კრიტიკოსის ბლოკნოტი">
+            aria-label={t("გახსენი კრიტიკოსის ბლოკნოტი")}>
             <span className="nb12__cover">
               <span className="nb12__band" aria-hidden="true" />
-              <span className="nb12__label">კრიტიკოსის<br />ბლოკნოტი</span>
+              <span className="nb12__label">{t("კრიტიკოსის")}<br />{t("ბლოკნოტი")}</span>
               <Image className="nb12__stk nb12__stk--a" src="/stickers/khinkali.webp" alt="" width={256} height={256} sizes="96px" />
               <Image className="nb12__stk nb12__stk--b" src="/stickers/pizza.webp" alt="" width={256} height={256} sizes="72px" />
               <Image className="nb12__stk nb12__stk--c" src="/collage/chili.webp" alt="" width={438} height={423} sizes="80px" />
-              <span className="nb12__stamp" aria-hidden="true">თბილისი</span>
+              <span className="nb12__stamp" aria-hidden="true">{t("თბილისი")}</span>
             </span>
           </button>
           {/* the book itself is the same button for pointer and keyboard; this is its visible label */}
-          <button type="button" className="btn9 nb14__open" onClick={openBook} tabIndex={-1} aria-hidden="true">გახსენი</button>
+          <button type="button" className="btn9 nb14__open" onClick={openBook} tabIndex={-1} aria-hidden="true">{t("გახსენი")}</button>
           </div>
         </div>
       )}
 
       {open && (
-        <div className="nb12__scene" id="nb12-scene" ref={scene} tabIndex={-1} role="region" aria-label="კრიტიკოსის ბლოკნოტი — სამი ნაბიჯი">
+        <div className="nb12__scene" id="nb12-scene" ref={scene} tabIndex={-1} role="region" aria-label={t("კრიტიკოსის ბლოკნოტი — სამი ნაბიჯი")}>
           <div className="nb12__stage">
             <Waves />
             <span className="nb12__glow" aria-hidden="true" />
             <div className="nb12__opened" aria-hidden="true">
               <span className="nb12__page">
-                <span className="nb12__note"><b>ვიზიტი №1</b><i>რა ვნახე</i><i>რა გავსინჯე</i><i>რას ვწერ</i><em>★ ★ ★ ☆ ☆</em></span>
+                <span className="nb12__note"><b>{t("ვიზიტი №1")}</b><i>{t("რა ვნახე")}</i><i>{t("რა გავსინჯე")}</i><i>{t("რას ვწერ")}</i><em>★ ★ ★ ☆ ☆</em></span>
               </span>
               <span className="nb12__lid" />
             </div>
@@ -113,14 +115,14 @@ export function CriticNotebook({ onJoin, done }: Props) {
             <ol className="nb12__steps">
               {STEPS.map((s, i) => (
                 <li key={s} style={{ "--t": 0.5 + i * 0.1 } as React.CSSProperties}>
-                  <b>{s}</b>
+                  <b>{t(s)}</b>
                 </li>
               ))}
             </ol>
             <div className="nb12__end">
               {done
-                ? <p className="join__done" role="status">მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.</p>
-                : <button type="button" className="btn9 nb12__cta" onClick={onJoin}>გახდი კრიტიკოსი</button>}
+                ? <p className="join__done" role="status">{t("მადლობა! როცა პირველ შეფასებას დავგეგმავთ, მოგწერთ.")}</p>
+                : <button type="button" className="btn9 nb12__cta" onClick={onJoin}>{t("გახდი კრიტიკოსი")}</button>}
             </div>
             <span className="nb12__hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 4v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
           </div>

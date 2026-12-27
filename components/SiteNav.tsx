@@ -2,8 +2,8 @@
  * File:        components/SiteNav.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-19
- * Version:     v2.8 — the lit link's position feeds the sliding pill (v14.css).
+ * Date:        2026-12-27
+ * Version:     2026-12-27: language switch; speaks English under /en (components/Lang.tsx). v2.8 — the lit link's position feeds the sliding pill (v14.css).
  *              v2.7 — the first link and tab read „აირჩიე" (the hero is no longer a wheel).
  *              v2.6 — v12 (Figma 349:2473 / 358:830): game removed (4 links, 4 tabs); the coral profile block
  *              is in the header on phones too, so the tab bar drops its "პროფილი" tab. v2.5 — every section reachable: header and tabs list all five (+ critics), the lit
@@ -28,6 +28,7 @@
  */
 "use client";
 
+import { useT } from "./Lang";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, type ReactNode, useRef, useLayoutEffect } from "react";
@@ -88,12 +89,16 @@ function useScrolled(): boolean {
  * nothing is lit except the profile icon on /account. One navigation, every page.
  */
 export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
+  const { lang, t, href, logo } = useT();
   const active = useActiveSection();
   const scrolled = useScrolled();
-  const base = page ? "/" : "";
+  const base = page ? href("/") : "";
 
   // every section has its own link, so the lit one is exactly the section on screen
   const lit: SectionId | null = page ? null : active;
+  // the same place on the other language's page
+  const path = page === "privacy" ? "/privacy" : "/";
+  const other = (lang === "ka" ? (path === "/" ? "/en" : `/en${path}`) : path) + (!page && active !== "wheel" ? `#${active}` : "");
   // the sliding pill (v14.css) sits under the lit link: measure it after every change of section or size
   const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
@@ -112,15 +117,20 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
     <header className={scrolled || page ? "header9 header9--scrolled" : "header9"} data-on={page ?? active}>
       <div className="scroll9" aria-hidden="true" />
       <div className="header9__pill">
-        <a href={`${base}#wheel`} className="header9__logo" aria-label="რა ვჭამოთ? — მთავარი">
-          <Image src="/logo.svg" alt="რა ვჭამოთ?" width={52} height={47} priority />
+        <a href={`${base}#wheel`} className="header9__logo" aria-label={t("რა ვჭამოთ? — მთავარი")}>
+          <Image src={logo} alt={t("რა ვჭამოთ?")} width={52} height={47} priority />
         </a>
-        <nav ref={navRef} className="header9__nav only-desktop" aria-label="მთავარი">
+        <nav ref={navRef} className="header9__nav only-desktop" aria-label={t("მთავარი")}>
           {NAV.map((l) => (
-            <a key={l.id} href={`${base}#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{l.label}</a>
+            <a key={l.id} href={`${base}#${l.id}`} className={lit === l.id ? "on" : undefined} aria-current={lit === l.id ? "true" : undefined}>{t(l.label)}</a>
           ))}
         </nav>
-        <Link href="/account" className={page === "account" ? "header9__me on" : "header9__me"} aria-label="ჩემი ანგარიში" title="ჩემი ანგარიში"
+        {/* a full page load on purpose: <html lang> and the intro flag are set before the first paint.
+            The account pages are Georgian only, so there is nothing to switch to there. */}
+        {page !== "account" && (
+          <a href={other} className="header14__lang" lang={lang === "ka" ? "en" : "ka"} hrefLang={lang === "ka" ? "en" : "ka"} aria-label={lang === "ka" ? "English version" : "ქართული ვერსია"}>{lang === "ka" ? "EN" : "ქარ"}</a>
+        )}
+        <Link href="/account" className={page === "account" ? "header9__me on" : "header9__me"} aria-label={t("ჩემი ანგარიში")} title={t("ჩემი ანგარიში")}
           aria-current={page === "account" ? "page" : undefined}>
           <Image src="/icons/person-circle.svg" alt="" width={24} height={24} />
         </Link>
@@ -131,8 +141,9 @@ export function SiteHeader({ page }: { page?: "account" | "privacy" } = {}) {
 
 /** Tabs follow the page order: wheel → places → quiz → critics (the account is the header's coral block). */
 export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
+  const { t, href } = useT();
   const active = useActiveSection();
-  const base = page ? "/" : "";
+  const base = page ? href("/") : "";
   const tab = (id: SectionId, label: string, icon: ReactNode) => (
     <a href={`${base}#${id}`} className={!page && active === id ? "on" : undefined} aria-current={!page && active === id ? "true" : undefined}>
       <span className="tabbar__ico">{icon}</span>
@@ -140,11 +151,11 @@ export function SiteTabbar({ page }: { page?: "account" | "privacy" } = {}) {
     </a>
   );
   return (
-    <nav className="tabbar only-mobile" aria-label="ნავიგაცია">
-      {tab("wheel", "აირჩიე", <HomeIcon />)}
-      {tab("paths", "ადგილები", <PinIcon />)}
-      {tab("persona", "ტესტი", <SparkIcon />)}
-      {tab("join", "კრიტიკა", <PenIcon />)}   {/* short label: fits four tabs at 390px */}
+    <nav className="tabbar only-mobile" aria-label={t("ნავიგაცია")}>
+      {tab("wheel", t("აირჩიე"), <HomeIcon />)}
+      {tab("paths", t("ადგილები"), <PinIcon />)}
+      {tab("persona", t("ტესტი"), <SparkIcon />)}
+      {tab("join", t("კრიტიკა"), <PenIcon />)}   {/* short label: fits four tabs at 390px */}
     </nav>
   );
 }

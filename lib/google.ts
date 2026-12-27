@@ -2,8 +2,8 @@
  * File:        lib/google.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-17
- * Version:     v1.0
+ * Date:        2026-12-27
+ * Version:     2026-12-27: map language follows the site. v1.0
  * Description: Google Maps Platform — two pieces, nothing else:
  *   1. embedSearchUrl(): Maps Embed API iframe URL (free, unlimited; browser key,
  *      restricted to our domain in Google Cloud).
@@ -25,10 +25,10 @@ const FIELD_MASK = "places.id,places.displayName,places.formattedAddress,places.
 
 export type GooglePlace = { id: string; name: string; address: string | null; distanceKm: number; mapsUrl: string };
 
-export function embedSearchUrl(key: string, term: string, area: string | null, center: LatLng): string {
+export function embedSearchUrl(key: string, term: string, area: string | null, center: LatLng, language: "ka" | "en" = "ka"): string {
   if (!key) throw new Error("embedSearchUrl: missing NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY");
   const q = [term, area, MAPS_CITY].filter(Boolean).join(", ");
-  const p = new URLSearchParams({ key, q, center: `${center.lat},${center.lng}`, zoom: area ? "14" : "12", language: "ka", region: "GE" });
+  const p = new URLSearchParams({ key, q, center: `${center.lat},${center.lng}`, zoom: area ? "14" : "12", language, region: "GE" });
   return `https://www.google.com/maps/embed/v1/search?${p}`;
 }
 

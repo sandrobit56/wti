@@ -2,19 +2,21 @@
  * File:        lib/table.ts
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-28
- * Version:     v1.1 — "each" mode helpers (turn order, aligned picks, variety); v1.0
+ * Date:        2026-12-27
+ * Version:     2026-12-27: seat names can come from the English site. v1.1 — "each" mode helpers (turn order, aligned picks, variety); v1.0
  * Description: The group table (left panel of the wheel): who sits at it, their names, and
  *              "ვინ იხდის?" — a decelerating roulette over the people that lands on one payer.
  *              Pure functions; the panel component only renders their results.
  */
 export const TABLE_MAX = 5;
-const YOU = "შენ";
-const guestName = (n: number) => `სტუმარი ${n}`;
+/** What an unnamed seat is called; /en passes its own words. */
+export type SeatWords = { you: string; guest: string };
+const KA: SeatWords = { you: "შენ", guest: "სტუმარი" };
 
 /** Adds the next guest, named with the lowest free number (2…5). Fails fast when the table is full. */
-export function addGuest(names: string[]): string[] {
+export function addGuest(names: string[], w: SeatWords = KA): string[] {
   if (names.length >= TABLE_MAX) throw new Error("addGuest: table is full");
+  const guestName = (n: number) => `${w.guest} ${n}`;
   for (let n = 2; n <= TABLE_MAX; n++) if (!names.includes(guestName(n))) return [...names, guestName(n)];
   return [...names, guestName(names.length + 1)];
 }
@@ -26,9 +28,9 @@ export function removeGuest(names: string[], i: number): string[] {
 }
 
 /** Renames seat i; an empty name falls back to its default so nobody becomes invisible. */
-export function renameGuest(names: string[], i: number, raw: string): string[] {
+export function renameGuest(names: string[], i: number, raw: string, w: SeatWords = KA): string[] {
   const v = raw.trim().slice(0, 20);
-  return names.map((n, k) => (k === i ? v || (k === 0 ? YOU : guestName(k + 1)) : n));
+  return names.map((n, k) => (k === i ? v || (k === 0 ? w.you : `${w.guest} ${k + 1}`) : n));
 }
 
 export type Step = { index: number; delay: number };

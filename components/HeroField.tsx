@@ -3,8 +3,8 @@
  * File:        components/HeroField.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-24
- * Version:     1.5 — the light rays stay behind the filters (they lay over them and washed them out);
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). 1.5 — the light rays stay behind the filters (they lay over them and washed them out);
  *              the thin lines stop before each dish; more air under the ring.
  *              1.4 — Sandro's Figma pass (412:3): the coral badge is the plate's hub (the separate
  *              badge, the coral rim ring and the "მომიტანე" disc are gone); filters sit in two rows —
@@ -38,6 +38,7 @@ import { SITUATIONS, applySituation, type SituationId } from "@/lib/situations.t
 import { TABLE_MAX, addGuest, removeGuest, renameGuest, payerSteps } from "@/lib/table.ts";
 import { HeroRays } from "./FigmaShaders";
 import { Badge12 } from "./Badge12";
+import { useT } from "./Lang";
 
 /** More than four filters empties the ring too often and stops feeling like a choice. */
 export const MAX_ACTIVE = 4;
@@ -79,12 +80,13 @@ type Props = {
 };
 
 export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, onPick, onWhere }: Props) {
+  const { t } = useT();
   const [situation, setSituation] = useState<SituationId | null>(null);
   const [tastes, setTastes] = useState<Taste[]>([]);
   const [diet, setDiet] = useState<Diet[]>([]);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [step, setStep] = useState<Step>("pick");
-  const [names, setNames] = useState<string[]>(["შენ"]);  // one name = eating alone
+  const [names, setNames] = useState<string[]>([t("შენ")]);  // one name = eating alone
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [allOpen, setAllOpen] = useState(false);          // "ფილტრი": every filter, not only the quick ones
   const [noLeft, setNoLeft] = useState(0);                 // "არა"s the table still has (one each, minus you)
@@ -194,13 +196,13 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
               </svg>
             )}
             {phase.kind === "idle" && (
-              <Badge12 className="hf12__hub14" words="დაატრიალე · აირჩიე · შეჭამე · " around arrow="down" label="მომიტანე: დაატრიალე და აირჩიე კერძი" onClick={start} disabled={tooFew} />
+              <Badge12 className="hf12__hub14" words={t("დაატრიალე · აირჩიე · შეჭამე · ")} around arrow="down" label={t("მომიტანე: დაატრიალე და აირჩიე კერძი")} onClick={start} disabled={tooFew} />
             )}
             {phase.kind === "landed" && step !== "pay" && (
-              <button type="button" className="hf12__back" onClick={backToFilters} aria-label="ფილტრებზე დაბრუნება" />
+              <button type="button" className="hf12__back" onClick={backToFilters} aria-label={t("ფილტრებზე დაბრუნება")} />
             )}
             {step === "pay" && (
-              <ol className="hf12__seats" aria-label="ვინ ზის სუფრასთან">
+              <ol className="hf12__seats" aria-label={t("ვინ ზის სუფრასთან")}>
                 {names.map((n, i) => (
                   <li key={i} style={{ ["--i" as string]: i, ["--n" as string]: names.length }}
                     className={payer?.lit === i ? (payer.done ? "is-payer" : "is-lit") : undefined}>{n}</li>
@@ -211,42 +213,42 @@ export function HeroField({ prefs = NO_PREFS, hidden = NONE, history = NO_WINS, 
         </div>
 
         <div className="hf12__below">
-          <h1 id="hf12-title" className="sr-only">რა ვჭამოთ? აირჩიე ფილტრები და დააჭირე „მომიტანე“</h1>
+          <h1 id="hf12-title" className="sr-only">{t("რა ვჭამოთ? აირჩიე ფილტრები და დააჭირე „მომიტანე“")}</h1>
           {phase.kind === "idle" ? (
             <>
               {/* two rows: what opens things (every filter / friends), then the quick filters */}
               <div className="hf12__chips14">
                 <div className="hf12__tools">
                   <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={allOpen} aria-controls="hf12-filters" onClick={() => setAllOpen((o) => !o)}>
-                    {picked.length ? `ფილტრი · ${picked.length}` : "ფილტრი"}
+                    {picked.length ? t("ფილტრი · {n}", { n: picked.length }) : t("ფილტრი")}
                   </button>
                   <button type="button" className="hf12__chip hf12__chip--guests" aria-expanded={guestsOpen} onClick={() => setGuestsOpen((o) => !o)}>
-                    {names.length > 1 ? `სუფრა · ${names.length}` : "+ მეგობრები"}
+                    {names.length > 1 ? t("სუფრა · {n}", { n: names.length }) : t("+ მეგობრები")}
                   </button>
                 </div>
-                <div id="hf12-filters" className={`hf12__chips${allOpen ? " is-open" : ""}`} role="group" aria-label={`ფილტრები, მაქსიმუმ ${MAX_ACTIVE}`}>
+                <div id="hf12-filters" className={`hf12__chips${allOpen ? " is-open" : ""}`} role="group" aria-label={t("ფილტრები, მაქსიმუმ {n}", { n: MAX_ACTIVE })}>
                   {CHIPS.map((c, i) => {
                     const on = picked.includes(c);
                     const locked = full && !on && !(c.kind === "situation" && situation);   // a situation swaps, it never adds
                     // beyond the quick ones a chip waits behind "ფილტრი"/"+N" — unless it is on, so you always see what you chose
                     const extra = on ? undefined : i >= QUICK_DESKTOP ? "d" : i >= QUICK_PHONE ? "m" : undefined;
-                    return <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" data-extra={extra} aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{c.label}</button>;
+                    return <button key={`${c.kind}-${c.id}`} type="button" className="hf12__chip" data-extra={extra} aria-pressed={on} disabled={locked} onClick={() => toggle(c)}>{t(c.label)}</button>;
                   })}
                   {phoneHidden > 0 && !allOpen && (
-                    <button type="button" className="hf12__chip hf12__more" onClick={() => setAllOpen(true)} aria-label={`კიდევ ${phoneHidden} ფილტრი`}>+{phoneHidden}</button>
+                    <button type="button" className="hf12__chip hf12__more" onClick={() => setAllOpen(true)} aria-label={t("კიდევ {n} ფილტრი", { n: phoneHidden })}>+{phoneHidden}</button>
                   )}
                 </div>
               </div>
               {guestsOpen && <Guests names={names} setNames={setNames} />}
               <p className="hf12__count" aria-live="polite">
-                {tooFew ? "ცოტა კერძი დარჩა: მოხსენი ერთი ფილტრი." : `${fits.size} კერძი ერგება`}
+                {tooFew ? t("ცოტა კერძი დარჩა: მოხსენი ერთი ფილტრი.") : t("{n} კერძი ერგება", { n: fits.size })}
               </p>
             </>
           ) : phase.kind === "stirring" ? (
             // the reference's rolling column: the names on the ring roll past and stop on the one that lands
-            <div className="hf12__slot" aria-live="polite" aria-label="ვურევთ">
+            <div className="hf12__slot" aria-live="polite" aria-label={t("ვურევთ")}>
               <span style={{ ["--n" as string]: shown.length }}>
-                {[...shown.filter((x) => x !== phase.dish.slug), phase.dish.slug].map((slug) => <b key={slug}>{DISHES.find((d) => d.slug === slug)!.name}</b>)}
+                {[...shown.filter((x) => x !== phase.dish.slug), phase.dish.slug].map((slug) => <b key={slug}>{t(DISHES.find((d) => d.slug === slug)!.name)}</b>)}
               </span>
             </div>
           ) : (
@@ -264,21 +266,23 @@ const NO_WINS: Win[] = [];
 
 /** Who sits at the table: the first seat is you, the rest you name. Pure state, no buttons beyond × and +. */
 function Guests({ names, setNames }: { names: string[]; setNames: (n: string[]) => void }) {
+  const { t } = useT();
+  const words = { you: t("შენ"), guest: t("სტუმარი") };
   return (
-    <ul className="hf12__names" aria-label="ვინ ზის სუფრასთან">
+    <ul className="hf12__names" aria-label={t("ვინ ზის სუფრასთან")}>
       {names.map((n, i) => (
         <li key={`${i}-${n}`}>
           {i === 0 ? <span>{n}</span> : (
             <>
-              <input aria-label={`სტუმარი ${i + 1}`} defaultValue={n} maxLength={20}
-                onBlur={(e) => setNames(renameGuest(names, i, e.currentTarget.value))} />
-              <button type="button" className="hf12__x" aria-label={`${n} წაშალე`} onClick={() => setNames(removeGuest(names, i))}>×</button>
+              <input aria-label={t("სტუმარი {n}", { n: i + 1 })} defaultValue={n} maxLength={20}
+                onBlur={(e) => setNames(renameGuest(names, i, e.currentTarget.value, words))} />
+              <button type="button" className="hf12__x" aria-label={t("{name} წაშალე", { name: n })} onClick={() => setNames(removeGuest(names, i))}>×</button>
             </>
           )}
         </li>
       ))}
       {names.length < TABLE_MAX && (
-        <li className="hf12__add"><button type="button" aria-label="დაამატე სტუმარი" onClick={() => setNames(addGuest(names))}>+</button></li>
+        <li className="hf12__add"><button type="button" aria-label={t("დაამატე სტუმარი")} onClick={() => setNames(addGuest(names, words))}>+</button></li>
       )}
     </ul>
   );
@@ -291,28 +295,29 @@ type AfterProps = {
 
 /** After the pick: one line of context and exactly two buttons, primary (coral) and secondary (outline). */
 function After(p: AfterProps) {
+  const { t } = useT();
   const table = p.names.length > 1;
-  const where = <button type="button" className="btn9" onClick={p.onWhere} disabled={!p.onWhere}>სად შეჭამ?</button>;
+  const where = <button type="button" className="btn9" onClick={p.onWhere} disabled={!p.onWhere}>{t("სად შეჭამ?")}</button>;
 
   let line: string; let primary: React.ReactNode; let secondary: React.ReactNode;
   if (!table) {
     line = "";
     primary = where;
-    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother}>სხვა კერძი</button>;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother}>{t("სხვა კერძი")}</button>;
   } else if (p.step === "pick") {
-    line = p.noLeft > 0 ? `„არა“ · ${p.noLeft}` : "„არა“ აღარ დარჩა";
-    primary = <button type="button" className="btn9" onClick={p.onAgree}>ყველა თანახმაა</button>;
-    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother} disabled={p.noLeft === 0}>არა, სხვა</button>;
+    line = p.noLeft > 0 ? t("„არა“ · {n}", { n: p.noLeft }) : t("„არა“ აღარ დარჩა");
+    primary = <button type="button" className="btn9" onClick={p.onAgree}>{t("ყველა თანახმაა")}</button>;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onAnother} disabled={p.noLeft === 0}>{t("არა, სხვა")}</button>;
   } else {
-    line = p.payer?.done ? `${p.names[p.payer.lit]} იხდის` : p.payer ? "…" : p.names.join(" · ");
+    line = p.payer?.done ? t("{name} იხდის", { name: p.names[p.payer.lit] }) : p.payer ? "…" : p.names.join(" · ");
     primary = where;
-    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onPay} disabled={!!p.payer && !p.payer.done}>{p.payer ? "კიდევ ერთხელ" : "ვინ გადაიხდის?"}</button>;
+    secondary = <button type="button" className="btn9 btn9--light" onClick={p.onPay} disabled={!!p.payer && !p.payer.done}>{p.payer ? t("კიდევ ერთხელ") : t("ვინ გადაიხდის?")}</button>;
   }
 
   return (
     <>
       <div className="hf12__picked">
-        <h2 className="hf12__dishname">{p.dish.name}</h2>
+        <h2 className="hf12__dishname">{t(p.dish.name)}</h2>
       </div>
       {line && <p className="hf12__ask" aria-live="polite">{line}</p>}
       <div className="hf12__row">{primary}{secondary}</div>

@@ -3,8 +3,8 @@
  * File:        components/PersonaSection.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-24
- * Version:     v14.3 — a plain pink ground, both its edges get bitten (Bites.tsx). The columns stand behind a low round
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.3 — a plain pink ground, both its edges get bitten (Bites.tsx). The columns stand behind a low round
  *              hill that carries the name and the button; all clouds are gone.
  *              v14.2 — the parade walks by itself, slowly, and no longer follows the scroll: one screen, an
  *              endless ring, a new persona every few seconds. It waits while you point at it, focus it or it is
@@ -21,6 +21,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { PERSONAS, type Persona } from "@/lib/personas.ts";
 import { Bites } from "./Bites";
+import { useT } from "./Lang";
 
 type Props = { persona: Persona | null; onStart: () => void };
 
@@ -33,6 +34,7 @@ const ringOffset = (i: number, mid: number) => ((i - mid + N + N / 2) % N) - N /
 const seatOf = (p: Persona | null) => (p ? ALL.findIndex((x) => x.id === p.id) : 0);
 
 export function PersonaSection({ persona, onStart }: Props) {
+  const { t } = useT();
   const scene = useRef<HTMLElement>(null);
   const calm = useReducedMotion();
   const [mid, setMid] = useState(() => seatOf(persona));
@@ -65,9 +67,9 @@ export function PersonaSection({ persona, onStart }: Props) {
     <section ref={scene} className={persona ? "parade14 parade14--done sect" : "parade14 sect"} id="persona" aria-labelledby="persona-title">
       <div className="parade14__stage">
         <div className="parade14__air" aria-hidden="true" />
-        <h2 id="persona-title" className="parade14__title">{persona ? persona.name : "გაიგე შენი პერსონა"}</h2>
+        <h2 id="persona-title" className="parade14__title">{persona ? t(persona.name) : t("გაიგე შენი პერსონა")}</h2>
 
-        <ol className="parade14__row" aria-label="12 პერსონა"
+        <ol className="parade14__row" aria-label={t("12 პერსონა")}
           onPointerEnter={(e) => { if (e.pointerType === "mouse") setHeld(true); }} onPointerLeave={() => setHeld(false)}
           onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
           {ALL.map((x, i) => {
@@ -75,7 +77,7 @@ export function PersonaSection({ persona, onStart }: Props) {
             const away = Math.abs(d) > 2;   // off stage: not clickable, not in the tab order
             return (
               <li key={x.id} style={{ ["--d" as string]: d, zIndex: 10 - Math.abs(d) }} className={d === 0 ? "is-mid" : away ? "is-away" : undefined}>
-                <button type="button" onClick={() => { setMid(i); setPicked(true); }} aria-label={x.name} aria-current={d === 0 ? "true" : undefined} tabIndex={away ? -1 : 0}>
+                <button type="button" onClick={() => { setMid(i); setPicked(true); }} aria-label={t(x.name)} aria-current={d === 0 ? "true" : undefined} tabIndex={away ? -1 : 0}>
                   <Image className="parade14__statue" src={`/illustrations/personas-cut/${x.id}.webp`} alt="" width={640} height={1000} sizes="(max-width: 760px) 50vw, 340px" />
                   <Image className="parade14__plinth" src="/collage/column.webp" alt="" aria-hidden="true" width={388} height={411} sizes="(max-width: 760px) 40vw, 240px" />
                 </button>
@@ -89,10 +91,10 @@ export function PersonaSection({ persona, onStart }: Props) {
         <div className="parade14__caption" aria-live={playing ? "off" : "polite"}>
           <AnimatePresence initial={false}>
             <motion.b key={here.id} initial={{ opacity: 0, y: calm ? 0 : 14 }} animate={{ opacity: 1, y: 0, transition: { duration: 0.6, delay: 0.35 } }}
-              exit={{ opacity: 0, y: calm ? 0 : -14, transition: { duration: 0.35 } }}>{mine ? "შენ" : here.name}</motion.b>
+              exit={{ opacity: 0, y: calm ? 0 : -14, transition: { duration: 0.35 } }}>{mine ? t("შენ") : t(here.name)}</motion.b>
           </AnimatePresence>
         </div>
-        <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? "ხელახლა" : "გაიარე ტესტი"}</button>
+        <button type="button" className="btn9 parade14__cta" onClick={onStart}>{persona ? t("ხელახლა") : t("გაიარე ტესტი")}</button>
       </div>
       <Bites edge="top" />
       <Bites edge="bottom" />

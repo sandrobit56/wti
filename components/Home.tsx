@@ -3,8 +3,8 @@
  * File:        components/Home.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-21
- * Version:     v1.4 — page scrolls go through lib/scroller (Lenis when it runs); <Motion14/> owns the
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.4 — page scrolls go through lib/scroller (Lenis when it runs); <Motion14/> owns the
  *              choreography (intro, split headings, frames rising, parallax).
  *              v1.3 — the persona parade replaces the gallery popup.
  *              v1.2 — "სად შეჭამ?" flies the dish from the hero plate onto section 2's plate.
@@ -33,6 +33,7 @@ import { JoinCritics } from "./JoinCritics";
 import { Motion14 } from "./Motion14";
 import { scrollToEl } from "@/lib/scroller.ts";
 import { Sheet } from "./Sheet";
+import { useT } from "./Lang";
 
 const KEY = "wti:v2";   // unchanged from the wheel era: old settings keep working
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -73,6 +74,7 @@ export function Home() {
 }
 
 function App() {
+  const { t } = useT();
   const account = useAccount();
   const [init] = useState(initial);
   const [place, setPlace] = useState<Place | null>(init.place);
@@ -190,7 +192,7 @@ function App() {
         <div ref={pathsRef} className="paths-anchor">
           <Paths
             dish={pick?.dish ?? null} table={null} place={place} radius={radius} onPickPlace={() => setPlaceOpen(true)}
-            group={pick && names.length > 1 ? { dishes: names, summary: `${names.length} ადამიანი, ერთი სუფრა — ${pick.dish.name}`, searchTerm: null } : null}
+            group={pick && names.length > 1 ? { dishes: names, summary: t("{n} ადამიანი, ერთი სუფრა — {dish}", { n: names.length, dish: t(pick.dish.name) }), searchTerm: null } : null}
             onSpin={toHero}
           />
         </div>
@@ -210,33 +212,34 @@ function App() {
 function PlaceSheet({ place, radius, onPlace, onRadius, onClose }: {
   place: Place | null; radius: RadiusKm; onPlace: (p: Place | null) => void; onRadius: (r: RadiusKm) => void; onClose: () => void;
 }) {
+  const { t } = useT();
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   function locate() {
-    if (!("geolocation" in navigator)) { setError("ბრაუზერს ლოკაცია არ აქვს. აირჩიე უბანი."); return; }
+    if (!("geolocation" in navigator)) { setError(t("ბრაუზერს ლოკაცია არ აქვს. აირჩიე უბანი.")); return; }
     setLocating(true); setError(null);
     navigator.geolocation.getCurrentPosition(
       (pos) => { setLocating(false); onPlace({ label: MY_LOCATION, center: coarse({ lat: pos.coords.latitude, lng: pos.coords.longitude }), wolt: null }); onClose(); },
       (err) => {
         setLocating(false);
-        setError(err.code === err.PERMISSION_DENIED ? "ლოკაციაზე წვდომა დაბლოკილია. ჩართე ბრაუზერის პარამეტრებში ან აირჩიე უბანი." : "ლოკაცია ვერ მივიღე. სცადე თავიდან ან აირჩიე უბანი.");
+        setError(err.code === err.PERMISSION_DENIED ? t("ლოკაციაზე წვდომა დაბლოკილია. ჩართე ბრაუზერის პარამეტრებში ან აირჩიე უბანი.") : t("ლოკაცია ვერ მივიღე. სცადე თავიდან ან აირჩიე უბანი."));
       },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   }
   return (
-    <Sheet className="place-sheet" labelledBy="place-title" onClose={onClose} top={<h2 id="place-title">სად ხარ?</h2>}>
+    <Sheet className="place-sheet" labelledBy="place-title" onClose={onClose} top={<h2 id="place-title">{t("სად ხარ?")}</h2>}>
       <div className="place12">
-        <button type="button" className="place12__me" onClick={locate} disabled={locating}>{locating ? "ვეძებ…" : "ჩემი ლოკაცია"}</button>
+        <button type="button" className="place12__me" onClick={locate} disabled={locating}>{locating ? t("ვეძებ…") : t("ჩემი ლოკაცია")}</button>
         {error && <p className="place12__error" role="alert">{error}</p>}
-        <div className="place12__list" role="group" aria-label="უბანი">
+        <div className="place12__list" role="group" aria-label={t("უბანი")}>
           {NEIGHBORHOODS.map((n) => (
             <button key={n.name} type="button" aria-pressed={place?.label === n.name}
-              onClick={() => { onPlace({ label: n.name, center: n.center, wolt: n.wolt }); onClose(); }}>{n.name}</button>
+              onClick={() => { onPlace({ label: n.name, center: n.center, wolt: n.wolt }); onClose(); }}>{t(n.name)}</button>
           ))}
         </div>
-        <div className="place12__list" role="group" aria-label="რადიუსი">
-          {RADII_KM.map((r) => <button key={r} type="button" aria-pressed={radius === r} onClick={() => onRadius(r)}>{r} კმ</button>)}
+        <div className="place12__list" role="group" aria-label={t("რადიუსი")}>
+          {RADII_KM.map((r) => <button key={r} type="button" aria-pressed={radius === r} onClick={() => onRadius(r)}>{t("{r} კმ", { r })}</button>)}
         </div>
       </div>
     </Sheet>

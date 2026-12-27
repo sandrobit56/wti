@@ -2,8 +2,8 @@
  * File:        components/Sheet.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-21
- * Version:     v2.1 — rendered into <body> through a portal (opening it deep in the page scrolled to the top); v2.0 — three fixed zones: BAR (handle · `top` slot · ×) / BODY (the only
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v2.1 — rendered into <body> through a portal (opening it deep in the page scrolled to the top); v2.0 — three fixed zones: BAR (handle · `top` slot · ×) / BODY (the only
  *              scrolling part, thin neutral scrollbar inset from the corners) / FOOT
  *              (actions, never covering content). Sheet owns the × button.
  *              v1.0 — dialog + Motion spring, mobile drag-to-close
@@ -19,6 +19,7 @@
 import { createPortal } from "react-dom";
 import { motion, useDragControls, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useT } from "./Lang";
 
 const MOBILE = "(max-width: 640px)";
 
@@ -41,6 +42,7 @@ type Props = {
 };
 
 export function Sheet({ className, labelledBy, onClose, top, footer, children }: Props) {
+  const { t } = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const drag = useDragControls();
@@ -81,7 +83,7 @@ export function Sheet({ className, labelledBy, onClose, top, footer, children }:
         <div className="bs__bar" onPointerDown={mobile ? (e) => { if (!(e.target as HTMLElement).closest("button")) drag.start(e); } : undefined}>
           {mobile && <span className="bs__grab" aria-hidden="true" />}
           <div className="bs__top">{top}</div>
-          <button type="button" className="bs__close" onClick={onClose} aria-label="დახურვა">
+          <button type="button" className="bs__close" onClick={onClose} aria-label={t("დახურვა")}>
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
           </button>
         </div>

@@ -2,8 +2,8 @@
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-24
- * Version:     v14.3 (2026-12-24): v14.2 joined with Sandro's review: text left, plate right; the picked district is
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.3 (2026-12-24): v14.2 joined with Sandro's review: text left, plate right; the picked district is
  *              shown and can be changed; rows without numbers; the map row also shows when nothing is near.
  *              The courier now drives along the edge of the next section (Bites.tsx); its clouds are gone.
  *              v14.2 (2026-12-23): one form = one job. The way switch is two words, not a pill; at most one
@@ -36,7 +36,7 @@
  */
 "use client";
 
-import { distParts, formatKm } from "@/lib/distance.ts";
+import { distParts } from "@/lib/distance.ts";
 import { deliveryLinks } from "@/lib/integrations/delivery.ts";
 import { mergePlacements, type Placement } from "@/lib/offers.ts";
 import Image from "next/image";
@@ -45,6 +45,7 @@ import { shareText } from "@/lib/share.ts";
 import type { Dish } from "@/lib/catalog.ts";
 import { dishImage } from "@/lib/cutouts.ts";
 import { Lines } from "./Lines";
+import { useT } from "./Lang";
 import { mapsDirectionsUrl, mapsSearchUrl, type RadiusKm, type VenueMatch } from "@/lib/places.ts";
 import { MY_LOCATION, type Place } from "./FilterPanel";
 
@@ -93,8 +94,8 @@ export function useNearbyVenues(dish: Dish | null, place: Place | null, radius: 
   return !place ? { kind: "no-place" } : fetched?.key === key ? fetched.state : { kind: "loading" };
 }
 
-/** kept for GoogleNearby / ResultModal: the rule itself lives in lib/distance.ts */
-export const km = formatKm;
+/** For GoogleNearby / ResultModal: the rule itself lives in lib/distance.ts, the unit is translated here. */
+export const km = (d: number, t: (ka: string) => string) => { const p = distParts(d); return `${p.value} ${t(p.unit)}`; };
 
 /** Scale for the right column so the whole section fits the viewport. Card coordinates: the plate
  *  centre sits 314px below the card top, the switch's bottom is 314 + 284k + 48; the card starts
@@ -123,6 +124,7 @@ function Peek({ on, src }: { on: boolean; src: string }) {
 }
 
 export function Paths({ dish: single, table, place, radius, group, onPickPlace, onSpin }: Props) {
+  const { lang, t, href } = useT();
   const k = useFitScale();
   const [active, setActive] = useState(0);
   const seat = table ? Math.min(active, table.length - 1) : 0;   // the table can shrink under us
@@ -142,8 +144,8 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
 
   const onShare = async () => {
     if (!dish) return;
-    try { setNote((await share(shareText(dish.name, null), location.origin)) === "copied" ? "ბმული დაკოპირდა" : null); }
-    catch (e) { if ((e as Error).name !== "AbortError") setNote("გაზიარება ვერ მოხერხდა"); }
+    try { setNote((await share(shareText(t(dish.name), null, lang), lang === "ka" ? location.origin : location.origin + href("/"))) === "copied" ? t("ბმული დაკოპირდა") : null); }
+    catch (e) { if ((e as Error).name !== "AbortError") setNote(t("გაზიარება ვერ მოხერხდა")); }
   };
 
   // the list's last row, not another button; it stays useful when nothing is near or the search failed
@@ -156,30 +158,30 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
         <Lines kind="plate" className="lines9--anchored" />
         <div className="paths9__how">
           <div className="paths9__head">
-            <h2 id="paths-title" className="title9">სად შეჭამ?</h2>
+            <h2 id="paths-title" className="title9">{t("სად შეჭამ?")}</h2>
             {dish && (
-              <button type="button" className="paths9__share" onClick={onShare} aria-label="გაუზიარე" title="გაუზიარე">
+              <button type="button" className="paths9__share" onClick={onShare} aria-label={t("გაუზიარე")} title={t("გაუზიარე")}>
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             )}
           </div>
           {!dish ? (
             <>
-              <p className="paths9__hint">ჯერ კერძი აირჩიე.</p>
-              <button className="btn9" onClick={onSpin}>აირჩიე კერძი</button>
+              <p className="paths9__hint">{t("ჯერ კერძი აირჩიე.")}</p>
+              <button className="btn9" onClick={onSpin}>{t("აირჩიე კერძი")}</button>
             </>
           ) : (
             <>
-              <div className="seg9" role="radiogroup" aria-label="როგორ">
-                <button role="radio" aria-checked={way === "go"} className={way === "go" ? "on" : ""} onClick={() => setWay("go")}>მივალ</button>
-                <button role="radio" aria-checked={way === "order"} className={way === "order" ? "on" : ""} onClick={() => setWay("order")}>შევუკვეთავ</button>
+              <div className="seg9" role="radiogroup" aria-label={t("როგორ")}>
+                <button role="radio" aria-checked={way === "go"} className={way === "go" ? "on" : ""} onClick={() => setWay("go")}>{t("მივალ")}</button>
+                <button role="radio" aria-checked={way === "order"} className={way === "order" ? "on" : ""} onClick={() => setWay("order")}>{t("შევუკვეთავ")}</button>
               </div>
               {table && (
                 <div className="paths9__tablebox">
-                  <ul className="paths9__table" role="radiogroup" aria-label="სუფრის კერძები">
-                    {table.map((t, i) => (
+                  <ul className="paths9__table" role="radiogroup" aria-label={t("სუფრის კერძები")}>
+                    {table.map((s, i) => (
                       <li key={i}><button role="radio" aria-checked={i === seat} className={i === seat ? "on" : ""} onClick={() => setActive(i)}>
-                        {t.dish.name} <span>{t.name}</span>
+                        {t(s.dish.name)} <span>{s.name}</span>
                       </button></li>
                     ))}
                   </ul>
@@ -188,32 +190,32 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
               <div className="paths9__act">
                 {way === "go" && !place && (
                   <div className="paths14__ask">
-                    <p>აირჩიე უბანი და გაჩვენებთ უახლოეს ადგილებს.</p>
-                    <button type="button" className="btn9" onClick={onPickPlace}>აირჩიე უბანი</button>
+                    <p>{t("აირჩიე უბანი და გაჩვენებთ უახლოეს ადგილებს.")}</p>
+                    <button type="button" className="btn9" onClick={onPickPlace}>{t("აირჩიე უბანი")}</button>
                   </div>
                 )}
                 {way === "go" && place && (
                   <p className="paths14__where">
-                    <span>{place.label} · {radius} კმ</span>
-                    <button type="button" onClick={onPickPlace}>შეცვალე</button>
+                    <span>{t(place.label)} · {t("{r} კმ", { r: radius })}</span>
+                    <button type="button" onClick={onPickPlace}>{t("შეცვალე")}</button>
                   </p>
                 )}
                 {/* the rows are the actions: a place opens directions, an app opens the app */}
                 {(way === "order" || place) && (
                   <ol className="idx14">
-                    {way === "go" && venues.kind === "loading" && <li className="idx14__note">ვეძებ…</li>}
-                    {way === "go" && venues.kind === "error" && <li className="idx14__note">{venues.message}</li>}
-                    {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="idx14__note">{radius} კმ-ში არაფერია</li>}
+                    {way === "go" && venues.kind === "loading" && <li className="idx14__note">{t("ვეძებ…")}</li>}
+                    {way === "go" && venues.kind === "error" && <li className="idx14__note">{t(venues.message)}</li>}
+                    {way === "go" && venues.kind === "ready" && near.length === 0 && <li className="idx14__note">{t("{r} კმ-ში არაფერია", { r: radius })}</li>}
                     {way === "go" && ranked.map(({ item: v, sponsor }) => (
                       <li key={v.id}>
                         <a className="idx14__row" href={mapsDirectionsUrl(v)} target="_blank" rel="noreferrer" onPointerEnter={() => setPeek(true)} onPointerLeave={() => setPeek(false)}>
-                          <b>{v.name}{sponsor && <em className="ad9">რეკლამა</em>}</b>
-                          <span>{distParts(v.distanceKm).value}<i>{distParts(v.distanceKm).unit}</i></span>
+                          <b>{v.name}{sponsor && <em className="ad9">{t("რეკლამა")}</em>}</b>
+                          <span>{distParts(v.distanceKm).value}<i>{t(distParts(v.distanceKm).unit)}</i></span>
                         </a>
                       </li>
                     ))}
                     {more && (
-                      <li><a className="idx14__row idx14__more" href={more} target="_blank" rel="noreferrer"><b>{near.length ? "მეტი რუკაზე" : "ნახე რუკაზე"}</b><span>↗</span></a></li>
+                      <li><a className="idx14__row idx14__more" href={more} target="_blank" rel="noreferrer"><b>{near.length ? t("მეტი რუკაზე") : t("ნახე რუკაზე")}</b><span>↗</span></a></li>
                     )}
                     {way === "order" && delivery.map((d) => (
                       <li key={d.id}>
@@ -233,13 +235,13 @@ export function Paths({ dish: single, table, place, radius, group, onPickPlace, 
         <figure className={dish ? "dish9" : "dish9 dish9--empty"}>
           <Image className="dish9__rim" src="/fig/plate-rim.webp" alt="" aria-hidden="true" width={1233} height={1252} sizes="(max-width: 760px) 92vw, 493px" />
           <div className="dish9__food">
-            {dish && <Image key={dish.slug} className="dish9__photo" src={dishImage(dish.slug).src} alt={dish.name} width={726} height={726} sizes="(max-width: 760px) 70vw, 363px" />}
+            {dish && <Image key={dish.slug} className="dish9__photo" src={dishImage(dish.slug).src} alt={t(dish.name)} width={726} height={726} sizes="(max-width: 760px) 70vw, 363px" />}
           </div>
           <svg className="dish9__name" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="dish9-arc" d="M22 100 a78 78 0 0 0 156 0" /></defs>
-            <text><textPath href="#dish9-arc" startOffset="50%" textAnchor="middle" key={dish?.slug ?? "none"}>{dish ? dish.name : "შენი კერძი"}</textPath></text>
+            <text><textPath href="#dish9-arc" startOffset="50%" textAnchor="middle" key={dish?.slug ?? "none"}>{t(dish ? dish.name : "შენი კერძი")}</textPath></text>
           </svg>
-          <figcaption className="sr-only"><h3>{dish ? dish.name : "შენი კერძი"}</h3></figcaption>
+          <figcaption className="sr-only"><h3>{t(dish ? dish.name : "შენი კერძი")}</h3></figcaption>
         </figure>
       </div>
       {dish && <Peek on={peek} src={dishImage(dish.slug).src} />}

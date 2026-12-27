@@ -2,8 +2,8 @@
  * File:        components/TarotCard.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-11-25
- * Version:     v2.0 — collage: marble-statue art on coloured paper, white card margin,
+ * Date:        2026-12-27
+ * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v2.0 — collage: marble-statue art on coloured paper, white card margin,
  *              name on a paper strip, Hermes on the back; v1.0
  * Description: A persona as a tarot card (art: public/illustrations/personas, AI collage of
  *   Greek statues with food, generated in Figma file QuVaHjL1USyC3CQgBpkIXZ).
@@ -21,6 +21,7 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import type { PointerEvent, ReactNode } from "react";
 import { PERSONAS } from "@/lib/personas.ts";
 import { Strip } from "./Strip";
+import { useT } from "./Lang";
 import type { PersonaId } from "@/lib/quiz.ts";
 
 type Props = {
@@ -38,16 +39,18 @@ const WIDTH = { sm: 150, md: 220, lg: 280 } as const;
 
 /** Decorative back: lavender pattern, mascot seal, stars. */
 export function CardBack() {
+  const { t } = useT();
   return (
     <div className="tarot__cover" aria-hidden="true">
       <Image className="tarot__cover-art" src="/collage/hermes-sm.webp" alt="" width={300} height={513} />
-      <Strip text="რა ვჭამოთ?" tone="ink" decorative className="tarot__cover-title" />
+      <Strip text={t("რა ვჭამოთ?")} tone="ink" decorative className="tarot__cover-title" />
     </div>
   );
 }
 
 export function TarotCard({ id, flipped = false, onFlip, back, size = "md", me = false, tilt = true, className }: Props) {
-  const p = PERSONAS[id];
+  const { t } = useT();
+  const name = t(PERSONAS[id].name);
   const reduce = useReducedMotion();
   const mx = useMotionValue(0.5), my = useMotionValue(0.5);
   const rx = useSpring(useTransform(my, [0, 1], [8, -8]), { stiffness: 220, damping: 18 });
@@ -73,15 +76,15 @@ export function TarotCard({ id, flipped = false, onFlip, back, size = "md", me =
     >
       <div className="tarot__inner">
         <div className="tarot__face tarot__front" inert={flipped}>
-          <Image src={`/illustrations/personas/${id}.webp`} alt={p.name} width={450} height={600} sizes={`${WIDTH[size]}px`} />
-          <Strip text={p.name} tone="paper" decorative className="tarot__banner" />
-          {me && <span className="tarot__me">შენ</span>}
-          {onFlip && <button type="button" className="tarot__hit" onClick={onFlip} aria-label={`${p.name} — დეტალები`} />}
+          <Image src={`/illustrations/personas/${id}.webp`} alt={name} width={450} height={600} sizes={`${WIDTH[size]}px`} />
+          <Strip text={name} tone="paper" decorative className="tarot__banner" />
+          {me && <span className="tarot__me">{t("შენ")}</span>}
+          {onFlip && <button type="button" className="tarot__hit" onClick={onFlip} aria-label={t("{name} — დეტალები", { name })} />}
           <span className="tarot__shine" aria-hidden="true" />
         </div>
         <div className="tarot__face tarot__back" inert={!flipped}>
           {back ?? <CardBack />}
-          {onFlip && back && <button type="button" className="tarot__turn" onClick={onFlip} aria-label="ბარათის შემობრუნება">↺</button>}
+          {onFlip && back && <button type="button" className="tarot__turn" onClick={onFlip} aria-label={t("ბარათის შემობრუნება")}>↺</button>}
         </div>
       </div>
     </motion.div>
