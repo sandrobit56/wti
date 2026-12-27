@@ -560,3 +560,7 @@ html body .header9 .header14__lang + .header9__me { margin: 0 0 0 4px !important
   html body .modal__titlerow > * { margin-inline: 0 !important; }
   html body .modal__titlerow .modal__name { flex: 1 0 100%; padding: 0 !important; font-size: clamp(32px, 10vw, 44px) !important; }
 }
+/* a page that failed (components/ErrorPage.tsx) */
+html body main > .error14 { min-height: 64vh; background: none; outline: 0; }   /* not one of the home page's frames */
+.error14 h1 { color: var(--ink, #35302f) !important; font-size: clamp(32px, 5vw, 48px); font-weight: 700; font-stretch: 100%; line-height: 1.1; text-wrap: balance; }
+.error14__do { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
