@@ -33,6 +33,8 @@ Author: Sandro Germanishvili. პასუხები ქართულად;
 - **შეცდომის გვერდი:** `components/ErrorPage.tsx` (`app/error.tsx`, `app/en/error.tsx`, `app/account/error.tsx`).
 - **Supabase:** საიტი მიბმულია მხოლოდ პროექტ `wti`-ზე (სანდროს გადაწყვეტილება, 2026-12-30). `wti.00` ცარიელი სატესტო ბაზაა,
   არაფერი იყენებს. ახალ პროექტში საჭიროა `20261230000000_service_role_grants.sql`; `wti`-ს ეს უფლებები უკვე აქვს.
+- **კერძების ფოტოები (v14.7.1):** 59-ვე ხელახლა ამოიჭრა ორიგინალებიდან, 720px: `node scripts/cutouts/build.mjs [slug]` (მხოლოდ macOS).
+  თითო კერძს ერთი ხაზი აქვს `RECIPES`-ში. სურათები `public/cutouts/v2`-შია; live-ზე შეცვლისას ახალი საქაღალდეა საჭირო (ქეში).
 - **Behance:** `behance/images/` (ასატვირთი), წყარო `behance/src/`, ხელახლა აწყობა `node behance/render.mjs`.
 
 ## შემოწმება
