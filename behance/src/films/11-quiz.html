@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The quiz film</title>
+<!--
+  File:        behance/src/films/11-quiz.html
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-30
+  Version:     v1.1 — headlines in Unbounded Bold, like the pictures. v1.0
+  Description: The real quiz on a phone: seven answers, then the statue you turned out to be.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Unbounded:wght@400;500;700&display=block">
+<link rel="stylesheet" href="film.css">
+<style>
+body { background:var(--yolk); }
+.phone { left:150px; top:53px; }
+.n { position:absolute; left:760px; top:170px; font-size:640px; line-height:1.05; color:var(--ink); }
+.who { position:absolute; left:760px; bottom:90px; width:560px; font-size:92px; line-height:1.08; }
+.statue { position:absolute; right:150px; bottom:-20px; height:1040px; }
+</style></head><body>
+<div class="n">7</div><div class="who">The Knot Collector</div><img class="statue" src="/illustrations/personas-cut/khinkali.webp" alt="">
+<div class="phone"><div><iframe></iframe></div></div><div class="finger"></div>
+<script type="module">
+import { $, inSite, site, openSite, wait, tap, part, out, film } from "./film.js";
+const ANSWERS = [2, 0, 0, 0, 2, 1, 2], FIRST = 2.8, EVERY = 0.85, DONE = FIRST + EVERY * 6 + 0.75;
+tap(1.2, () => inSite(".parade14__cta"));
+ANSWERS.forEach((a, i) => tap(FIRST + i * EVERY, () => site().document.querySelectorAll(".quiz__a")[a], 0.42));
+film({ seconds: 14, async boot() {
+  await openSite("/en"); await wait(3500);
+  site().scrollTo(0, inSite("#persona").getBoundingClientRect().top + site().scrollY); await wait(3000);
+}, draw(t) {
+  const left = 7 - ANSWERS.filter((_, i) => t >= FIRST + i * EVERY).length, last = Math.max(0, ...ANSWERS.map((_, i) => FIRST + i * EVERY).filter((x) => x <= t));
+  const n = $(".n"), pop = out(part(t, last, last + 0.4)); n.textContent = left || ""; n.style.transform = `translateY(${last ? (1 - pop) * 60 : 0}px)`; n.style.opacity = last ? 0.2 + 0.8 * pop : 1;
+  const p = out(part(t, DONE, DONE + 1.1)), q = out(part(t, DONE + 0.35, DONE + 1.2));
+  $(".statue").style.transform = `translateY(${(1 - p) * 1100}px)`; $(".who").style.transform = `translateY(${(1 - q) * 80}px)`; $(".who").style.opacity = q;
+}, cues: [[13, () => { if (!site().document.body.innerText.includes("Knot Collector")) throw new Error("another persona came out"); }]] });
+</script></body></html>

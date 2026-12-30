@@ -43,3 +43,9 @@ next-env.d.ts
 # venue import scratch
 raw-places.jsonl
 /public/maplibre/
+
+# trial pictures of the Behance films
+/behance/.film-look/
+
+# the Behance films: 60 MB, made again by behance/film.mjs
+/behance/upload/*.mp4

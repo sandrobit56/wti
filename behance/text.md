@@ -2,7 +2,7 @@
 
 **Title:** What to eat? / რა ვჭამოთ?
 
-**Description:** A website that picks your next meal in Tbilisi, then shows you where to get it. One plate, one button, 63 dishes, twelve food personas, in Georgian and English. Design and development by Sandro Germanishvili.
+**Description:** “რა ვჭამოთ?” is Georgian for “what should we eat?”. This website answers with one dish instead of another list, then shows you where to get it in Tbilisi. One plate, one button, 63 dishes, twelve ways to be hungry, in Georgian and English. Design and development by Sandro Germanishvili.
 
 **Tags:** web design, ui/ux, food, georgia, tbilisi, typography, georgian type, interaction design, collage, bilingual
 
@@ -10,4 +10,4 @@
 
 **Link:** https://wti-three.vercel.app/en
 
-> ატვირთვა: `images/01`–`12` ნომრების მიხედვით, სურათებს შორის დაშორება 0. `00-project-cover.jpg` პროექტის ყდაა.
+> ატვირთვა: `upload/01`–`21` ნომრების მიხედვით, სურათებიც და ვიდეოებიც (`.mp4`), დაშორება 0. `00-project-cover.jpg` პროექტის ყდაა.

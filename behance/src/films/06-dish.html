@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The dish film</title>
+<!--
+  File:        behance/src/films/06-dish.html
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-30
+  Version:     v1.0
+  Description: The real desktop site: the button is pressed, khinkali lands, then travels to the next plate.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Unbounded:wght@400;500;700&display=block">
+<link rel="stylesheet" href="film.css">
+<style>iframe { width:1600px; height:900px; transform:scale(1.2); transform-origin:0 0; }</style></head><body>
+<iframe></iframe><div class="finger"></div>
+<script type="module">
+import { inSite, site, openSite, wait, tap, film } from "./film.js";
+const VAKE = { label: "ვაკე", center: { lat: 41.7095, lng: 44.756 }, wolt: "vake" };
+tap(1.3, () => { site().__clock.seed(84); return inSite(".hf12__hub14"); });
+tap(5.2, () => inSite(".hf12__below .btn9"));
+film({ seconds: 10, async boot() {
+  await openSite("/en", { store: { place: VAKE, radius: 2 } });
+  await wait(5000);
+}, cues: [[4.4, () => { if (inSite(".hf12__dishname")?.textContent !== "Khinkali") throw new Error(`landed ${inSite(".hf12__dishname")?.textContent}`); }]] });
+</script></body></html>

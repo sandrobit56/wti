@@ -1,0 +1,18 @@
+/*
+  File:        behance/src/films/film.css
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-30
+  Version:     v1.1 — headlines in Unbounded Bold, like the pictures. v1.0
+  Description: Shared look of the film pages: a 1920 × 1080 stage, the phone, the finger, the bitten edge.
+*/
+:root { --blush:#fdf7f8; --pink:#f9d3dc; --coral:#ff3d5e; --yolk:#ffc93c; --ink:#35302f; }
+* { box-sizing:border-box; margin:0; }
+body { width:1920px; height:1080px; overflow:hidden; position:relative; background:var(--blush); color:var(--ink); font:400 40px/1.35 "Noto Sans Georgian",sans-serif; }
+h1,h2,.name,.say,.n,.who { font-family:"Unbounded",sans-serif; font-weight:700; letter-spacing:-.03em; line-height:1; }
+iframe { border:0; display:block; }
+.phone { position:absolute; width:462px; height:974px; border-radius:72px; background:var(--ink); padding:14px; box-shadow:0 70px 110px -40px rgba(120,20,45,.45); overflow:hidden; }
+.phone > div { width:434px; height:946px; border-radius:58px; overflow:hidden; background:#fff; }
+.phone iframe { width:390px; height:850px; transform:scale(1.1129); transform-origin:0 0; }
+.finger { position:absolute; z-index:50; width:62px; height:62px; margin:-31px 0 0 -31px; border-radius:50%; background:rgba(53,48,47,.28); border:3px solid rgba(255,255,255,.9); box-shadow:0 6px 18px rgba(53,48,47,.3); opacity:0; pointer-events:none; }
+.pac { position:absolute; overflow:visible; }

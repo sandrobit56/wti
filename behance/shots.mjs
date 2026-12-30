@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-30
- * Version:     v1.0
+ * Version:     v1.1 — ordering in and the shared table (en-m). v1.0
  * Description: Photographs the real site for the Behance case study: behance/src/shots/<lang>-<d|m>-<screen>.webp.
  *              First the production build on port 3100, then this, then render.mjs:
  *                npm run build && npx next start -p 3100
@@ -69,12 +69,20 @@ async function shoot(set, port) {
     await wait(1500); await shot("landed");
 
     await run(`q(".hf12__below .btn9").click(); await S(2600); const b=[...document.querySelectorAll(".paths9 .btn9")].pop(); if(b){b.click(); await S(700); q(".place12__list button").click();} await S(4500)`); await shot("places");
+    if (set === "en-m") await run(`[...document.querySelectorAll("#paths button")].find(b=>b.textContent.trim()==="Order in").click(); await S(1500)`).then(() => shot("order"));
     await run(`to(q("#persona")); await S(2500)`); await shot("persona");
     await run(`q(".parade14__cta").click(); await S(900)`); await shot("quiz");
     await run(`for(const i of [2,0,0,0,2,1,2]){document.querySelectorAll(".quiz__a")[i].click(); await S(300)} await S(4500)`); await shot("result");
     await run(`q(".dtag").click(); await S(1800)`); await shot("card");
     await run(`q(".bs__close").click(); await S(600); to(q("#join")); await S(2500)`); await shot("notebook");
     await run(`q(".nb12__book").click(); await S(2500); const e=q("#nb12-scene"); to(e,(e.offsetHeight-innerHeight)*.97); await S(3500)`); await shot("scene");
+    if (set === "en-m") {   // three friends at one table: names, one dish to agree on, who pays
+      await send("Page.navigate", { url: `${SITE}/en` }); await wait(6000);
+      await run(`q(".hf12__tools button:nth-child(2)").click(); await S(400); for(let i=0;i<2;i++){q(".hf12__add button").click(); await S(300)}
+        for(const [i,n] of ["Nino","Luka"].entries()){const e=document.querySelectorAll(".hf12__names input")[i]; e.value=n; e.dispatchEvent(new FocusEvent("focusout",{bubbles:true})); await S(300)}`); await shot("table");
+      await run(`q(".hf12__hub14").click(); await S(4500)`); await shot("agree");
+      await run(`q(".hf12__below .btn9").click(); await S(500); q(".hf12__below .btn9--light").click(); await S(7000)`); await shot("pays");
+    }
     console.log(set, "done");
   } finally { chrome.kill(); }
 }

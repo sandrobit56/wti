@@ -35,8 +35,12 @@ Author: Sandro Germanishvili. პასუხები ქართულად;
   არაფერი იყენებს. ახალ პროექტში საჭიროა `20261230000000_service_role_grants.sql`; `wti`-ს ეს უფლებები უკვე აქვს.
 - **კერძების ფოტოები (v14.7.1):** 59-ვე ხელახლა ამოიჭრა ორიგინალებიდან, 720px: `node scripts/cutouts/build.mjs [slug]` (მხოლოდ macOS).
   თითო კერძს ერთი ხაზი აქვს `RECIPES`-ში. სურათები `public/cutouts/v2`-შია; live-ზე შეცვლისას ახალი საქაღალდეა საჭირო (ქეში).
-- **Behance:** `behance/images/` (ასატვირთი), წყარო `behance/src/`, საიტის შეცვლის შემდეგ: `npm run build && npx next start -p 3100`,
-  მერე `node behance/shots.mjs` (ეკრანები) და `node behance/render.mjs` (სურათები). ბოლოს განახლდა 2026-12-30 (v14.7.2).
+- **Behance (v2, 2026-12-30):** ასატვირთი ყველაფერი `behance/upload/`-შია, ნომრებით: 16 სურათი, 5 ვიდეო (`.mp4`) და ყდა (`00`). ტექსტი `behance/text.md`.
+  განლაგება (v3.0): ორი ფონტი (Unbounded სათაურებს, Noto Sans Georgian ტექსტსა და ქართულს), სამი სტილი (400/500/700), სურათზე ერთი დიდი სიტყვა და ერთი აზრი.
+  Figma: იმავე ფაილში, გვერდი "Behance · პრეზენტაცია v3 (2026-12-30)" (446:2), 16 რედაქტირებადი ჩარჩო; კოდთან თავისით არ სინქრონდება.
+  წყარო: `behance/src/index.html` (სურათები), `behance/src/films/` (ვიდეოები). საიტის შეცვლის შემდეგ: `npm run build && npx next start -p 3100`,
+  მერე `node behance/shots.mjs` (ეკრანები), `node behance/render.mjs` (სურათები), `node behance/film.mjs` (ვიდეოები, მხოლოდ macOS).
+  ფილმი ნამდვილ საიტს კადრ-კადრ იღებს: `films/clock.js` დროს ხელით ატრიალებს.
 
 ## შემოწმება
 `npx tsc --noEmit` · `npx eslint components app lib proxy.ts` · `npm test` (109 გადის) · `npm run build`.

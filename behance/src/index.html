@@ -4,173 +4,269 @@
   File:        behance/src/index.html
   Application: რა ვჭამოთ? (WTI)
   Author:      Sandro Germanishvili
-  Date:        2026-12-27
-  Version:     v1.0
-  Description: The Behance case study. Every <section> becomes one image (behance/render.mjs).
+  Date:        2026-12-30
+  Version:     v3.0 — two typefaces, three weights, one big word and one sentence per picture. v2.1 — one grid. v2.0 — films. v1.0
+  Description: The Behance case study. Every <section> becomes one picture (behance/render.mjs), numbered by
+               data-n. The missing numbers are the films (behance/src/films).
+               Type: Unbounded speaks (headlines), Noto Sans Georgian explains (text, and everything Georgian).
+               Weights: 400, 500, 700 only. Sizes: .fit fills its column, h2 112, .lead 38, .note 26.
 -->
-<link rel="stylesheet" href="../../node_modules/@fontsource-variable/noto-sans-georgian/standard.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Unbounded:wght@400;500;700&display=block">
 <style>
-:root { --blush:#fdf7f8; --pink:#f9d3dc; --rose:#f3b4c3; --coral:#ff3d5e; --yolk:#ffc93c; --ink:#35302f; --deep:#d92f4c; }
+:root { --blush:#fdf7f8; --pink:#f9d3dc; --coral:#ff3d5e; --yolk:#ffc93c; --ink:#35302f; }
 * { box-sizing:border-box; margin:0; }
-body { width:1400px; font:400 24px/1.5 "Noto Sans Georgian Variable",sans-serif; color:var(--ink); background:var(--blush); }
-section { position:relative; width:1400px; overflow:hidden; background:var(--bg); }
-.pad { padding:150px 100px 170px; }
-h1,h2 { font-weight:800; letter-spacing:-.025em; line-height:1.02; text-wrap:balance; }
-h2 { font-size:92px; }
-p { max-width:620px; text-wrap:pretty; }
-.head { display:grid; grid-template-columns:1fr 480px; gap:80px; align-items:end; margin-bottom:90px; }
-.screen { display:block; width:100%; border-radius:26px; box-shadow:0 50px 90px -30px rgba(217,47,76,.28), 0 0 0 1px rgba(217,47,76,.1); }
-.phone { display:block; border-radius:52px; border:10px solid var(--ink); box-shadow:0 50px 80px -30px rgba(120,20,45,.4); }
-/* the bitten edge: the next section's colour takes its bites out of this one */
-.edge { position:absolute; left:0; right:0; bottom:-58px; height:116px; z-index:5; display:flex; }
-.edge i { flex:0 0 116.67px; height:116px; border-radius:50%; background:var(--next); }
-.edge i:nth-child(3n+2) { scale:1.16; }
-.on-coral { color:#fff; }
+body { width:1400px; font:400 26px/1.5 "Noto Sans Georgian",sans-serif; color:var(--ink); background:var(--blush); }
+section { position:relative; width:1400px; overflow:hidden; background:var(--bg); padding:140px 80px 260px; }
+h1, h2, .fit, .say { font-family:"Unbounded","Noto Sans Georgian",sans-serif; font-weight:700; letter-spacing:-.03em; }
+h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
+.thin { font-weight:400; }
+.ge { font-family:"Noto Sans Georgian",sans-serif; }
+.fit { display:block; width:max-content; white-space:nowrap; line-height:1; }
+.say { font-weight:400; font-size:76px; line-height:1.16; letter-spacing:-.04em; }
+.lead { font-size:38px; line-height:1.35; font-weight:500; letter-spacing:-.01em; }
+.right { text-align:right; }
+.screen { display:block; border-radius:28px; box-shadow:0 50px 90px -30px rgba(120,20,45,.35); }
+.phone { display:block; border-radius:50px; border:10px solid var(--ink); box-shadow:0 50px 80px -30px rgba(120,20,45,.4); }
+.edge { position:absolute; left:0; bottom:0; width:1400px; height:70px; z-index:5; display:block; }
+.white { color:#fff; }
+.abs { position:absolute; }
 
-#cover { height:1200px; --bg:linear-gradient(#fdf7f8,#fbe3e9); }
-#cover h1 { position:absolute; left:100px; top:90px; font-size:200px; font-weight:900; line-height:1.04; letter-spacing:-.045em; color:var(--coral); white-space:nowrap; }
-#cover h1 span { display:block; width:max-content; }
-#cover .meal { position:absolute; top:748px; width:150px; height:150px; object-fit:contain; }
-#cover .hero { position:absolute; width:440px; }
-#cover p { position:absolute; left:100px; bottom:120px; font-size:30px; line-height:1.4; max-width:640px; }
+#cover { --bg:var(--blush); height:1500px; padding-top:110px; }
+#cover .fit { color:var(--coral); }
+#cover .fit + .fit { margin-top:-10px; }
+#cover .lead { position:absolute; left:80px; bottom:170px; width:560px; }
+#cover .hero { position:absolute; width:560px; left:830px; top:850px; }
+#cover .meal { position:absolute; width:230px; height:230px; object-fit:contain; left:640px; top:985px; }
+
 #why { --bg:var(--coral); }
-#why p { max-width:1130px; font-size:68px; line-height:1.18; font-weight:700; letter-spacing:-.02em; text-wrap:pretty; }
-#why p+p { margin-top:56px; }
+#why .fit { margin-top:200px; }
+#why .lead { margin-top:20px; }
+#why dl { margin-top:200px; display:flex; justify-content:space-between; } #why dt { font-weight:700; } #why dd { margin:0; }
 
-#flow { --bg:var(--pink); }
-.trio { display:grid; grid-template-columns:repeat(3,1fr); gap:56px; }
-.trio .phone { width:100%; }
-.trio figcaption { margin-top:34px; font-size:24px; line-height:1.45; }
-.trio b { display:block; font-size:34px; line-height:1.2; margin-bottom:8px; letter-spacing:-.01em; }
+#stops { --bg:var(--ink); }
+#stops .row { position:relative; height:1080px; margin-top:140px; }
+#stops figure { position:absolute; width:292px; } #stops .phone { width:292px; border-color:#171413; }
+#stops figcaption { font-size:38px; font-weight:500; margin-top:28px; }
+
+#plate { --bg:var(--blush); }
+#plate .fit { color:var(--coral); }
+#plate .screen { position:relative; width:1400px; margin:-64px 0 0 -80px; border-radius:0; }
+#plate .lead { width:820px; margin:140px 0 0 auto; }
+
+#places { --bg:var(--yolk); padding-bottom:420px; }
+#places .fly { position:absolute; width:520px; left:1000px; top:200px; rotate:-10deg; }
+#places .screen { width:1240px; margin:190px 0 0 -80px; border-radius:0 28px 28px 0; }
+#places .phone { position:absolute; width:330px; right:80px; top:1190px; }
+#places .lead { width:760px; margin-top:140px; }
+
+#table { --bg:var(--pink); }
+#table .fit { color:#fff; margin-top:-60px; }
+#table .row { position:relative; display:flex; justify-content:space-between; margin-top:-330px; }
+#table figure { width:370px; } #table .phone { width:370px; } #table figure:nth-child(2) { margin-top:140px; }
+#table figcaption { font-size:38px; font-weight:500; margin-top:28px; }
+#table .lead { width:820px; margin-top:130px; }
 
 #personas { --bg:var(--yolk); }
-#personas .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:70px 30px; }
-#personas figure { text-align:center; }
-#personas img { height:330px; width:100%; object-fit:contain; object-position:bottom; }
-#personas b { display:block; margin-top:22px; font-size:25px; line-height:1.2; letter-spacing:-.01em; }
-#personas span { display:block; font-size:19px; margin-top:4px; }
+#personas .top { display:flex; align-items:flex-end; justify-content:space-between; }
+#personas .grid { display:flex; flex-wrap:wrap; justify-content:space-between; row-gap:80px; margin-top:120px; }
+#personas figure { width:380px; } #personas img { width:380px; height:540px; object-fit:contain; object-position:bottom; display:block; }
+#personas figcaption { font-weight:500; text-align:center; margin-top:20px; }
 
-#quiz { --bg:var(--blush); }
-#quiz .row { display:grid; grid-template-columns:1fr 340px 340px; gap:44px; align-items:start; }
-#quiz .phone { width:340px; }
-#quiz .phone+.phone { margin-top:110px; }
+#quiz { --bg:var(--blush); height:2400px; }
+#quiz .seven { position:absolute; left:30px; top:40px; font-size:1330px; line-height:1; font-family:"Unbounded"; font-weight:700; letter-spacing:0; color:var(--yolk); }
+#quiz .phone { position:absolute; width:400px; }
+#quiz h2 { position:absolute; left:80px; top:1590px; }
+#quiz .lead { position:absolute; left:80px; top:1910px; width:760px; }
+
+#dishes { --bg:var(--coral); }
+#dishes .num { position:relative; height:1180px; } #dishes .num img { position:absolute; width:136px; height:136px; object-fit:contain; margin:-68px 0 0 -68px; }
+#dishes .fit { margin-top:110px; } #dishes .lead { margin-top:50px; }
+
+#critic { --bg:var(--pink); }
+#critic .fit { color:var(--coral); } #critic .two { margin-top:0; }
+#critic .screen { width:1240px; margin:140px 0 0; } #critic .lead { width:700px; margin:120px 0 0 540px; }
+
+#calls { --bg:var(--ink); }
+#calls h2 { font-size:76px; }
+#calls article { margin-top:130px; } #calls .cut { position:relative; width:max-content; }
+#calls h3 { font:700 92px/1.2 "Unbounded"; letter-spacing:-.02em; white-space:nowrap; } #calls .cut svg { position:absolute; left:-20px; top:0; width:calc(100% + 40px); height:100%; overflow:visible; }
+#calls article p { margin-top:24px; font-size:30px; }
 
 #type { --bg:var(--coral); }
-#type .spec { font-weight:900; font-size:255px; line-height:1.06; letter-spacing:-.045em; white-space:nowrap; margin-left:-12px; }
-#type .cols { display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; margin-top:70px; }
-#type .cols div { font-size:42px; line-height:1.35; }
-#type .foot { display:grid; grid-template-columns:1fr 1fr; gap:80px; margin-top:80px; }
+#type .fit { font-family:"Noto Sans Georgian"; line-height:1.2; }
+#type .w { display:flex; justify-content:space-between; align-items:baseline; margin-top:150px; font-size:92px; letter-spacing:-.03em; line-height:1.2; } #type .w small { display:block; font-size:26px; font-weight:400; letter-spacing:0; }
+#type .lead { margin-top:150px; width:820px; }
 
-#langs { --bg:var(--pink); }
-#langs .pair { display:grid; grid-template-columns:repeat(4,1fr); gap:34px; }
-#langs .phone { width:100%; border-width:8px; border-radius:42px; }
-#langs .phone:nth-child(even) { margin-top:90px; }
+#langs { background:linear-gradient(90deg,#ffc93c 50%,#fdf7f8 50%); }
+#langs .two { display:flex; gap:160px; } #langs .two > div { width:540px; }
+#langs .hd { font-size:86px; font-weight:700; line-height:1.25; letter-spacing:-.03em; white-space:nowrap; }
+#langs .phone { width:460px; margin:110px auto 0; }
 
-#parts { --bg:var(--blush); }
-#parts .logos { display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:90px; }
-#parts .logos img { width:430px; justify-self:center; }
-#parts .sw { display:grid; grid-template-columns:3fr 2fr 2fr 1.4fr 1fr; height:330px; border-radius:32px; overflow:hidden; }
-#parts .sw div { padding:26px; display:flex; flex-direction:column; justify-content:flex-end; font-size:21px; line-height:1.35; }
-#parts .sw b { font-size:25px; }
+#logo { --bg:var(--pink); }
+#logo .fit { color:var(--coral); }
+#logo .bite { position:relative; height:330px; margin:110px -80px 0; } #logo .bite svg { position:absolute; width:300px; top:0; overflow:visible; } #logo .bite img { position:absolute; width:170px; top:125px; }
+#logo .logos { display:flex; justify-content:space-between; margin-top:170px; } #logo .logos img { width:540px; }
+#logo .lead { width:760px; margin-top:150px; }
 
-#end { --bg:var(--coral); text-align:center; }
-#end img { width:360px; filter:brightness(0) invert(1); }
-#end h2 { font-size:120px; margin:0 auto 40px; }
-#end p { margin:0 auto; max-width:760px; font-size:27px; }
+#system { --bg:var(--blush); }
+#system .rings { position:relative; height:1240px; margin-top:110px; } #system .rings div { position:absolute; border-radius:50%; text-align:center; font-weight:500; font-size:30px; padding-top:34px; }
+#system .ui { display:flex; justify-content:space-between; margin-top:130px; } #system .ui > div { width:380px; height:180px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; }
+.btn { white-space:nowrap; border-radius:999px; padding:30px 56px; font-size:38px; font-weight:700; line-height:1.2; background:var(--coral); color:#fff; }
+.chip { white-space:nowrap; border-radius:999px; padding:22px 42px; font-size:34px; font-weight:500; line-height:1.2; border:3px solid #d92f4c; color:#d92f4c; }
+.sws { position:relative; white-space:nowrap; font-size:44px; font-weight:700; color:#d92f4c; } .sws i { position:absolute; left:64px; bottom:-14px; width:14px; height:14px; border-radius:50%; background:#d92f4c; }
+
+#end { --bg:var(--coral); padding-bottom:140px; } #end .fit { font-family:"Noto Sans Georgian"; line-height:1.25; }
+#end .lead { margin-top:60px; } #end .note { margin-top:160px; }
 </style></head><body>
 
-<section id="cover">
-  <h1><span lang="ka">რა ვჭამოთ?</span><span>What to eat?</span></h1>
-  <p>A website that picks your next meal in Tbilisi, then shows you where to get it. In Georgian and English.</p>
-  <div id="chew"></div>
-  <div class="edge" style="--next:var(--coral)"></div>
+<section id="cover" data-n="01">
+  <h1><span class="fit">What</span><span class="fit">to eat?</span></h1>
+  <p class="lead">Press a button. Tbilisi feeds you one dish.</p>
+  <img class="meal" src="../../public/cutouts/v2/khachapuri.webp"><div id="chew"></div>
 </section>
 
-<section id="why" class="pad on-coral">
-  <p>“რა ვჭამოთ?” is Georgian for “what should we eat?”. The more people at the table, the longer the answer takes.</p>
-  <p>So the site doesn’t hand you another list to scroll. It gives you one dish.</p>
-  <div class="edge" style="--next:var(--blush)"></div>
+<section id="why" data-n="03" class="white">
+  <p class="say">The more people at the table, the longer it takes to choose dinner.</p>
+  <span class="fit">2,499</span>
+  <p class="lead">places to eat in Tbilisi. This site gives you one answer.</p>
+  <dl><div><dt>Product</dt><dd>Website in two languages</dd></div><div><dt>Work</dt><dd>Idea, design, code</dd></div><div><dt>By</dt><dd>Sandro Germanishvili, 2026</dd></div></dl>
+  <svg class="edge" data-c="#35302f"></svg>
 </section>
 
-<section id="plate" class="pad" style="--bg:var(--blush)">
-  <div class="head"><h2>One plate, one button</h2><p>Twelve dishes wait around an empty plate. Filters narrow the 63 dishes behind them, the button in the middle stirs, and one lands.</p></div>
-  <img class="screen" src="shots/en-d-hero.webp">
-  <img class="screen" style="margin-top:56px" src="shots/en-d-landed.webp">
-  <div class="edge" style="--next:var(--pink)"></div>
-</section>
-
-<section id="flow" class="pad">
-  <div class="head"><h2>Hungry to on your way in three taps</h2><p>On a phone the plate stays on top, with the filters and buttons right under it, where your thumb already is.</p></div>
-  <div class="trio">
-    <figure><img class="phone" src="shots/en-m-hero.webp"><figcaption><b>Spin</b>Set a mood or a diet, or don’t.</figcaption></figure>
-    <figure><img class="phone" src="shots/en-m-landed.webp"><figcaption><b>Get one dish</b>Not feeling it? Ask for another.</figcaption></figure>
-    <figure><img class="phone" src="shots/en-m-places.webp"><figcaption><b>Go or order</b>A row opens directions. No extra page.</figcaption></figure>
-  </div>
-  <div class="edge" style="--next:var(--blush)"></div>
-</section>
-
-<section id="places" class="pad" style="--bg:var(--blush)">
-  <div class="head"><h2>The dish comes with you</h2><p>As you move down, the food leaves the first plate and lands on the next one. Its name is written along the rim, and the nearest places sit beside it.</p></div>
-  <img class="screen" src="shots/en-d-places.webp">
-  <div class="edge" style="--next:var(--yolk)"></div>
-</section>
-
-<section id="personas" class="pad">
-  <div class="head"><h2>Twelve ways to be hungry</h2><p>Classical statues with very Georgian appetites. The quiz tells you which one you are, and your persona nudges what the plate picks.</p></div>
-  <div class="grid"></div>
-  <div class="edge" style="--next:var(--blush)"></div>
-</section>
-
-<section id="quiz" class="pad">
+<section id="stops" data-n="04" class="white">
+  <h2>One page,</h2><h2 class="thin right">four stops</h2>
   <div class="row">
-    <div><h2 style="font-size:76px">Seven questions, no right answers</h2><p style="margin-top:44px">There’s ajika on the table. You? The questions are small scenes from a Georgian table, so answering feels like gossip, not a form.</p><p style="margin-top:28px">The result is a card with your statue on it, a few dishes to start with, and the filters it has set for you.</p></div>
-    <img class="phone" src="shots/en-m-quiz.webp"><img class="phone" src="shots/en-m-result.webp">
+    <figure style="left:0;top:0"><img class="phone" src="shots/en-m-hero.webp"><figcaption>Pick</figcaption></figure>
+    <figure style="left:316px;top:100px"><img class="phone" src="shots/en-m-places.webp"><figcaption>Places</figcaption></figure>
+    <figure style="left:632px;top:200px"><img class="phone" src="shots/en-m-persona.webp"><figcaption>Quiz</figcaption></figure>
+    <figure style="left:948px;top:300px"><img class="phone" src="shots/en-m-notebook.webp"><figcaption>Critic</figcaption></figure>
   </div>
-  <img class="screen" style="margin-top:110px" src="shots/en-d-persona.webp">
-  <div class="edge" style="--next:var(--pink)"></div>
+  <svg class="edge" data-c="#fdf7f8"></svg>
 </section>
 
-<section id="critic" class="pad" style="--bg:var(--pink)">
-  <div class="head"><h2>A notebook for critics</h2><p>People who care about bad khinkali can sign up to review. The notebook opens, and scrolling scatters its stickers around three plain steps.</p></div>
+<section id="plate" data-n="05">
+  <span class="fit">Spin</span>
+  <img class="screen" src="shots/en-d-landed.webp">
+  <p class="lead">Twelve dishes wait around an empty plate. You press, it stirs, one lands.</p>
+</section>
+
+<section id="places" data-n="07">
+  <h2>Go there,</h2><h2 class="thin">or order in</h2>
+  <img class="fly" src="../../public/cutouts/v2/khinkali.webp">
+  <img class="screen" src="shots/en-d-places.webp"><img class="phone" src="shots/en-m-order.webp">
+  <p class="lead">The dish lands on the next plate, with the nearest places beside it.</p>
+  <svg class="edge" data-c="#f9d3dc"></svg>
+</section>
+
+<section id="table" data-n="09">
+  <h2>One table,</h2><h2 class="thin right">one no each</h2>
+  <span class="fit">no</span>
+  <div class="row">
+    <figure><img class="phone" src="shots/en-m-table.webp"><figcaption>Sit down</figcaption></figure>
+    <figure><img class="phone" src="shots/en-m-agree.webp"><figcaption>Agree, or don’t</figcaption></figure>
+    <figure><img class="phone" src="shots/en-m-pays.webp"><figcaption>See who pays</figcaption></figure>
+  </div>
+  <p class="lead">Up to five people share one plate, and each can turn down one dish.</p>
+  <svg class="edge" data-c="#ffc93c"></svg>
+</section>
+
+<section id="personas" data-n="10">
+  <h2>Twelve ways</h2><h2 class="thin right">to be hungry</h2>
+  <div class="grid"></div>
+</section>
+
+<section id="quiz" data-n="12">
+  <div class="seven">7</div>
+  <img class="phone" style="left:500px;top:640px" src="shots/en-m-quiz.webp"><img class="phone" style="left:930px;top:300px" src="shots/en-m-result.webp">
+  <h2>questions,<br><span class="thin">no right answers</span></h2>
+  <p class="lead">“There’s ajika on the table. You?” Answer seven, and meet the statue you turned out to be.</p>
+  <svg class="edge" data-c="#ff3d5e"></svg>
+</section>
+
+<section id="dishes" data-n="13" class="white">
+  <div class="num"></div>
+  <span class="fit">real dishes</span>
+  <p class="lead">Every one is a photo, cut out. 25 of them are Georgian.</p>
+  <svg class="edge" data-c="#f9d3dc"></svg>
+</section>
+
+<section id="critic" data-n="15">
+  <span class="fit">Critics</span><span class="fit thin two">wanted</span>
   <img class="screen" src="shots/en-d-notebook.webp">
-  <img class="screen" style="margin-top:56px" src="shots/en-d-scene.webp">
-  <div class="edge" style="--next:var(--coral)"></div>
+  <p class="lead">For people who take bad khinkali personally.</p>
+  <img class="screen" src="shots/en-d-scene.webp">
+  <svg class="edge" data-c="#35302f"></svg>
 </section>
 
-<section id="type" class="pad on-coral">
-  <div class="spec" lang="ka">ხინკალი</div><div class="spec">Khinkali</div>
-  <div class="cols"><div style="font-weight:300">მსუბუქი<br>Light</div><div style="font-weight:500">სწრაფი<br>Quick</div><div style="font-weight:700">ცხარე<br>Spicy</div><div style="font-weight:900">მშიერი<br>Starving</div></div>
-  <div class="foot"><h2 style="font-size:64px">One typeface, two alphabets</h2><p>Noto Sans Georgian draws both scripts, so the English version keeps the weight, the rhythm and the round corners of the Georgian one.</p></div>
-  <div class="edge" style="--next:var(--pink)"></div>
+<section id="calls" data-n="16" class="white">
+  <h2 class="thin">What I said no to</h2>
+  <article><div class="cut"><h3>A list of results</h3></div><p>One dish. “Another” is a tap away.</p></article>
+  <article><div class="cut"><h3>Paid picks</h3></div><p>The random pick is never sponsored.</p></article>
+  <article><div class="cut"><h3>A wall of buttons</h3></div><p>One shape, one job.</p></article>
+  <article><div class="cut"><h3>English later</h3></div><p>No English sentence, no release: the tests fail.</p></article>
+  <svg class="edge" data-c="#ff3d5e"></svg>
 </section>
 
-<section id="langs" class="pad">
-  <div class="head"><h2>Same page, either language</h2><p>Every dish, persona and question was rewritten in English. The switch in the header takes you to the same spot on the other side.</p></div>
-  <div class="pair">
-    <img class="phone" src="shots/ka-m-landed.webp"><img class="phone" src="shots/en-m-landed.webp"><img class="phone" src="shots/ka-m-notebook.webp"><img class="phone" src="shots/en-m-notebook.webp">
+<section id="type" data-n="17" class="white">
+  <span class="fit" lang="ka">ხინკალი</span><span class="fit">Khinkali</span>
+  <div class="w"><div style="font-weight:400">Peckish<small>Regular</small></div><div style="font-weight:500">Hungry<small>Medium</small></div><div style="font-weight:700">Starving<small>Bold</small></div></div>
+  <p class="lead">The site speaks in one typeface, Noto Sans Georgian, so both alphabets share one voice.</p>
+  <svg class="edge" data-c="#fdf7f8"></svg>
+</section>
+
+<section id="langs" data-n="18">
+  <div class="two">
+    <div><div class="hd" lang="ka">ქართულად</div><img class="phone" src="shots/ka-m-landed.webp"></div>
+    <div><div class="hd">English</div><img class="phone" src="shots/en-m-landed.webp"></div>
   </div>
-  <div class="edge" style="--next:var(--blush)"></div>
+  <svg class="edge" data-c="#f9d3dc"></svg>
 </section>
 
-<section id="parts" class="pad">
-  <div class="head"><h2>The logo is always eating</h2><p>He wears a crown and he’s never full. Between sections he follows your scroll and eats a row of dishes, which leaves the bitten edges you’ve been passing.</p></div>
+<section id="logo" data-n="19">
+  <span class="fit">Always</span><span class="fit thin">eating</span>
+  <div class="bite"></div>
   <div class="logos"><img src="../../public/logo.svg"><img src="../../public/logo-en.svg"></div>
-  <div class="sw"><div style="background:var(--coral);color:#fff"><b>Coral</b>#FF3D5E</div><div style="background:var(--pink)"><b>Rose</b>#F9D3DC</div><div style="background:#fbeef0"><b>Blush</b>#FBEEF0</div><div style="background:var(--yolk)"><b>Yolk</b>#FFC93C</div><div style="background:var(--ink);color:#fff"><b>Ink</b>#35302F</div></div>
-  <div class="edge" style="--next:var(--coral)"></div>
+  <p class="lead">He wears a crown and he’s never full. The bitten edges between sections are his.</p>
+  <svg class="edge" data-c="#fdf7f8"></svg>
 </section>
 
-<section id="end" class="pad on-coral">
-  <h2><span lang="ka">გემრიელად!</span></h2>
-  <p>Enjoy your meal. Design and development by Sandro Germanishvili, Tbilisi, 2026.</p>
-  <p style="margin-top:28px;font-size:21px">Built with Next.js, React and GSAP. Dish photos from Wikimedia Commons, place data from Overture Maps.</p>
+<section id="system" data-n="20">
+  <h2>Five colours,</h2><h2 class="thin right">three shapes</h2>
+  <div class="rings">
+    <div style="left:0;top:0;width:1240px;height:1240px;background:#ff3d5e;color:#fff">Coral<br>#FF3D5E</div>
+    <div style="left:130px;top:240px;width:980px;height:980px;background:#f9d3dc">Rose<br>#F9D3DC</div>
+    <div style="left:250px;top:460px;width:740px;height:740px;background:#fbeef0">Blush<br>#FBEEF0</div>
+    <div style="left:360px;top:660px;width:520px;height:520px;background:#ffc93c">Yolk<br>#FFC93C</div>
+    <div style="left:470px;top:850px;width:300px;height:300px;background:#35302f;color:#fff;padding-top:105px">Ink<br>#35302F</div>
+  </div>
+  <div class="ui"><div><span class="btn">Where to eat?</span><p>A pill acts</p></div><div><span class="chip">Spicy</span><p>A small pill filters</p></div><div><span class="sws">Go there<i></i></span><p>A dot switches</p></div></div>
+  <svg class="edge" data-c="#ff3d5e"></svg>
+</section>
+
+<section id="end" data-n="21" class="white">
+  <span class="fit" lang="ka">გემრიელად!</span>
+  <p class="lead">Enjoy your meal at wti-three.vercel.app/en</p>
+  <p class="note">Design and code by Sandro Germanishvili, Tbilisi, 2026.<br>Dish photos from Wikimedia Commons, place data from Overture Maps.</p>
 </section>
 
 <script type="module">
 const P = [["tamada","The Table Saver","სუფრის გადამრჩენი"],["khinkali","The Knot Collector","კუჭების კოლექციონერი"],["bakery","The Fresh-Bake Fan","ცხელ-ცხელის მოყვარული"],["grandma","Raised by Grandma","ბებიას გაზრდილი"],["green","The Eggplant Loyalist","ბადრიჯნის ერთგული"],["spice","The Chili Fury","წიწაკის რისხვა"],["mtsvadi","The Mtsvadi Maestro","მწვადის მაესტრო"],["shawarma","The Shawarma Rebel","შაურმის ხულიგანი"],["sushi","The Sushi Regular","სუშის კაცი"],["lunch","Hungry on the Clock","საქმიანი მშიერი"],["brunch","The Sleepy Gourmet","ძილისგუდა გურმანი"],["world","The Flavor Seeker","გემოს მაძიებელი"]];
-document.querySelector("#personas .grid").innerHTML = P.map(([id,en,ka]) => `<figure><img src="../../public/illustrations/personas-cut/${id}.webp"><b>${en}</b><span lang="ka">${ka}</span></figure>`).join("");
-document.querySelectorAll(".edge").forEach((e) => e.innerHTML = "<i></i>".repeat(12));
-// the cover: both names fill the same width, and the hero eats his way along a row of dishes
-await document.fonts.ready;
-document.querySelectorAll("#cover h1 span").forEach((s) => { s.style.fontSize = `${200 * 1200 / s.offsetWidth}px`; });
-document.querySelector("#chew").innerHTML = ["khinkali","khachapuri","mtsvadi","tolma"].map((s,i)=>`<img class="meal" style="left:${100+i*185}px" src="../../public/stickers/${s}.webp">`).join("") + `<svg class="hero" style="left:860px;top:530px;transform:scaleX(-1) rotate(-6deg)" viewBox="-100 -140 200 240"><g transform="rotate(30)"><path d="M-86 0A86 86 0 0 0 86 0Z" fill="#F2A91E"/></g><g transform="rotate(-26)"><path d="M-86 1A86 86 0 0 1 86 1Z" fill="#FFC93C"/><path d="M-39-68V-97L-19-82 0-114 20-82 39-97V-68Z" fill="#F1435E" stroke="#F1435E" stroke-width="6" stroke-linejoin="round"/><circle cx="12" cy="-42" r="12" fill="#163C3A"/><circle cx="16" cy="-46" r="3.6" fill="#fff"/></g></svg>`;
+const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
+await Promise.all([400, 500, 700].flatMap((w) => ["Unbounded", "Noto Sans Georgian"].map((f) => document.fonts.load(`${w} 40px "${f}"`, "Aა"))));
+if (!document.fonts.check('700 40px "Unbounded"')) throw new Error("the typefaces did not load");
+// .fit words grow until they touch both margins of the page
+for (const e of all(".fit")) { e.style.fontSize = "100px"; e.style.fontSize = `${100 * 1240 / e.offsetWidth}px`; }
+$("#personas .grid").innerHTML = P.map(([id, en]) => `<figure><img src="../../public/illustrations/personas-cut/${id}.webp"><figcaption>${en}</figcaption></figure>`).join("");
+// the bitten edge between two pictures
+all(".edge").forEach((e) => { e.setAttribute("viewBox", "0 0 1400 70"); e.innerHTML = `<path fill="${e.dataset.c}" d="M0 70V62${Array.from({ length: 10 }, (_, i) => `A70 ${i % 3 === 1 ? 60 : 44} 0 0 1 ${(i + 1) * 140} 62`).join("")}V70Z"/>`; });
+// the 63 dishes draw their own number: 33 along the 6, 30 along the 3 (window.DISHES comes from render.mjs)
+const line = (d, n, from) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); const L = p.getTotalLength();
+  return (window.DISHES ?? []).slice(from, from + n).map((src, i) => { const { x, y } = p.getPointAtLength(L * i / (n - 1)); return `<img style="left:${x}px;top:${y}px" src="../../public${src}">`; }).join(""); };
+$("#dishes .num").innerHTML = line("M480 130C390 40 230 40 140 200C60 340 50 560 60 780C70 980 170 1110 310 1110C460 1110 560 990 560 830C560 670 460 570 320 570C220 570 140 620 100 700", 33, 0) + line("M720 170C780 80 860 50 950 50C1090 50 1180 150 1180 290C1180 440 1080 540 920 550C1090 550 1200 660 1200 820C1200 990 1090 1110 930 1110C820 1110 740 1060 690 970", 30, 33);
+// a pen stroke through every rejected idea
+all("#calls .cut").forEach((c, i) => { const w = c.offsetWidth + 40; c.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${w} 110"><path d="M8 ${[66, 56, 64, 58][i]}C${w * .3} ${[54, 70, 50, 68][i]} ${w * .7} ${[68, 50, 70, 52][i]} ${w - 8} ${[54, 64, 56, 62][i]}" fill="none" stroke="#ff3d5e" stroke-width="11" stroke-linecap="round"/></svg>`); });
+// the logo's hero, mouth open by `a` degrees
+const hero = (a, attrs) => `<svg ${attrs} viewBox="-100 -140 200 240"><g transform="rotate(${a})"><path d="M-86 0A86 86 0 0 0 86 0Z" fill="#F2A91E"/></g><g transform="rotate(${-a * .87})"><path d="M-86 1A86 86 0 0 1 86 1Z" fill="#FFC93C"/><path d="M-39-68V-97L-19-82 0-114 20-82 39-97V-68Z" fill="#F1435E" stroke="#F1435E" stroke-width="6" stroke-linejoin="round"/><circle cx="12" cy="-42" r="12" fill="#163C3A"/><circle cx="16" cy="-46" r="3.6" fill="#fff"/></g></svg>`;
+$("#logo .bite").innerHTML = [["khachapuri", 6], ["tolma", 22], ["", 34]].map(([s, a], i) => hero(a, `style="left:${60 + i * 490}px"`) + (s ? `<img style="left:${375 + i * 480}px" src="../../public/cutouts/v2/${s}.webp">` : "")).join("");
+$("#chew").innerHTML = hero(28, `class="hero" style="transform:scaleX(-1)"`);
 </script></body></html>

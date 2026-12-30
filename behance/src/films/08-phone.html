@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The phone film</title>
+<!--
+  File:        behance/src/films/08-phone.html
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-30
+  Version:     v1.1 — headlines in Unbounded Bold, like the pictures. v1.0
+  Description: The real site on a phone: starving, spin, khinkali, three places nearby.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Unbounded:wght@400;500;700&display=block">
+<link rel="stylesheet" href="film.css">
+<style>
+body { background:var(--pink); }
+.phone { left:1180px; top:53px; }
+.say { position:absolute; left:110px; top:0; bottom:0; width:980px; display:flex; align-items:center; font-size:136px; line-height:1.06; color:var(--coral); }
+</style></head><body>
+<div class="say">Starving?</div><div class="say">Press<br>the button.</div><div class="say">Khinkali<br>it is.</div><div class="say">Three places, right here.</div>
+<div class="phone"><div><iframe></iframe></div></div><div class="finger"></div>
+<script type="module">
+import { inSite, site, openSite, wait, tap, part, out, film } from "./film.js";
+const VAKE = { label: "ვაკე", center: { lat: 41.7095, lng: 44.756 }, wolt: "vake" };
+const chip = (word) => [...site().document.querySelectorAll("#hf12-filters button")].find((b) => b.textContent === word);
+tap(1.4, () => chip("Starving"));
+tap(3.6, () => { site().__clock.seed(1); return inSite(".hf12__hub14"); });
+tap(7.5, () => inSite(".hf12__below .btn9"));
+const says = [...document.querySelectorAll(".say")], AT = [0, 2.3, 5.3, 8.4, 99];
+film({ seconds: 12, async boot() { await openSite("/en", { store: { place: VAKE, radius: 2 } }); await wait(5000); }, draw(t) {
+  says.forEach((s, i) => { const a = i ? out(part(t, AT[i], AT[i] + 0.6)) : 1, b = part(t, AT[i + 1] - 0.25, AT[i + 1]); s.style.opacity = Math.min(a, 1 - b); s.style.transform = `translateY(${(1 - a) * 90 - b * 50}px)`; });
+}, cues: [[6.5, () => { if (inSite(".hf12__dishname")?.textContent !== "Khinkali") throw new Error(`landed ${inSite(".hf12__dishname")?.textContent}`); }]] });
+</script></body></html>

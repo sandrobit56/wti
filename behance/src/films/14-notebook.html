@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The notebook film</title>
+<!--
+  File:        behance/src/films/14-notebook.html
+  Application: რა ვჭამოთ? (WTI)
+  Author:      Sandro Germanishvili
+  Date:        2026-12-30
+  Version:     v1.0
+  Description: The real critic section: the notebook opens and scrolling scatters its stickers.
+-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Unbounded:wght@400;500;700&display=block">
+<link rel="stylesheet" href="film.css">
+<style>iframe { width:1600px; height:900px; transform:scale(1.2); transform-origin:0 0; }</style></head><body>
+<iframe></iframe><div class="finger"></div>
+<script type="module">
+import { inSite, site, openSite, wait, tap, part, film } from "./film.js";
+tap(1.6, () => inSite(".nb14__open"));
+let from = null;
+film({ seconds: 10.5, async boot() {
+  await openSite("/en"); await wait(3500);
+  site().scrollTo(0, inSite("#join").getBoundingClientRect().top + site().scrollY); await wait(5000);
+}, draw(t) {
+  if (t < 2.4) return;
+  const e = inSite("#nb12-scene"), top = e.getBoundingClientRect().top + site().scrollY;
+  from ??= site().scrollY;
+  const p = part(t, 2.4, 9.2), k = p * p * (3 - 2 * p);
+  site().scrollTo(0, from + (top + e.offsetHeight - site().innerHeight - from) * k);
+} });
+</script></body></html>
