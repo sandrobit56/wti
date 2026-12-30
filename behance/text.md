@@ -8,4 +8,6 @@
 
 **Credits (აუცილებელია, CC BY / BY-SA ფოტოების გამო):** Dish photos: Wikimedia Commons, authors and licences at https://wti-three.vercel.app/privacy. Place data: Overture Maps.
 
-> შენიშვნა: ავტორების სია ამ მისამართზე გამოჩნდება მხოლოდ მას შემდეგ, რაც `v14-polish` main-ში გადავა. Behance-ზე მანამდე ნუ გამოაქვეყნებ.
+**Link:** https://wti-three.vercel.app/en
+
+> ატვირთვა: `images/01`–`12` ნომრების მიხედვით, სურათებს შორის დაშორება 0. `00-project-cover.jpg` პროექტის ყდაა.
