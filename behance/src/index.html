@@ -5,7 +5,7 @@
   Application: რა ვჭამოთ? (WTI)
   Author:      Sandro Germanishvili
   Date:        2026-12-30
-  Version:     v3.0 — two typefaces, three weights, one big word and one sentence per picture. v2.1 — one grid. v2.0 — films. v1.0
+  Version:     v3.1 — invitation to the live site; no logo picture, three rejected ideas. v3.0 — two typefaces, three weights, one big word and one sentence per picture. v2.1 — one grid. v2.0 — films. v1.0
   Description: The Behance case study. Every <section> becomes one picture (behance/render.mjs), numbered by
                data-n. The missing numbers are the films (behance/src/films).
                Type: Unbounded speaks (headlines), Noto Sans Georgian explains (text, and everything Georgian).
@@ -54,7 +54,7 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 #plate .lead { width:820px; margin:140px 0 0 auto; }
 
 #places { --bg:var(--yolk); padding-bottom:420px; }
-#places .fly { position:absolute; width:520px; left:1000px; top:200px; rotate:-10deg; }
+#places .fly { position:absolute; width:500px; left:850px; top:120px; rotate:-8deg; }
 #places .screen { width:1240px; margin:190px 0 0 -80px; border-radius:0 28px 28px 0; }
 #places .phone { position:absolute; width:330px; right:80px; top:1190px; }
 #places .lead { width:760px; margin-top:140px; }
@@ -102,11 +102,6 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 #langs .hd { font-size:86px; font-weight:700; line-height:1.25; letter-spacing:-.03em; white-space:nowrap; }
 #langs .phone { width:460px; margin:110px auto 0; }
 
-#logo { --bg:var(--pink); }
-#logo .fit { color:var(--coral); }
-#logo .bite { position:relative; height:330px; margin:110px -80px 0; } #logo .bite svg { position:absolute; width:300px; top:0; overflow:visible; } #logo .bite img { position:absolute; width:170px; top:125px; }
-#logo .logos { display:flex; justify-content:space-between; margin-top:170px; } #logo .logos img { width:540px; }
-#logo .lead { width:760px; margin-top:150px; }
 
 #system { --bg:var(--blush); }
 #system .rings { position:relative; height:1240px; margin-top:110px; } #system .rings div { position:absolute; border-radius:50%; text-align:center; font-weight:500; font-size:30px; padding-top:34px; }
@@ -116,13 +111,15 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 .sws { position:relative; white-space:nowrap; font-size:44px; font-weight:700; color:#d92f4c; } .sws i { position:absolute; left:64px; bottom:-14px; width:14px; height:14px; border-radius:50%; background:#d92f4c; }
 
 #end { --bg:var(--coral); padding-bottom:140px; } #end .fit { font-family:"Noto Sans Georgian"; line-height:1.25; }
-#end .lead { margin-top:60px; } #end .note { margin-top:160px; }
+#end .say { margin-top:110px; }
+.live { display:inline-block; border-radius:999px; padding:44px 76px; background:#fff; color:var(--coral); font:700 58px/1.2 "Unbounded"; letter-spacing:-.03em; }
+#end .live { margin-top:90px; } #end .lead { width:900px; margin-top:80px; } #end .note { margin-top:160px; }
 </style></head><body>
 
 <section id="cover" data-n="01">
   <h1><span class="fit">What</span><span class="fit">to eat?</span></h1>
   <p class="lead">Press a button. Tbilisi feeds you one dish.</p>
-  <img class="meal" src="../../public/cutouts/v2/khachapuri.webp"><div id="chew"></div>
+  <img class="meal" src="../../public/cutouts/v3/khachapuri.webp"><div id="chew"></div>
 </section>
 
 <section id="why" data-n="03" class="white">
@@ -152,7 +149,7 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 
 <section id="places" data-n="07">
   <h2>Go there,</h2><h2 class="thin">or order in</h2>
-  <img class="fly" src="../../public/cutouts/v2/khinkali.webp">
+  <img class="fly" src="../../public/cutouts/v3/khinkali.webp">
   <img class="screen" src="shots/en-d-places.webp"><img class="phone" src="shots/en-m-order.webp">
   <p class="lead">The dish lands on the next plate, with the nearest places beside it.</p>
   <svg class="edge" data-c="#f9d3dc"></svg>
@@ -203,7 +200,6 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
   <article><div class="cut"><h3>A list of results</h3></div><p>One dish. “Another” is a tap away.</p></article>
   <article><div class="cut"><h3>Paid picks</h3></div><p>The random pick is never sponsored.</p></article>
   <article><div class="cut"><h3>A wall of buttons</h3></div><p>One shape, one job.</p></article>
-  <article><div class="cut"><h3>English later</h3></div><p>No English sentence, no release: the tests fail.</p></article>
   <svg class="edge" data-c="#ff3d5e"></svg>
 </section>
 
@@ -219,14 +215,6 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
     <div><div class="hd" lang="ka">ქართულად</div><img class="phone" src="shots/ka-m-landed.webp"></div>
     <div><div class="hd">English</div><img class="phone" src="shots/en-m-landed.webp"></div>
   </div>
-  <svg class="edge" data-c="#f9d3dc"></svg>
-</section>
-
-<section id="logo" data-n="19">
-  <span class="fit">Always</span><span class="fit thin">eating</span>
-  <div class="bite"></div>
-  <div class="logos"><img src="../../public/logo.svg"><img src="../../public/logo-en.svg"></div>
-  <p class="lead">He wears a crown and he’s never full. The bitten edges between sections are his.</p>
   <svg class="edge" data-c="#fdf7f8"></svg>
 </section>
 
@@ -245,7 +233,9 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 
 <section id="end" data-n="21" class="white">
   <span class="fit" lang="ka">გემრიელად!</span>
-  <p class="lead">Enjoy your meal at wti-three.vercel.app/en</p>
+  <p class="say">This is a live site. Go and press the button.</p>
+  <p class="live">wti-three.vercel.app/en</p>
+  <p class="lead">Take it to your next dinner and let it choose. It works on your phone, and there’s nothing to install.</p>
   <p class="note">Design and code by Sandro Germanishvili, Tbilisi, 2026.<br>Dish photos from Wikimedia Commons, place data from Overture Maps.</p>
 </section>
 
@@ -267,6 +257,5 @@ $("#dishes .num").innerHTML = line("M480 130C390 40 230 40 140 200C60 340 50 560
 all("#calls .cut").forEach((c, i) => { const w = c.offsetWidth + 40; c.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 ${w} 110"><path d="M8 ${[66, 56, 64, 58][i]}C${w * .3} ${[54, 70, 50, 68][i]} ${w * .7} ${[68, 50, 70, 52][i]} ${w - 8} ${[54, 64, 56, 62][i]}" fill="none" stroke="#ff3d5e" stroke-width="11" stroke-linecap="round"/></svg>`); });
 // the logo's hero, mouth open by `a` degrees
 const hero = (a, attrs) => `<svg ${attrs} viewBox="-100 -140 200 240"><g transform="rotate(${a})"><path d="M-86 0A86 86 0 0 0 86 0Z" fill="#F2A91E"/></g><g transform="rotate(${-a * .87})"><path d="M-86 1A86 86 0 0 1 86 1Z" fill="#FFC93C"/><path d="M-39-68V-97L-19-82 0-114 20-82 39-97V-68Z" fill="#F1435E" stroke="#F1435E" stroke-width="6" stroke-linejoin="round"/><circle cx="12" cy="-42" r="12" fill="#163C3A"/><circle cx="16" cy="-46" r="3.6" fill="#fff"/></g></svg>`;
-$("#logo .bite").innerHTML = [["khachapuri", 6], ["tolma", 22], ["", 34]].map(([s, a], i) => hero(a, `style="left:${60 + i * 490}px"`) + (s ? `<img style="left:${375 + i * 480}px" src="../../public/cutouts/v2/${s}.webp">` : "")).join("");
 $("#chew").innerHTML = hero(28, `class="hero" style="transform:scaleX(-1)"`);
 </script></body></html>

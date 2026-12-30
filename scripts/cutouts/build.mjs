@@ -3,11 +3,11 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-30
- * Version:     v1.0
- * Description: Makes public/cutouts/v2/*.webp (720px) from public/photos and keeps the credits in
+ * Version:     v1.1 — khinkali and shawarma from better photos; plain recipes. v1.0
+ * Description: Makes public/cutouts/v3/*.webp (720px) from public/photos and keeps the credits in
  *              data/cutouts.json in step with the photo really used. macOS only (Vision).
  *              New pictures under an old address stay hidden behind image caches: raise DIR
- *              (v3 …) when the pictures change on the live site, and delete the old folder.
+ *              (v4 …) when the pictures change on the live site, and delete the old folder.
  *              node scripts/cutouts/build.mjs [slug …]      no slugs = all dishes
  *
  *   Recipe per dish, in pixels of the original photo:
@@ -17,6 +17,7 @@
  *     crop     [left, top, width, height] cut the photo first, so the plate is not lifted with the
  *              food; the other numbers are then pixels of this crop
  *     round    true = plain ellipse crop of the photo, no subject lifting
+ *     plain    true = no subject lifting, only the shape above
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -24,7 +25,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const SIZE = 720, PAD = 8, DIR = "cutouts/v2";
+const SIZE = 720, PAD = 8, DIR = "cutouts/v3";
 const RECIPES = {
   bibimbap: { photo: "Bibimbap" },
   brunch: { photo: "Eggs_Benedict" },
@@ -52,7 +53,7 @@ const RECIPES = {
   khachapuri: { photo: "Khachapuri", ellipse: [584, 338, 243, 236] },
   kharcho: { photo: "Kharcho" },
   khashi: { photo: "Khash_dish_", ellipse: [428, 365, 185, 106] },
-  khinkali: { photo: "Khinkali" },
+  khinkali: { photo: "Khinkali_clay", ellipse: [782, 645, 764, 632] },
   "korean-chicken": { photo: "Yangnyeom_chicken" },
   kubdari: { photo: "Kubdari" },
   kupati: { photo: "Kupati", ellipse: [340, 256, 290, 166, 8] },
@@ -75,7 +76,7 @@ const RECIPES = {
   sandwich: { photo: "Sandwich", keep: [[60, 90], [300, 40], [390, 45], [560, 180], [640, 270], [680, 350], [760, 392], [860, 440], [850, 560], [740, 640], [670, 690], [470, 575], [330, 482], [90, 420]] },
   satsivi: { photo: "Satsivi" },
   seafood: { photo: "Fish_and_chips", ellipse: [511, 325, 412, 318] },
-  shawarma: { photo: "Shawarma", keep: [[340, 100], [700, 100], [690, 500], [560, 895], [370, 895]] },
+  shawarma: { photo: "Shawarma_wrap", plain: true, keep: [[122, 385], [132, 345], [160, 315], [215, 298], [262, 296], [292, 284], [284, 250], [272, 212], [282, 193], [318, 198], [345, 212], [354, 165], [372, 118], [420, 82], [490, 62], [550, 68], [620, 100], [700, 145], [770, 178], [850, 222], [930, 268], [1000, 312], [1040, 370], [1062, 450], [1066, 540], [1052, 625], [1025, 668], [960, 648], [880, 628], [790, 612], [715, 598], [668, 592], [690, 645], [712, 705], [745, 765], [772, 825], [784, 880], [772, 930], [738, 965], [690, 990], [625, 994], [560, 972], [500, 952], [440, 935], [392, 905], [372, 918], [335, 912], [290, 888], [250, 862], [226, 825], [212, 785], [190, 725], [172, 650], [156, 560], [146, 480], [132, 430]] },
   shkmeruli: { photo: "Shkmeruli", ellipse: [524, 322, 362, 294] },
   "smoothie-bowl": { photo: "Granola" },
   soup: { photo: "Solyanka" },
@@ -105,7 +106,7 @@ const tmp = mkdtempSync(join(tmpdir(), "wti-cut-"));
 try {
   mkdirSync(join(root, "public", DIR), { recursive: true });
   const lift = [];
-  for (const s of slugs.filter((x) => !RECIPES[x].round)) {
+  for (const s of slugs.filter((x) => !RECIPES[x].round && !RECIPES[x].plain)) {
     const { photo, crop } = RECIPES[s], from = join(PHOTOS, fileOf(photo));
     if (!crop) { lift.push(from); continue; }
     const [left, top, width, height] = crop;
@@ -130,7 +131,7 @@ console.log(`${slugs.length} cut-outs`);
 
 async function cut(slug) {
   const r = RECIPES[slug];
-  const input = r.round ? join(PHOTOS, fileOf(r.photo)) : join(tmp, `${r.crop ? "crop-" : ""}${r.photo}.png`);
+  const input = r.round || r.plain ? join(PHOTOS, fileOf(r.photo)) : join(tmp, `${r.crop ? "crop-" : ""}${r.photo}.png`);
   const { data: rgba, info } = await sharp(input).rotate().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const { width: w, height: h } = info;
 

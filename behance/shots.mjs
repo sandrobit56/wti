@@ -3,7 +3,7 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-30
- * Version:     v1.1 — ordering in and the shared table (en-m). v1.0
+ * Version:     v1.2 — the shared table lands on a dish that photographs well. v1.1 — ordering in and the shared table (en-m). v1.0
  * Description: Photographs the real site for the Behance case study: behance/src/shots/<lang>-<d|m>-<screen>.webp.
  *              First the production build on port 3100, then this, then render.mjs:
  *                npm run build && npx next start -p 3100
@@ -77,10 +77,16 @@ async function shoot(set, port) {
     await run(`q(".bs__close").click(); await S(600); to(q("#join")); await S(2500)`); await shot("notebook");
     await run(`q(".nb12__book").click(); await S(2500); const e=q("#nb12-scene"); to(e,(e.offsetHeight-innerHeight)*.97); await S(3500)`); await shot("scene");
     if (set === "en-m") {   // three friends at one table: names, one dish to agree on, who pays
-      await send("Page.navigate", { url: `${SITE}/en` }); await wait(6000);
-      await run(`q(".hf12__tools button:nth-child(2)").click(); await S(400); for(let i=0;i<2;i++){q(".hf12__add button").click(); await S(300)}
-        for(const [i,n] of ["Nino","Luka"].entries()){const e=document.querySelectorAll(".hf12__names input")[i]; e.value=n; e.dispatchEvent(new FocusEvent("focusout",{bubbles:true})); await S(300)}`); await shot("table");
-      await run(`q(".hf12__hub14").click(); await S(4500)`); await shot("agree");
+      const good = ["Khinkali", "Khachapuri", "Shawarma", "Pizza", "Burger", "Lobio", "Tolma", "Ramen", "Sushi", "Tacos"];
+      let dish = "";
+      for (let k = 0; k < 15 && !good.includes(dish); k++) {
+        await send("Page.navigate", { url: `${SITE}/en` }); await wait(6000);
+        await run(`q(".hf12__tools button:nth-child(2)").click(); await S(400); for(let i=0;i<2;i++){q(".hf12__add button").click(); await S(300)}
+          for(const [i,n] of ["Nino","Luka"].entries()){const e=document.querySelectorAll(".hf12__names input")[i]; e.value=n; e.dispatchEvent(new FocusEvent("focusout",{bubbles:true})); await S(300)}`); await shot("table");
+        await run(`q(".hf12__hub14").click(); await S(4500)`); await shot("agree");
+        dish = await run(`return q(".hf12__dishname")?.textContent`);
+      }
+      if (!good.includes(dish)) throw new Error(`${set}: the table never landed on a good dish, run this set again`);
       await run(`q(".hf12__below .btn9").click(); await S(500); q(".hf12__below .btn9--light").click(); await S(7000)`); await shot("pays");
     }
     console.log(set, "done");
