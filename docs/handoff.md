@@ -1,11 +1,11 @@
-# Handoff: WTI v14 (განახლდა 2026-12-27)
+# Handoff: WTI v14 (განახლდა 2026-12-30)
 
 Author: Sandro Germanishvili. პასუხები ქართულად; ტონი — მენტორი, პირდაპირი. წესები: `../CLAUDE.md`.
 
 ## სად ვართ
 - **რეპო:** `sandrobit56/wti` (საჯარო). Next.js 16 (`cacheComponents: true`).
-- **ბრენჩი `v14-polish`:** ყველა v14 სამუშაო აქ არის, main-ში ჯერ არა.
-- **Live:** https://wti-three.vercel.app = `main` (`9dd04a8`, v13.1). main-ში merge მხოლოდ სანდროს ზუსტ ბრძანებაზე:
+- **ბრენჩი `v14-polish`:** ყველა v14 სამუშაო; main-ში გადავიდა 2026-12-30-ს (v14.7).
+- **Live:** https://wti-three.vercel.app = `main` (v14.7; წინა ვერსია v13.1 იყო `9dd04a8`). main-ში merge მხოლოდ სანდროს ზუსტ ბრძანებაზე:
   „`v14-polish` გადაიტანე main-ში და დაპუშე“.
 - **Preview:** ყოველ push-ზე Vercel ბრენჩს აბილდებს (`scripts/pull-corrections.mjs` v1.1: Supabase env სავალდებულოა მხოლოდ
   production-ზე). Preview-ზე Supabase env არ არის → ანგარიში და კრიტიკოსის რეგისტრაცია იქ არ მუშაობს.
@@ -30,6 +30,9 @@ Author: Sandro Germanishvili. პასუხები ქართულად;
 - **v14.7 — ინგლისური ვერსია (`/en`, `/en/privacy`):** იგივე კომპონენტები და ფონტი. ქართული ტექსტი თვითონ არის გასაღები:
   `useT()` (`components/Lang.tsx`) → `lib/en.ts`, კერძების ვერსიები `lib/en-variants.ts`-ში. ახალ ქართულ ტექსტს თარგმანი
   სჭირდება, თორემ `lib/en.test.ts` ვარდება. ლოგო: `public/logo-en.svg`. ქართულად რჩება: `/account`, `/admin`, 404, OG სურათი.
+- **შეცდომის გვერდი:** `components/ErrorPage.tsx` (`app/error.tsx`, `app/en/error.tsx`, `app/account/error.tsx`).
+- **Supabase:** საიტი მიბმულია მხოლოდ პროექტ `wti`-ზე (სანდროს გადაწყვეტილება, 2026-12-30). `wti.00` ცარიელი სატესტო ბაზაა,
+  არაფერი იყენებს. ახალ პროექტში საჭიროა `20261230000000_service_role_grants.sql`; `wti`-ს ეს უფლებები უკვე აქვს.
 - **Behance:** `behance/images/` (ასატვირთი), წყარო `behance/src/`, ხელახლა აწყობა `node behance/render.mjs`.
 
 ## შემოწმება
