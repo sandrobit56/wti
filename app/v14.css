@@ -2,8 +2,9 @@
  * File:        app/v14.css
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-19
- * Version:     v14.7 (2026-12-27) — English: language switch, one-line title; the dish card title row wraps on phones.
+ * Date:        2026-12-30
+ * Version:     v14.7.2 (2026-12-30) — critics: the last button sits right under the three steps.
+ *              v14.7 (2026-12-27) — English: language switch, one-line title; the dish card title row wraps on phones.
  *              v14.6 (2026-12-24) — review pass, see the last block. v14.1 — quynh.moe in our style: framed panels with a gutter, a quiet text nav, section
  *              numbers in the corner, radial lines on the plate, slot roll, hover image. v14.0 — one style, loaded last.
  * Description: The single visual system on top of the older layers (globals → collage → v8 → v9 → v11 → v12):
@@ -486,7 +487,6 @@ html body .foot14 .foot14__link:focus-visible { outline: 3px solid var(--text12)
 @media (max-width: 760px) {
   html body main { padding: 0; gap: 0; }
   html body main > div { border-radius: 0; }
-  .nb12__end { bottom: 23vh; }   /* above the lower pieces, not on top of them */
   html body .hf12__clouds { mask: linear-gradient(180deg, #000 55%, transparent 96%); }   /* no cut edge under the clouds */
 }
 /* tablet: a slightly smaller ring, so the whole choice fits above the tab bar */
@@ -564,3 +564,8 @@ html body .header9 .header14__lang + .header9__me { margin: 0 0 0 4px !important
 html body main > .error14 { min-height: 64vh; background: none; outline: 0; }   /* not one of the home page's frames */
 .error14 h1 { color: var(--ink, #35302f) !important; font-size: clamp(32px, 5vw, 48px); font-weight: 700; font-stretch: 100%; line-height: 1.1; text-wrap: balance; }
 .error14__do { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+/* critics' last frame: the button belongs to the three steps, so it follows them instead of the screen's bottom edge */
+@media (prefers-reduced-motion: no-preference) {
+  .nb12__stage { align-content: center; row-gap: 44px; }
+  .nb12__end { position: relative; left: auto; bottom: auto; translate: 0 calc((1 - clamp(0, (var(--p) - .82) * 8, 1)) * 24px); }
+}
