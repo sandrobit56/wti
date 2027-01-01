@@ -1,7 +1,7 @@
 /**
  * File:        lib/personas.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.5 — "green" matches via dietOf(); was v1.4 — final 12 names + lines (Sandro, "საბოლოო 12 პერსონაჟი");
  *              v1.3 — Sandro's names: ჭამის ოსტატი, კუჭების მთვლელი, ცომის მოტრფიალე,

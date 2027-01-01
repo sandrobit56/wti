@@ -1,7 +1,7 @@
 /**
  * File:        components/TarotCard.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v2.0 — collage: marble-statue art on coloured paper, white card margin,
  *              name on a paper strip, Hermes on the back; v1.0

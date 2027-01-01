@@ -1,7 +1,7 @@
 /**
  * File:        components/useScrollProgress.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-19
  * Version:     v1.0 — moved out of CriticNotebook so the persona parade can share it
  * Description: Writes --p (0 → 1) on a tall element while it scrolls past: 0 when its top meets the

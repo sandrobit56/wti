@@ -1,7 +1,7 @@
 /**
  * File:        lib/corrections.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v2.0 — corrections come from Supabase venue_corrections (edited in /admin),
  *              pulled at build into data/venue-corrections.json; was v1.0 — hard-coded list

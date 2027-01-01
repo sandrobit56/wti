@@ -1,7 +1,7 @@
 /**
  * File:        app/api/venues/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.2 — reads corrected venues (lib/venue-data.ts); was v1.1 — optional &limit=1…30 for the map (default 6)
  * Description: GET /api/venues?dish=khinkali&lat=41.71&lng=44.75&r=2

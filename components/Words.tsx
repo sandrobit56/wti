@@ -1,7 +1,7 @@
 /**
  * File:        components/Words.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-18
  * Version:     v2.2 — accent = paper strip (was ransom letters); v2.1 — the "accent" part is cut-out ransom letters (collage v7);
  *              v2.0 — caps: display titles set plain words in Mtavruli

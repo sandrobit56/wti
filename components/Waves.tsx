@@ -1,7 +1,7 @@
 /**
  * File:        components/Waves.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-24
  * Version:     v1.1 — the rings stand still: the notebook is the only thing that moves there.
  *              v1.0 — the moving rings behind the critic's notebook.

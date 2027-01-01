@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — Admin v1 panel chrome (menu + sign-out)
  * Description: Static chrome only (no session read here — Next docs: layouts are not

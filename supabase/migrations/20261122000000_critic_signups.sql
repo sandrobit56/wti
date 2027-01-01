@@ -1,6 +1,6 @@
 -- File:        supabase/migrations/20261122000000_critic_signups.sql
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-03
 -- Version:     v1.0 — table behind /api/critics (was created by hand before; now in the repo)
 -- Description: "გახდი კრიტიკოსი" sign-ups. Written only by the server route with the

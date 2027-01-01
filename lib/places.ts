@@ -1,7 +1,7 @@
 /**
  * File:        lib/places.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-15
  * Version:     v2.0 — per-dish venue counts for a radius; Wolt district pages
  * Description: Location + venue matching + outbound links.

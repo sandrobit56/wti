@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/login/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.1 — e-mail + password (was magic link: blocked by Supabase's
  *              2 e-mails/hour limit and tied to one browser)

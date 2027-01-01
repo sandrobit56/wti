@@ -1,6 +1,6 @@
 # მონაცემების გადამოწმება (v10.15, 2026-12-05)
 
-Author: Sandro Germanishvili
+Author: Sandro Jarmelishvili
 
 ## წესები (კოდში)
 - **დიეტა წარმოებულია:** `dietOf(slug)` ვერსიებიდან (all / some / none); ტიპი აცხადებს მხოლოდ თუ ყველა ვერსია

@@ -1,7 +1,7 @@
 /**
  * File:        lib/site.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: English name, description and hreflang pairs. copy without the wheel (2026-12-18). v1.0
  * Description: The public address of the site — one place to change when the custom

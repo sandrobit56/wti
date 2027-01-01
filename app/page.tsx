@@ -1,7 +1,7 @@
 /**
  * File:        app/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-18
  * Version:     v2.5 — the hero is no longer a wheel: components/Home (HeroField → places → persona → critics). v2.4 — footer moved to components/SiteFooter (shared with account + privacy). v2.3 — v12 footer (Figma 334:1771): one row on a cream→blush gradient with the rings shader;
  *              the coral wordmark band is gone. v2.2 — v11 editorial footer: wordmark band + one hairline row; v2.1 — intro curtain (components/Intro.tsx) + pre-paint "seen" flag

@@ -1,7 +1,7 @@
 /**
  * File:        lib/security.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-18
  * Version:     v1.0
  * Description: Tests for lib/security.ts (location coarsening, origin check, rate limit).

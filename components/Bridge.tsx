@@ -1,7 +1,7 @@
 /**
  * File:        components/Bridge.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.0 — replaces WaveBand (torn edge + tape band read as dry)
  * Description: The transition between two chapters is one big cut-out collage figure that

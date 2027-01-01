@@ -1,7 +1,7 @@
 /**
  * File:        lib/spin.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-15
  * Version:     v1.0
  * Description: Tests for spin logic and venue matching. Run: npm test

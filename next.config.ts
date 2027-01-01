@@ -1,7 +1,7 @@
 /**
  * File:        next.config.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-18
  * Version:     v1.1 — security headers
  * Description: Next.js config + HTTP security headers on every response.

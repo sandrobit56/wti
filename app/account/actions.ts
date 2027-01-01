@@ -1,7 +1,7 @@
 /**
  * File:        app/account/actions.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a user accounts (e-mail + password)
  * Description: Every Server Action is a public POST endpoint, so each one: (1) rate-limits,

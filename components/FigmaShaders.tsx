@@ -2,7 +2,7 @@
 /**
  * File:        components/FigmaShaders.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-15
  * Version:     v1.5 — WebGPU counts only with a real adapter (requestAdapter), so fallbacks show where
  *              the shader cannot draw. v1.4 — FigmaFill9 marks data-gpu="on|off" so CSS can show a still fallback without WebGPU.

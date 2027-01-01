@@ -1,7 +1,7 @@
 /**
  * File:        lib/integrations/delivery.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0
  * Description: Delivery platforms behind one interface (ports & adapters).

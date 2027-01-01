@@ -2,7 +2,7 @@
 /**
  * File:        lib/custom-effects/CodeComponentId_c2b302fbdfce8a1ec92a5a80b10a5916ab506ed7_8343.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-15
  * Version:     v1.0 — exported from Figma verbatim (Sandro's v12 frame 334:1685, badge node 356:2893)
  * Description: "Concentric patterns" shader fill — the soft white ring on the coral badges.

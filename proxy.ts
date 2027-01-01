@@ -1,7 +1,7 @@
 /**
  * File:        proxy.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.1 — also refreshes the session on /account (v12a user accounts); v1.0 — /admin
  * Description: Next 16 Proxy (was middleware.ts). Runs ONLY on /admin and /account — the

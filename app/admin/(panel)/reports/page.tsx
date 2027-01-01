@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/reports/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — triage "რამე არასწორია?" reports
  * Description: Filter by status (default: new). Each row shows the dish, the venue

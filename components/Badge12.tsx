@@ -1,7 +1,7 @@
 /**
  * File:        components/Badge12.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-20
  * Version:     v1.2 — a button badge can be disabled (the hero's plate hub when too few dishes fit).
  *              v1.1 — v12 details: still (Figma does not turn), words fill the ring only when `around`

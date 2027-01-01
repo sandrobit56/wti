@@ -1,7 +1,7 @@
 /**
  * File:        app/not-found.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-18
  * Version:     copy without the wheel (2026-12-18). v1.0
  * Description: 404 in the brand voice — the mascot ate the page; one way back.

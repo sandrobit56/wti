@@ -1,6 +1,6 @@
 -- File:        supabase/migrations/20261209000000_accounts.sql
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-09
 -- Version:     v1.0 — v12a: user accounts (e-mail + password, Supabase Auth)
 -- Description: Profiles (role, block), consent, favourites, dish history, persona result.

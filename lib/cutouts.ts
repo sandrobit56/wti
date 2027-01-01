@@ -1,7 +1,7 @@
 /**
  * File:        lib/cutouts.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-17
  * Version:     v1.0
  * Description: Which picture a dish gets in the hero: a die-cut of a real, licensed photo

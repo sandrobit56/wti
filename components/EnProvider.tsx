@@ -2,7 +2,7 @@
 /**
  * File:        components/EnProvider.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.0
  * Description: Gives everything under /en the English dictionary. The only file that imports it.

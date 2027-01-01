@@ -1,7 +1,7 @@
 /**
  * File:        lib/en-variants.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.0
  * Description: English names and descriptions of every dish version, by the same slugs as

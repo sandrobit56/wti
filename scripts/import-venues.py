@@ -1,7 +1,7 @@
 """
 File:        scripts/import-venues.py
 Application: რა ვჭამოთ? (WTI)
-Author:      Sandro Germanishvili
+Author:      Sandro Jarmelishvili
 Date:        2026-11-15
 Version:     v1.0
 Description: Builds data/venues.json from Overture Maps Places for Tbilisi.

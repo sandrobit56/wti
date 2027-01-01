@@ -1,7 +1,7 @@
 /**
  * File:        behance/src/films/film.js
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.0
  * Description: What every film page shares: the real site in a frame, a finger that taps it, the logo's hero, and

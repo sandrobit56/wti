@@ -1,6 +1,6 @@
 # Architecture decision: accounts, platform integrations, ads and promo codes
 
-Author: Sandro Germanishvili · Date: 2026-12-03 · Status: accepted (foundation v10.13, features v11–v12)
+Author: Sandro Jarmelishvili · Date: 2026-12-03 · Status: accepted (foundation v10.13, features v11–v12)
 
 ## 1. Stack — stay on TypeScript + Postgres
 No rewrite. Accounts, partner adapters, ad rules and promo codes are a data-and-rules problem:

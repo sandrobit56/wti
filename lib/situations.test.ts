@@ -1,7 +1,7 @@
 /**
  * File:        lib/situations.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-15
  * Version:     v1.1 — follows the three v12 chips. v1.0
  * Description: Situation chips: every chip leaves a full wheel, the active chip is detected only

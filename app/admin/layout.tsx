@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — Admin v1 root: styles + noindex
  * Description: Shared by /admin/login and the (panel) pages. No session read here.

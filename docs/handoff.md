@@ -1,6 +1,6 @@
 # Handoff: WTI v14 (განახლდა 2027-01-01)
 
-Author: Sandro Germanishvili. პასუხები ქართულად; ტონი — მენტორი, პირდაპირი. წესები: `../CLAUDE.md`.
+Author: Sandro Jarmelishvili. პასუხები ქართულად; ტონი — მენტორი, პირდაპირი. წესები: `../CLAUDE.md`.
 
 ## სად ვართ
 - **რეპო:** `sandrobit56/wti` (საჯარო). Next.js 16 (`cacheComponents: true`).

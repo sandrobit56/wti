@@ -1,7 +1,7 @@
 /**
  * File:        components/account/AccountProvider.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a
  * Description: The app's view of the account. Anonymous use is the default and keeps working:

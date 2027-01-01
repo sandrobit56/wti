@@ -1,7 +1,7 @@
 /**
  * File:        scripts/unsplash-queries.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-20
  * Version:     v1.0
  * Description: Data for scripts/fetch-unsplash.ts.

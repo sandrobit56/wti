@@ -1,7 +1,7 @@
 /**
  * File:        components/Sheet.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v2.1 — rendered into <body> through a portal (opening it deep in the page scrolled to the top); v2.0 — three fixed zones: BAR (handle · `top` slot · ×) / BODY (the only
  *              scrolling part, thin neutral scrollbar inset from the corners) / FOOT

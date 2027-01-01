@@ -1,7 +1,7 @@
 /**
  * File:        lib/account/validate.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a user accounts
  * Description: Pure validators for everything a signed-in user can send. Server Actions are

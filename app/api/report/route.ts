@@ -1,7 +1,7 @@
 /**
  * File:        app/api/report/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0 — "რამე არასწორია?" reports → Supabase `data_reports`
  * Description: Same guards as /api/critics: strict same-origin, 5 req/min per IP,

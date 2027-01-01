@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/actions.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.2 — users (v12a): role, block/unblock, delete — never on an admin account;
  *              v1.1 — password sign-in (no e-mail → no Supabase e-mail rate limit) + change password;

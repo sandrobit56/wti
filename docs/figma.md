@@ -1,6 +1,6 @@
 # Figma v14.2: ერთი სტილი, კომპონენტები და ეკრანები (2026-12-19)
 
-Author: Sandro Germanishvili. ფაილი: WTI (`QuVaHjL1USyC3CQgBpkIXZ`), გვერდი **„v14.2 · საიტი (2026-12-19)“** (412:2).
+Author: Sandro Jarmelishvili. ფაილი: WTI (`QuVaHjL1USyC3CQgBpkIXZ`), გვერდი **„v14.2 · საიტი (2026-12-19)“** (412:2).
 სანდრომ ეს გვერდი 2026-12-20-ს თავად შეცვალა (Desktop holder 412:3) — კოდში ეს v14.3-ია (`handoff.md`).
 
 ## როგორ აიწყო

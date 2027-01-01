@@ -1,7 +1,7 @@
 /**
  * File:        components/FilterPanel.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-17
  * Version:     no emoji in place select; v3.1 — "მეტი ფილტრი": collapsed <details> with cuisine / dish type / meal
  *              time (compact text chips, count badge, opens itself when something is set)

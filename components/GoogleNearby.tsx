@@ -1,7 +1,7 @@
 /**
  * File:        components/GoogleNearby.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.0
  * Description: Inside the result popup: a live Google map of the dish around the

@@ -1,6 +1,6 @@
 # docs — რა ვჭამოთ? (WTI)
 
-Author: Sandro Germanishvili · Updated: 2026-12-23
+Author: Sandro Jarmelishvili · Updated: 2026-12-23
 
 ეს საქაღალდე პროექტის მეხსიერებაა Claude Code-ისთვის (და ადამიანისთვის). წესები `CLAUDE.md`-შია; აქ — რა გაკეთდა, რატომ და რა რჩება.
 

@@ -1,7 +1,7 @@
 /**
  * File:        lib/distance.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-22
  * Version:     v1.0 — the one distance rule (was duplicated in Paths: row and km() disagreed at 999.6 m).
  * Description: How a distance is written: metres under a kilometre, otherwise km with one decimal.

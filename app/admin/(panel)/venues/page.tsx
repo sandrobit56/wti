@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/venues/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — venue corrections (exclude / recategorize) + publish
  * Description: Search our Overture venue data by name or id, then exclude a venue

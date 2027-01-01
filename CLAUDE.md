@@ -3,11 +3,11 @@
 @AGENTS.md
 
 ## Who and how
-- Owner: Sandro Germanishvili (GitHub `sandrobit56`). Answer in **Georgian**.
+- Owner: Sandro Jarmelishvili (GitHub `sandrobit56`). Answer in **Georgian**.
 - Mentor style: radical candor, explain *why* briefly, MVP first, simple over clever, fail fast
   (throw when a precondition is missing), surgical changes, fix root causes.
 - Every new or changed code file starts with a header block:
-  File, Application (რა ვჭამოთ? (WTI)), Author (Sandro Germanishvili), Date, Version (+ what changed), Description.
+  File, Application (რა ვჭამოთ? (WTI)), Author (Sandro Jarmelishvili), Date, Version (+ what changed), Description.
 
 ## Stack
 - Next.js 16 (`cacheComponents: true`) — read `node_modules/next/dist/docs/` before using an API you are unsure of.
@@ -24,7 +24,7 @@
 ## Rules that matter
 - **Never merge or push to `main` unless Sandro says so explicitly** ("`<branch>` გადაიტანე main-ში და დაპუშე").
   `main` is the live site. Work on a branch (currently `v14-polish`).
-- Commit as Sandro: `git -c user.name="Sandro Germanishvili" -c user.email="sandrobit56@users.noreply.github.com" commit`.
+- Commit as Sandro: `git -c user.name="Sandro Jarmelishvili" -c user.email="sandrobit56@users.noreply.github.com" commit`.
 - Never commit secrets or `.env*`. Never type credentials into pages; never create accounts for the user.
 - Design source of truth: Figma file `QuVaHjL1USyC3CQgBpkIXZ`, page "v14.2 · საიტი" (412:2); Sandro edits it there.
   Use references' techniques only, never their assets or wording. Photo credits (CC BY/BY-SA) must stay reachable

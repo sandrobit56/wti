@@ -1,7 +1,7 @@
 """
 File:        scripts/paper-stickers.py
 Application: რა ვჭამოთ? (WTI)
-Author:      Sandro Germanishvili
+Author:      Sandro Jarmelishvili
 Date:        2026-11-25
 Version:     v1.0
 Description: Turns the 63 food stickers into collage cut-outs: thick off-white scissor border

@@ -1,7 +1,7 @@
 /**
  * File:        app/robots.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-19
  * Version:     v1.0
  * Description: robots.txt — pages are open to search engines, the API is not.

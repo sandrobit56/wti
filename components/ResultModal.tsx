@@ -1,7 +1,7 @@
 /**
  * File:        components/ResultModal.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v13 polish (2026-12-19): two buttons (primary + secondary); 'არ მიყვარს' is an icon by the title; no text links. v3.5 — v12 (Figma 359:1150): name + "შეინახე" share one row, the "დღეს ჭამ" eyebrow is gone; v3.4 — Credit exported; v3.3 — "რამე არასწორია?" report link under versions; was v3.2 — price labelled "სავარაუდოდ"; diet only claimed when every version meets it + confirm-on-site note; was: no emoji in version meta; v3.1 — actions pinned in the Sheet footer; 3 versions; hint lines removed;
  *              v3.0 — shared Sheet: bottom sheet with drag-to-close on mobile, card-draw on desktop;

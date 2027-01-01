@@ -1,7 +1,7 @@
 /**
  * File:        lib/admin/validate.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0
  * Description: Admin form validators accept only well-formed input.

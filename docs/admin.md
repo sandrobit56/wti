@@ -1,6 +1,6 @@
 # Admin v1 — არქიტექტურა და გადაწყვეტილებები (v10.16, 2026-12-07)
 
-Author: Sandro Germanishvili
+Author: Sandro Jarmelishvili
 
 ## რა არის
 `/admin` — მხოლოდ სანდრო. მიმოხილვა, რეპორტები (new → reviewing → fixed/rejected), კრიტიკოსები, ადგილების შესწორებები

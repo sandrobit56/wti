@@ -1,6 +1,6 @@
 # File:        .github/workflows/import-venues.yml
 # Application: რა ვჭამოთ? (WTI)
-# Author:      Sandro Germanishvili
+# Author:      Sandro Jarmelishvili
 # Date:        2026-11-15
 # Version:     v1.1 — also runs when the importer itself changes
 # Description: Refresh of data/venues.json from Overture Maps Places: monthly,

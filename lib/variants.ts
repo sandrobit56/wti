@@ -1,7 +1,7 @@
 /**
  * File:        lib/variants.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.1 — dietOf(): type diet derived from variants (all/some/none); sourced fixes to lobiani & açaí; was v1.0 — real variants for every dish type (wheel = types, popup = variants)
  * Description: Each wheel slice is a dish TYPE (lib/catalog.ts). When it lands,

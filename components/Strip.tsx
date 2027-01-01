@@ -1,7 +1,7 @@
 /**
  * File:        components/Strip.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.2 straight prop; v1.1 — tape is opt-in (hero title only); v1.0 — replaces components/Ransom.tsx (per-letter scraps read as noisy)
  * Description: A word or phrase cut out as ONE strip of paper and taped down (collage v7.1).

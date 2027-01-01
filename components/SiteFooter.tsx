@@ -2,7 +2,7 @@
 /**
  * File:        components/SiteFooter.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.3 — only the logo, centred, and the privacy link. The large name and the clouds are gone.
  *              v14.2 — the name whole, one link under it, clouds as the ground. v14.1 — Figma 412:3: only the logo, the privacy link and the large cropped name. The section

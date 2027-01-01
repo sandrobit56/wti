@@ -2,7 +2,7 @@
 /**
  * File:        components/Lang.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.0
  * Description: Which language a page speaks. Georgian is the default and needs no provider: t()

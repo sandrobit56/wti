@@ -2,7 +2,7 @@
 /**
  * File:        app/account/error.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-28
  * Version:     v1.0
  * Description: Accounts need the database. When it cannot be reached, the header and footer stay.

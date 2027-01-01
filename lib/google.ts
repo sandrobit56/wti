@@ -1,7 +1,7 @@
 /**
  * File:        lib/google.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: map language follows the site. v1.0
  * Description: Google Maps Platform — two pieces, nothing else:

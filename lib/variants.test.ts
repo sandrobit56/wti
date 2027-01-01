@@ -1,7 +1,7 @@
 /**
  * File:        lib/variants.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0 — diet claims are derived, sourced, and never overstated
  * Description: Locks the diet rules: a dish TYPE claims vegan/vegetarian only when

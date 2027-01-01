@@ -1,7 +1,7 @@
 /**
  * File:        app/account/login/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-18
  * Version:     copy without the wheel (2026-12-18). v1.1 — v12 (Figma 363:2089/2155): card titles visually hidden — the tabs name the form; v1.0 — v12a: e-mail + password
  * Description: Sign in or create an account. ?mode=signup opens the second form. The history

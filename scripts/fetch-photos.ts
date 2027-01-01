@@ -1,7 +1,7 @@
 /**
  * File:        scripts/fetch-photos.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-16
  * Version:     v1.0
  * Description: Builds public/photos/* + data/photos.json from Wikimedia Commons.

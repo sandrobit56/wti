@@ -1,7 +1,7 @@
 /**
  * File:        components/account/AccountForm.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a
  * Description: A <form> bound to an account Server Action (useActionState). Shows the action's

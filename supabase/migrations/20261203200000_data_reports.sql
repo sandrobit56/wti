@@ -1,6 +1,6 @@
 -- File:        supabase/migrations/20261203200000_data_reports.sql
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-03
 -- Version:     v1.0 — "რამე არასწორია?" data reports
 -- Description: User reports about wrong data (diet, price, venue …). Written only by

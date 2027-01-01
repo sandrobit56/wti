@@ -1,7 +1,7 @@
 /**
  * File:        components/Lines.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-27
  * Version:     v1.1 — critic grid follows Figma 211:8 (1440×771)
  * Description: Thin construction lines behind a section title — the "Da Vinci lines" idea

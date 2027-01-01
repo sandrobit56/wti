@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/account/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — change the admin password
  * Description: Supabase updateUser({password}) for the signed-in admin. Audited

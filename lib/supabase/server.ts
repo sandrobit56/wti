@@ -1,7 +1,7 @@
 /**
  * File:        lib/supabase/server.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0
  * Description: Supabase client bound to the visitor's auth cookies (Server Components,

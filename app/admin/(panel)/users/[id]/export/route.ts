@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/users/[id]/export/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a
  * Description: Admin-side "export this person's data" (for a request that came by e-mail).

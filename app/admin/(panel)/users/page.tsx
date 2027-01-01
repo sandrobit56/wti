@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/users/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a user list
  * Description: All accounts, newest first, 50 per page, searchable by e-mail or name. Reads go

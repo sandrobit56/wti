@@ -1,7 +1,7 @@
 /**
  * File:        lib/situations.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-15
  * Version:     v1.1 — v12 (Figma 349:2407): three chips, in Sandro's order: მსუბუქად, ძალიან მშიერი, სწრაფად.
  *              ნაბახუსევი / პაემანი / ხელფასამდე removed. v1.0

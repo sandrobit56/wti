@@ -1,7 +1,7 @@
 /**
  * File:        scripts/cutouts/build.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.2 — khashi, pkhali and poke from better photos. v1.1 khinkali, shawarma; plain recipes
  * Description: Makes public/cutouts/v4/*.webp (720px) from public/photos and keeps the credits in

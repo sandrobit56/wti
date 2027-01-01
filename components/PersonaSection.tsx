@@ -2,7 +2,7 @@
 /**
  * File:        components/PersonaSection.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.3 — a plain pink ground, both its edges get bitten (Bites.tsx). The columns stand behind a low round
  *              hill that carries the name and the button; all clouds are gone.

@@ -1,7 +1,7 @@
 /**
  * File:        components/admin/ActionForm.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0
  * Description: A <form> bound to an admin Server Action via useActionState, showing

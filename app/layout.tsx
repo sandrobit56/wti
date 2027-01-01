@@ -1,7 +1,7 @@
 /**
  * File:        app/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: linked to its English version (hreflang). v2.3 — no false hydration warning from the intro flag on <html>. copy without the wheel (2026-12-18). v2.2 — v12: Noto Sans Georgian (variable) everywhere, FiraGO removed. v2.1 — v11.css loaded last. v2.0 — three faces: Google Sans (body), Noto Sans Georgian (display),
  *              Noto Serif Georgian (voice word)

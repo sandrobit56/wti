@@ -1,7 +1,7 @@
 /**
  * File:        components/Quiz.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). copy without the wheel (2026-12-18). v3.0.2 — vegetarian examples via dietOf(); was v3.0.1 — the result is saved as soon as it appears (closing with × no longer drops it); was v3.0 — shared Sheet; result = tarot card that turns over;
  *              v1.0

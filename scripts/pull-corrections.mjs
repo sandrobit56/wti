@@ -1,7 +1,7 @@
 /**
  * File:        scripts/pull-corrections.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-22
  * Version:     v1.1 — only a PRODUCTION build requires the pull. Preview builds (branches) have no
  *              Supabase env, so they failed every time; they now use the committed snapshot.

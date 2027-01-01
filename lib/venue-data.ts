@@ -1,7 +1,7 @@
 /**
  * File:        lib/venue-data.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0 — one place that loads venues (Overture import + corrections log)
  * Description: Server-only. API routes import VENUES from here instead of the raw

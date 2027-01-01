@@ -2,7 +2,7 @@
 /**
  * File:        components/Motion14.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-24
  * Version:     v1.1 — the notebook drops in without its waves (.nb12__lift); the courier moved to Bites.tsx; the footer stands still.
  *              v1.0 — the home page's choreography, with GSAP (ScrollTrigger, SplitText) and Lenis.

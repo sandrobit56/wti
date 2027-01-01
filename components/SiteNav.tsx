@@ -1,7 +1,7 @@
 /**
  * File:        components/SiteNav.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: language switch; speaks English under /en (components/Lang.tsx). v2.8 — the lit link's position feeds the sliding pill (v14.css).
  *              v2.7 — the first link and tab read „აირჩიე" (the hero is no longer a wheel).

@@ -1,7 +1,7 @@
 /**
  * File:        components/Intro.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v3.1 — word on a paper strip (was ransom letters); v3 — collage portal (paper window, cloud sky, Hermes flies through, zoom in);
  *              was:     v2.0 — short: ~1.5 s, the mascot runs in eating dots and the name pops

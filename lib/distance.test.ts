@@ -1,7 +1,7 @@
 /**
  * File:        lib/distance.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-22
  * Version:     v1.0
  * Description: distParts writes metres under a kilometre, km above, and never "1000 მ".

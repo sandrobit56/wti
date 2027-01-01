@@ -1,6 +1,6 @@
 // File:        lib/custom-effects/light-rays.ts
 // Application: რა ვჭამოთ? (WTI)
-// Author:      Sandro Germanishvili
+// Author:      Sandro Jarmelishvili
 // Date:        2026-12-07
 // Version:     v1.0 — Figma shader "Light rays" (CodeComponentId_ef36259f…_8354), verbatim
 // Description: Animated light rays behind the wheel (Figma node 289:580 "agel effect").

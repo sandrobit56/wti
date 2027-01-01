@@ -1,7 +1,7 @@
 /**
  * File:        lib/en.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.0
  * Description: The English site's dictionary. The key is the Georgian text exactly as the code

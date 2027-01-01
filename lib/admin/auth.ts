@@ -1,7 +1,7 @@
 /**
  * File:        lib/admin/auth.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — Data Access Layer for /admin
  * Description: requireAdmin() is the ONLY gate. Call it at the top of every admin

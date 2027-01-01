@@ -1,7 +1,7 @@
 /**
  * File:        components/Scribble.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-23
  * Version:     v1.0
  * Description: Marker doodles for the collage (v7): arrow, star, loop, underline, sparkle.

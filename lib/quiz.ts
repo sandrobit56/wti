@@ -1,7 +1,7 @@
 /**
  * File:        lib/quiz.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-15
  * Version:     v1.1 — applyQuiz(): result → filters + soft prefs for the wheel
  * Description: Persona quiz data + pure scoring function.

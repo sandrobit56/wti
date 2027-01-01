@@ -1,7 +1,7 @@
 /**
  * File:        lib/security.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-18
  * Version:     v1.1 — review fixes: state-changing requests must prove their origin (no header = no);
  *              the rate limiter evicts expired entries instead of clearing everyone (an IP spray

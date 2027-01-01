@@ -1,7 +1,7 @@
 /**
  * File:        lib/reports.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0 — "რამე არასწორია?" data reports
  * Description: Shared (client + server) shape and validator for a data report.

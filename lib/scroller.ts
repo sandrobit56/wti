@@ -1,7 +1,7 @@
 /**
  * File:        lib/scroller.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-21
  * Version:     v1.0 — one way to scroll the page to an element in code.
  * Description: When smooth scroll (Lenis, set up by components/Motion14.tsx) is running, page scrolls in

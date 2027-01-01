@@ -1,7 +1,7 @@
 /**
  * File:        lib/spin.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-13
  * Version:     v5.3 — anyTime: the person can switch the time-of-day weighting off (it is shown
  *              under the filters now, so it must be switchable); v5.2 — diet claims via dietOf() (no hand-typed type flags); was v5.1 — "მეტი ფილტრი": cuisine / category / meal time are hard type filters (OR within a group)

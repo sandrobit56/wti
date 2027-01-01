@@ -1,7 +1,7 @@
 /**
  * File:        app/en/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     2026-12-30: Flickr named as a photo source. v1.0
  * Description: The privacy page in English. Same sections and anchors as app/privacy/page.tsx,

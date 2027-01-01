@@ -1,7 +1,7 @@
 /**
  * File:        lib/seed.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.0 — moved out of lib/ransom.ts when the ransom letters were retired
  * Description: Deterministic randomness for the collage look. Server and browser must draw

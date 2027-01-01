@@ -1,7 +1,7 @@
 /**
  * File:        scripts/simulate-quiz.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-15
  * Version:     v1.0
  * Description: Balance check for lib/quiz.ts. Runs all 4^7 answer combinations,

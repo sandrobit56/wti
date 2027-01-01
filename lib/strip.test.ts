@@ -1,7 +1,7 @@
 /**
  * File:        lib/strip.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.1 — lib/cutout.ts removed (torn edges retired, standard E1)
  * Description: Paper strips and cut shapes are deterministic and well-formed.

@@ -1,7 +1,7 @@
 /**
  * File:        app/account/export/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a
  * Description: GET → the signed-in user's data as a JSON download. Read through the user's own

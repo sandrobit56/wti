@@ -1,7 +1,7 @@
 /**
  * File:        app/api/google-places/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-17
  * Version:     v1.2 — review: lat/lng range checked, `cat` length capped; was v1.1 — same-origin only; shared limiter (lib/security.ts)
  * Description: GET /api/google-places?q=ხინკალი&lat=41.71&lng=44.75&r=2

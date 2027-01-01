@@ -2,7 +2,7 @@
 /**
  * File:        components/JoinCritics.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v13 polish (2026-12-19): the heading and the notebook tell it; the body line is gone. 3.0 — our v12 heading (Mtavruli bold + body text) restored, centred above a centred notebook. v2.9 — critic notebook object +
  *              a scroll scene, the form button at its end); rows and badge removed. v2.8 — v12 (Figma 334:1761): the question in Mtavruli capitals again, steps as full-width

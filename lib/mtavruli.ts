@@ -1,7 +1,7 @@
 /**
  * File:        lib/mtavruli.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-22
  * Version:     v1.0
  * Description: Mkhedruli → Mtavruli (Georgian "capitals", Unicode 11, U+1C90–1CBA).

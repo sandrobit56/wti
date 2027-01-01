@@ -1,7 +1,7 @@
 /**
  * File:        app/sitemap.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.1 — the English pages, each pair linked by hreflang. v1.0
  * Description: sitemap.xml — the two public pages in both languages.

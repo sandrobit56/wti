@@ -1,7 +1,7 @@
 /**
  * File:        app/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     2026-12-30: Flickr named as a photo source. 2026-12-27: linked to its English version (hreflang). v1.8 — "წყაროები": every dish photo with its author and licence, and the place data's source.
  *              The footer and hero no longer show credits (Figma 412:3), and CC BY / BY-SA need them

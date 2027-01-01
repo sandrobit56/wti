@@ -1,7 +1,7 @@
 /**
  * File:        behance/film.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.0
  * Description: Films behance/src/films/NN-name.html into behance/upload/NN-name.mp4 (1920 × 1080, 60 fps, silent).

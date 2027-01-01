@@ -1,7 +1,7 @@
 /**
  * File:        components/ClearData.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.1 — review fix: the table names and the game's best score were stored as
  *              "wti.…" and survived "delete my data". All keys now use "wti:", and the button

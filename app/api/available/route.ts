@@ -1,7 +1,7 @@
 /**
  * File:        app/api/available/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.2 — reads corrected venues (lib/venue-data.ts); was v1.0
  * Description: GET /api/available?lat=41.71&lng=44.75&r=2

@@ -1,7 +1,7 @@
 /**
  * File:        behance/shots.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.2 — the shared table lands on a dish that photographs well. v1.1 — ordering in and the shared table (en-m). v1.0
  * Description: Photographs the real site for the Behance case study: behance/src/shots/<lang>-<d|m>-<screen>.webp.

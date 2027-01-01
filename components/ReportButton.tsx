@@ -1,7 +1,7 @@
 /**
  * File:        components/ReportButton.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.0 — "რამე არასწორია?" link + report form in a Sheet
  * Description: A small link that opens a pop-up where people say WHICH claim is

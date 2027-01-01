@@ -2,7 +2,7 @@
 /**
  * File:        app/error.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-28
  * Version:     v1.0
  * Description: Any page that fails. /account has its own, so its header stays.

@@ -2,7 +2,7 @@
 /**
  * File:        components/HeroField.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). 1.5 — the light rays stay behind the filters (they lay over them and washed them out);
  *              the thin lines stop before each dish; more air under the ring.

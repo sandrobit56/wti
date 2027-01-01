@@ -1,7 +1,7 @@
 /**
  * File:        scripts/copy-maplibre-worker.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-01
  * Version:     v1.0
  * Description: MapLibre 6 renders tiles in a module Web Worker that it loads from a URL next to its

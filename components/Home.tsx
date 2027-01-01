@@ -2,7 +2,7 @@
 /**
  * File:        components/Home.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.4 — page scrolls go through lib/scroller (Lenis when it runs); <Motion14/> owns the
  *              choreography (intro, split headings, frames rising, parallax).

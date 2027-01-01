@@ -1,7 +1,7 @@
 /**
  * File:        lib/admin/validate.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.2 — user management (parseUserId, parseRole, parseUserSearch); v1.1 — parseNewPassword
  * Description: Pure validators for admin form input (FormData → typed values).

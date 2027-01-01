@@ -1,7 +1,7 @@
 /**
  * File:        lib/stickers.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-22
  * Version:     v1.0
  * Description: Every dish type in the catalogue has its sticker file — fail fast in CI, not as

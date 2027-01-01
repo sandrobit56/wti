@@ -1,7 +1,7 @@
 /**
  * File:        components/Float.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.0
  * Description: A single real-food cut-out (chili, churchkhela, tarragon, pomegranate) that

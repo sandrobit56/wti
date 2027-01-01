@@ -1,7 +1,7 @@
 /**
  * File:        components/DishTag.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v1.0
  * Description: A dish shown as a tag is always a door: tap it → the dish popup with

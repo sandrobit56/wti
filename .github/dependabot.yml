@@ -1,6 +1,6 @@
 # File:        .github/dependabot.yml
 # Application: რა ვჭამოთ? (WTI)
-# Author:      Sandro Germanishvili
+# Author:      Sandro Jarmelishvili
 # Date:        2026-11-18
 # Version:     v1.0
 # Description: Weekly pull requests for vulnerable/outdated npm packages and GitHub Actions.

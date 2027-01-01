@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/audit/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0 — admin audit log (read-only)
  * Description: The last 200 admin changes: when, who, what, before/after.

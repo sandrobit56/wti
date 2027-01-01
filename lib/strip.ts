@@ -1,7 +1,7 @@
 /**
  * File:        lib/strip.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-25
  * Version:     v1.0 — replaces per-letter ransom scraps (v7) with one cut strip per phrase
  * Description: Geometry of a paper strip: a whole word or phrase cut out of paper in one

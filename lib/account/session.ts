@@ -1,7 +1,7 @@
 /**
  * File:        lib/account/session.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a user accounts
  * Description: Who is signed in. currentUser() is the one place that reads the session for

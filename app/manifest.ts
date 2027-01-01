@@ -1,7 +1,7 @@
 /**
  * File:        app/manifest.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-19
  * Version:     v1.0
  * Description: Web app manifest — "Add to Home Screen" opens the wheel full-screen.

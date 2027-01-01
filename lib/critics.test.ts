@@ -1,7 +1,7 @@
 /**
  * File:        lib/critics.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-22
  * Version:     v1.0
  * Description: Sign-up validation: trims, lowercases email, rejects bad input field by field.

@@ -1,7 +1,7 @@
 /**
  * File:        app/admin/(panel)/users/[id]/page.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a user detail
  * Description: One account: profile, consent, counts, persona, critic sign-up; role, block/unblock,

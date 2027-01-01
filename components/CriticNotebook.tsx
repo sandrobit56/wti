@@ -1,7 +1,7 @@
 /**
  * File:        components/CriticNotebook.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.1 (2026-12-24): "გახსენი" is a button under the book; the book opens on real paper and can be
  *              read first, then the pieces slide out from behind it (never over the text) and float; steps

@@ -1,7 +1,7 @@
 /**
  * File:        components/Bites.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-24
  * Version:     v1.0 — the join between two sections is a bitten edge
  * Description: The logo's hero runs along a section's edge as you scroll, eats the dishes lying on it and bites

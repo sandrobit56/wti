@@ -1,7 +1,7 @@
 /**
  * File:        app/en/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     v1.0
  * Description: The English site. Same components and styles as the Georgian one, with the English

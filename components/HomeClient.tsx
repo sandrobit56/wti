@@ -2,7 +2,7 @@
 /**
  * File:        components/HomeClient.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-18
  * Version:     v1.0 — replaces RandomizerClient (the wheel)
  * Description: Loads the home app in the browser only: picking depends on the current time (meal times)

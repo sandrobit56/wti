@@ -1,7 +1,7 @@
 /**
  * File:        behance/src/films/clock.js
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.0
  * Description: A hand-cranked clock, put into every frame before its own scripts run (behance/film.mjs).

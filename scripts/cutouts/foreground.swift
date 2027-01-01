@@ -1,7 +1,7 @@
 /**
  * File:        scripts/cutouts/foreground.swift
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.0
  * Description: Lifts the subject out of each photo with macOS Vision (on this Mac, nothing is

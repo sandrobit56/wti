@@ -1,6 +1,6 @@
 -- File:        supabase/pending/20261220000000_offers.sql (move to migrations/ when v12b starts)
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-09
 -- Version:     v1.1 — NOT APPLIED (v12b, waits for a first partner contract). Accounts moved to
 --              20261209000000_accounts.sql; this file now holds only partners, offers, promo codes, stats.

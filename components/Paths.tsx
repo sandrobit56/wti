@@ -1,7 +1,7 @@
 /**
  * File:        components/Paths.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: speaks English under /en (components/Lang.tsx). v14.3 (2026-12-24): v14.2 joined with Sandro's review: text left, plate right; the picked district is
  *              shown and can be changed; rows without numbers; the map row also shows when nothing is near.

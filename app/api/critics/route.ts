@@ -1,7 +1,7 @@
 /**
  * File:        app/api/critics/route.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-22
  * Version:     v1.1 — review fixes: duplicate e-mail now answers exactly like a new one (the
  *              `already` flag let anyone test whether an address is on the list); origin is

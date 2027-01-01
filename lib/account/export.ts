@@ -1,7 +1,7 @@
 /**
  * File:        lib/account/export.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0 — v12a
  * Description: "Download my data": everything we hold about one account, as one JSON document.

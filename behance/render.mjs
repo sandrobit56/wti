@@ -1,7 +1,7 @@
 /**
  * File:        behance/render.mjs
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v2.1 — waits for the page script (window fonts come from Google Fonts). v2.0 — pictures and films share one numbered folder, behance/upload; the wall of dishes. v1.0
  * Description: Turns behance/src/*.html into the images Behance wants: one 2800px-wide JPG per

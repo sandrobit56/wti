@@ -1,7 +1,7 @@
 /**
  * File:        lib/table.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-27
  * Version:     2026-12-27: seat names can come from the English site. v1.1 — "each" mode helpers (turn order, aligned picks, variety); v1.0
  * Description: The group table (left panel of the wheel): who sits at it, their names, and

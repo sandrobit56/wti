@@ -1,7 +1,7 @@
 /**
  * File:        lib/account/validate.test.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-09
  * Version:     v1.0
  * Description: The account validators reject everything outside the catalog, the quiz and sane limits.

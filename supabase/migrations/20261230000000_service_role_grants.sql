@@ -1,6 +1,6 @@
 -- File:        supabase/migrations/20261230000000_service_role_grants.sql
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-30
 -- Version:     v1.0 — explicit table grants for the server's secret key
 -- Description: New Supabase projects no longer give service_role read/write on new

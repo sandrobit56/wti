@@ -1,7 +1,7 @@
 /**
  * File:        app/account/layout.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-15
  * Version:     v1.2 — the shared footer (Figma 363:2089 etc.); v1.1 — the site's own header pill + tab bar (one navigation everywhere); v1.0 — v12a
  * Description: Shell for /account and /account/login: logo back to the app, noindex.

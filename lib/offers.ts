@@ -1,7 +1,7 @@
 /**
  * File:        lib/offers.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v1.0
  * Description: Where paid placements may appear in a list, and how. One pure function so the

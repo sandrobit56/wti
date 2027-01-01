@@ -1,7 +1,7 @@
 /**
  * File:        behance/encode.swift
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-30
  * Version:     v1.0
  * Description: Joins numbered JPEGs into an H.264 MP4 with macOS's own encoder (no ffmpeg needed).

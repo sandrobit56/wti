@@ -1,7 +1,7 @@
 /**
  * File:        lib/supabase/env.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-05
  * Version:     v1.0
  * Description: Server-only env reads for Supabase. Fail fast: a missing variable

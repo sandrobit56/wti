@@ -1,7 +1,7 @@
 /**
  * File:        lib/catalog.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-03
  * Version:     v3.1 — vegetarian/vegan removed from types (derived in lib/variants.ts dietOf); was v3.0 — 61 dish TYPES (the wheel); their real variants live in lib/variants.ts
  *              real Tbilisi Overture import (2,458 venues)

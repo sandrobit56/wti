@@ -1,7 +1,7 @@
 /**
  * File:        lib/critics.ts
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-11-22
  * Version:     v1.0
  * Description: "გახდი კრიტიკოსი" sign-up: one validator shared by the form (instant hints)

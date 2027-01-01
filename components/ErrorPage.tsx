@@ -2,7 +2,7 @@
 /**
  * File:        components/ErrorPage.tsx
  * Application: რა ვჭამოთ? (WTI)
- * Author:      Sandro Germanishvili
+ * Author:      Sandro Jarmelishvili
  * Date:        2026-12-28
  * Version:     v1.0
  * Description: What a visitor sees when a page fails on the server (for example, the accounts database is

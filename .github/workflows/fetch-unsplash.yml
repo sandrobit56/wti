@@ -1,6 +1,6 @@
 # File:        .github/workflows/fetch-unsplash.yml
 # Application: რა ვჭამოთ? (WTI)
-# Author:      Sandro Germanishvili
+# Author:      Sandro Jarmelishvili
 # Date:        2026-11-20
 # Version:     v1.0
 # Description: Fills dish-photo gaps from Unsplash (scripts/fetch-unsplash.ts).

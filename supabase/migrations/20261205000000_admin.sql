@@ -1,6 +1,6 @@
 -- File:        supabase/migrations/20261205000000_admin.sql
 -- Application: რა ვჭამოთ? (WTI)
--- Author:      Sandro Germanishvili
+-- Author:      Sandro Jarmelishvili
 -- Date:        2026-12-05
 -- Version:     v1.0 — Admin v1: admins, audit log, venue corrections
 -- Description: All three tables: RLS on, NO policies, anon/authenticated revoked.
