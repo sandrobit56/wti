@@ -5,7 +5,7 @@
   Application: რა ვჭამოთ? (WTI)
   Author:      Sandro Germanishvili
   Date:        2026-12-30
-  Version:     v3.1 — invitation to the live site; no logo picture, three rejected ideas. v3.0 — two typefaces, three weights, one big word and one sentence per picture. v2.1 — one grid. v2.0 — films. v1.0
+  Version:     v3.2 — author’s name corrected; no drawn button on the last page (a picture on Behance cannot carry a link). v3.1 — invitation to the live site; no logo picture, three rejected ideas. v3.0 — two typefaces, three weights, one big word and one sentence per picture. v2.1 — one grid. v2.0 — films. v1.0
   Description: The Behance case study. Every <section> becomes one picture (behance/render.mjs), numbered by
                data-n. The missing numbers are the films (behance/src/films).
                Type: Unbounded speaks (headlines), Noto Sans Georgian explains (text, and everything Georgian).
@@ -112,21 +112,20 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 
 #end { --bg:var(--coral); padding-bottom:140px; } #end .fit { font-family:"Noto Sans Georgian"; line-height:1.25; }
 #end .say { margin-top:110px; }
-.live { display:inline-block; border-radius:999px; padding:44px 76px; background:#fff; color:var(--coral); font:700 58px/1.2 "Unbounded"; letter-spacing:-.03em; }
-#end .live { margin-top:90px; } #end .lead { width:900px; margin-top:80px; } #end .note { margin-top:160px; }
+#end .lead { width:900px; margin-top:80px; } #end .note { margin-top:160px; }
 </style></head><body>
 
 <section id="cover" data-n="01">
   <h1><span class="fit">What</span><span class="fit">to eat?</span></h1>
   <p class="lead">Press a button. Tbilisi feeds you one dish.</p>
-  <img class="meal" src="../../public/cutouts/v3/khachapuri.webp"><div id="chew"></div>
+  <img class="meal" src="../../public/cutouts/v4/khachapuri.webp"><div id="chew"></div>
 </section>
 
 <section id="why" data-n="03" class="white">
   <p class="say">The more people at the table, the longer it takes to choose dinner.</p>
   <span class="fit">2,499</span>
   <p class="lead">places to eat in Tbilisi. This site gives you one answer.</p>
-  <dl><div><dt>Product</dt><dd>Website in two languages</dd></div><div><dt>Work</dt><dd>Idea, design, code</dd></div><div><dt>By</dt><dd>Sandro Germanishvili, 2026</dd></div></dl>
+  <dl><div><dt>Product</dt><dd>Website in two languages</dd></div><div><dt>Work</dt><dd>Idea, design, code</dd></div><div><dt>By</dt><dd>Sandro Jarmelishvili, 2026</dd></div></dl>
   <svg class="edge" data-c="#35302f"></svg>
 </section>
 
@@ -149,7 +148,7 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 
 <section id="places" data-n="07">
   <h2>Go there,</h2><h2 class="thin">or order in</h2>
-  <img class="fly" src="../../public/cutouts/v3/khinkali.webp">
+  <img class="fly" src="../../public/cutouts/v4/khinkali.webp">
   <img class="screen" src="shots/en-d-places.webp"><img class="phone" src="shots/en-m-order.webp">
   <p class="lead">The dish lands on the next plate, with the nearest places beside it.</p>
   <svg class="edge" data-c="#f9d3dc"></svg>
@@ -233,10 +232,9 @@ h2 { font-size:112px; line-height:1.08; white-space:nowrap; }
 
 <section id="end" data-n="21" class="white">
   <span class="fit" lang="ka">გემრიელად!</span>
-  <p class="say">This is a live site. Go and press the button.</p>
-  <p class="live">wti-three.vercel.app/en</p>
-  <p class="lead">Take it to your next dinner and let it choose. It works on your phone, and there’s nothing to install.</p>
-  <p class="note">Design and code by Sandro Germanishvili, Tbilisi, 2026.<br>Dish photos from Wikimedia Commons, place data from Overture Maps.</p>
+  <p class="say">This is a live site. Go and try it.</p>
+  <p class="lead">Take it to your next dinner and let it choose. It works on your phone, and there’s nothing to install. The link is right below this picture.</p>
+  <p class="note">Design and code by Sandro Jarmelishvili, Tbilisi, 2026.<br>Dish photos from Wikimedia Commons and Flickr, place data from Overture Maps.</p>
 </section>
 
 <script type="module">

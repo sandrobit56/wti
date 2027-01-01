@@ -44,7 +44,7 @@ const px = (t) => -300 + 2500 * part(t, -0.3, 3.9);
 const bite = X.map((x) => -0.3 + 4.2 * (x - 200 + 300) / 2500);
 // scene b: the ring slows down until khinkali is served
 const RING = ["burger", "lobio", "pizza", "shkmeruli", "ramen", "pkhali", "tacos", "khinkali", "tolma", "sushi", "khachapuri", "kharcho"], ROLL = ["Burger", "Lobio", "Pizza", "Sushi", "Tolma", "Ramen", "Kharcho", "Tacos", "Khinkali"];
-$("#b").insertAdjacentHTML("beforeend", RING.map((s) => `<img class="dish" src="/cutouts/v3/${s}.webp">`).join(""));
+$("#b").insertAdjacentHTML("beforeend", RING.map((s) => `<img class="dish" src="/cutouts/v4/${s}.webp">`).join(""));
 $("#b .name div").innerHTML = ROLL.map((n) => `<b>${n}</b>`).join("");
 const dishes = [...document.querySelectorAll("#b .dish")];
 // scene c: five of the twelve

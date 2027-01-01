@@ -2,8 +2,8 @@
  * File:        app/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-27
- * Version:     2026-12-27: linked to its English version (hreflang). v1.8 — "წყაროები": every dish photo with its author and licence, and the place data's source.
+ * Date:        2026-12-30
+ * Version:     2026-12-30: Flickr named as a photo source. 2026-12-27: linked to its English version (hreflang). v1.8 — "წყაროები": every dish photo with its author and licence, and the place data's source.
  *              The footer and hero no longer show credits (Figma 412:3), and CC BY / BY-SA need them
  *              somewhere reachable — this page, linked from every footer. copy without the wheel (2026-12-18). v1.7 — v12 (Figma 363:2360): shared footer; v1.6 — site header + tab bar, title on the shared type scale; v1.5 — accounts (v12a): what an account stores, consent, export and deletion;
  *              v1.4 — data reports section; was v1.3 — referral parameters on delivery links explained; v1.2 — review: lists the table names kept in the browser and the map tile server
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
         <h2>წყაროები</h2>
         <ul>
           <li><b>ადგილები</b> — <a href="https://overturemaps.org" target="_blank" rel="noreferrer">Overture Maps Foundation</a> (Places). ლიცენზია წყაროს მიხედვით: CDLA-Permissive-2.0, Apache-2.0 ან CC0.</li>
-          <li><b>კერძების ფოტოები</b> — <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a>. ფონი მოვაშორეთ (ესეც ცვლილებაა); ავტორი და ლიცენზია თითოეულზე:</li>
+          <li><b>კერძების ფოტოები</b> — <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://www.flickr.com" target="_blank" rel="noreferrer">Flickr</a>. ფონი მოვაშორეთ (ესეც ცვლილებაა); ავტორი და ლიცენზია თითოეულზე:</li>
         </ul>
         <ul className="privacy__credits">
           {PHOTOS.map((p) => (

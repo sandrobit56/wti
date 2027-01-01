@@ -3,11 +3,11 @@
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
  * Date:        2026-12-30
- * Version:     v1.1 — khinkali and shawarma from better photos; plain recipes. v1.0
- * Description: Makes public/cutouts/v3/*.webp (720px) from public/photos and keeps the credits in
+ * Version:     v1.2 — khashi, pkhali and poke from better photos. v1.1 khinkali, shawarma; plain recipes
+ * Description: Makes public/cutouts/v4/*.webp (720px) from public/photos and keeps the credits in
  *              data/cutouts.json in step with the photo really used. macOS only (Vision).
  *              New pictures under an old address stay hidden behind image caches: raise DIR
- *              (v4 …) when the pictures change on the live site, and delete the old folder.
+ *              (v5 …) when the pictures change on the live site, and delete the old folder.
  *              node scripts/cutouts/build.mjs [slug …]      no slugs = all dishes
  *
  *   Recipe per dish, in pixels of the original photo:
@@ -18,6 +18,7 @@
  *              food; the other numbers are then pixels of this crop
  *     round    true = plain ellipse crop of the photo, no subject lifting
  *     plain    true = no subject lifting, only the shape above
+ *     smooth   true = round the corners of keep (a leaf, not a paper cut)
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -25,7 +26,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
 
-const SIZE = 720, PAD = 8, DIR = "cutouts/v3";
+const SIZE = 720, PAD = 8, DIR = "cutouts/v4";
 const RECIPES = {
   bibimbap: { photo: "Bibimbap" },
   brunch: { photo: "Eggs_Benedict" },
@@ -52,7 +53,7 @@ const RECIPES = {
   "japanese-hot": { photo: "Tonkatsu", drop: [[[960, 256], [890, 264], [850, 310], [790, 350], [752, 405], [752, 445], [960, 445]]] },
   khachapuri: { photo: "Khachapuri", ellipse: [584, 338, 243, 236] },
   kharcho: { photo: "Kharcho" },
-  khashi: { photo: "Khash_dish_", ellipse: [428, 365, 185, 106] },
+  khashi: { photo: "Khashi_herbs", plain: true, ellipse: [588, 574, 580, 278, -4.5] },
   khinkali: { photo: "Khinkali_clay", ellipse: [782, 645, 764, 632] },
   "korean-chicken": { photo: "Yangnyeom_chicken" },
   kubdari: { photo: "Kubdari" },
@@ -68,8 +69,8 @@ const RECIPES = {
   pelmeni: { photo: "Pelmeni", ellipse: [483, 335, 478, 312] },
   pho: { photo: "Pho", keep: [[0, 420], [50, 360], [160, 296], [240, 258], [330, 246], [420, 250], [490, 280], [560, 330], [606, 410], [600, 500], [530, 575], [500, 630], [420, 664], [310, 692], [190, 670], [130, 620], [0, 560]] },
   pizza: { photo: "Pizza_Margherita" },
-  pkhali: { photo: "Pkhali", round: true, ellipse: [250, 350, 245, 245] },
-  poke: { photo: "Poke_dish_", round: true, ellipse: [160, 120, 118, 118] },
+  pkhali: { photo: "Pkhali_cabbage", plain: true, smooth: true, keep: [[14, 322], [52, 284], [80, 300], [92, 318], [118, 270], [134, 196], [160, 186], [158, 144], [215, 142], [236, 100], [262, 90], [288, 104], [300, 142], [342, 138], [366, 100], [384, 98], [402, 126], [440, 116], [470, 86], [498, 74], [504, 96], [540, 64], [600, 44], [660, 38], [720, 48], [768, 84], [800, 122], [834, 168], [866, 140], [888, 152], [912, 120], [930, 122], [942, 146], [980, 154], [966, 190], [968, 212], [1000, 200], [1012, 172], [1050, 166], [1100, 142], [1122, 160], [1142, 166], [1160, 140], [1200, 142], [1238, 126], [1266, 118], [1262, 170], [1274, 220], [1258, 280], [1272, 340], [1256, 400], [1270, 450], [1252, 510], [1262, 560], [1234, 592], [1206, 640], [1200, 696], [1172, 722], [1140, 716], [1136, 770], [1112, 740], [1088, 742], [1060, 700], [1026, 702], [1034, 760], [1048, 806], [1020, 850], [1000, 836], [990, 880], [960, 905], [930, 880], [905, 925], [860, 915], [815, 945], [770, 925], [720, 948], [670, 922], [610, 935], [560, 912], [515, 935], [470, 915], [430, 940], [385, 915], [330, 925], [285, 928], [240, 950], [190, 938], [150, 948], [128, 905], [100, 870], [84, 810], [78, 750], [52, 712], [16, 690], [30, 640], [12, 590], [24, 530], [10, 470], [22, 410], [10, 365]] },
+  poke: { photo: "Poke_salmon", round: true, ellipse: [520, 399, 327, 327] },
   ramen: { photo: "Ramen" },
   risotto: { photo: "Risotto", round: true, ellipse: [530, 325, 310, 310] },
   "salad-bowl": { photo: "Caesar_salad" },
@@ -129,6 +130,12 @@ for (const s of slugs) {
 writeFileSync(join(root, "data/cutouts.json"), JSON.stringify(Object.fromEntries(Object.entries(table).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + "\n");
 console.log(`${slugs.length} cut-outs`);
 
+// a closed curve through the middle of every side, with the corners as control points
+function curve(p) {
+  const mid = (a, b) => `${(a[0] + b[0]) / 2},${(a[1] + b[1]) / 2}`;
+  return `M${mid(p.at(-1), p[0])}` + p.map((q, i) => `Q${q.join(",")} ${mid(q, p[(i + 1) % p.length])}`).join("") + "Z";
+}
+
 async function cut(slug) {
   const r = RECIPES[slug];
   const input = r.round || r.plain ? join(PHOTOS, fileOf(r.photo)) : join(tmp, `${r.crop ? "crop-" : ""}${r.photo}.png`);
@@ -139,6 +146,7 @@ async function cut(slug) {
   const pts = (p) => p.map((q) => q.join(",")).join(" ");
   const [cx, cy, rx, ry, deg = 0] = r.ellipse ?? [];
   const keep = r.ellipse ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${deg} ${cx} ${cy})" fill="#fff"/>`
+    : r.keep && r.smooth ? `<path d="${curve(r.keep)}" fill="#fff"/>`
     : r.keep ? `<polygon points="${pts(r.keep)}" fill="#fff"/>` : `<rect width="${w}" height="${h}" fill="#fff"/>`;
   const drop = (r.drop ?? []).map((p) => `<polygon points="${pts(p)}" fill="#000"/>`).join("");
   const shape = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#000"/>${keep}${drop}</svg>`))

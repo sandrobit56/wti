@@ -2,8 +2,8 @@
  * File:        app/en/privacy/page.tsx
  * Application: რა ვჭამოთ? (WTI)
  * Author:      Sandro Germanishvili
- * Date:        2026-12-27
- * Version:     v1.0
+ * Date:        2026-12-30
+ * Version:     2026-12-30: Flickr named as a photo source. v1.0
  * Description: The privacy page in English. Same sections and anchors as app/privacy/page.tsx,
  *              which is the original: change both together.
  */
@@ -95,7 +95,7 @@ export default function PrivacyPageEn() {
         <h2>Sources</h2>
         <ul>
           <li><b>Places</b>: <a href="https://overturemaps.org" target="_blank" rel="noreferrer">Overture Maps Foundation</a> (Places). License depends on the source: CDLA-Permissive-2.0, Apache-2.0 or CC0.</li>
-          <li><b>Dish photos</b>: <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a>. We removed the backgrounds (which is a change too); author and license for each:</li>
+          <li><b>Dish photos</b>: <a href="https://commons.wikimedia.org" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://www.flickr.com" target="_blank" rel="noreferrer">Flickr</a>. We removed the backgrounds (which is a change too); author and license for each:</li>
         </ul>
         <ul className="privacy__credits">
           {PHOTOS.map((p) => (
