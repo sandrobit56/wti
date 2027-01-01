@@ -76,6 +76,13 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Barbacoa_(en_Hidalgo).JPG"
  },
+ "Berliner (doughnut)": {
+  "src": "/photos/Berliner_doughnut_.jpg",
+  "author": "User Rainer Zenz on de.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Berliner-Pfannkuchen.jpg"
+ },
  "Bibimbap": {
   "src": "/photos/Bibimbap.jpg",
   "author": "Sous Chef",
@@ -195,6 +202,13 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Carne_asada_(4472586086).jpg"
  },
+ "Carrot cake": {
+  "src": "/photos/Carrot_cake.jpg",
+  "author": "Elitre",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Carrot_cake_at_America_Graffiti_(cropped).jpg"
+ },
  "Chakapuli": {
   "src": "/photos/Chakapuli.jpg",
   "author": "Temur888",
@@ -279,6 +293,13 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chili_dog_with_fries.jpg"
  },
+ "Chocolate brownie": {
+  "src": "/photos/Chocolate_brownie.jpg",
+  "author": "Ɱ",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG"
+ },
  "Chocolate lava cake": {
   "src": "/photos/Chocolate_lava_cake.jpg",
   "author": "FotoosVanRobin from Netherlands",
@@ -313,6 +334,13 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
+ },
+ "Croissant": {
+  "src": "/photos/Croissant.jpg",
+  "author": "Petr Kratochvil",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg"
  },
  "Dal": {
   "src": "/photos/Dal.png",
@@ -362,6 +390,13 @@
   "license": "Public domain",
   "licenseUrl": null,
   "source": "https://commons.wikimedia.org/wiki/File:Glazed-Donut.jpg"
+ },
+ "Éclair": {
+  "src": "/photos/E_clair.jpg",
+  "author": "Willis Lam",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Two_Safeway_Chocolate_Eclairs_(19043880936).jpg"
  },
  "Eggs Benedict": {
   "src": "/photos/Eggs_Benedict.jpg",
@@ -439,6 +474,13 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Koh_Mak,_Thailand,_Fried_rice_with_seafood,_Thai_fried_rice.jpg"
+ },
+ "Frozen yogurt": {
+  "src": "/photos/Frozen_yogurt.webp",
+  "author": "Oxytousc",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Yogurtland_Yogurt_High_Res_blue_gradient_bg_2.webp"
  },
  "Full breakfast": {
   "src": "/photos/Full_breakfast.jpg",
@@ -588,18 +630,18 @@
   "source": "https://commons.wikimedia.org/wiki/File:Kharcho_soup_of_beef_with_walnuts_and_rice,_Georgian_cuisine_(2).jpg"
  },
  "Khash (dish)": {
-  "src": "/photos/Khashi_herbs.jpg",
-  "author": "Шнапс (и блюда тоже)",
-  "license": "Public domain",
-  "licenseUrl": null,
-  "source": "https://commons.wikimedia.org/wiki/File:%D0%A5%D0%B0%D1%88_%D0%BD%D0%B0_%D1%81%D1%82%D0%BE%D0%BB%D0%B5.jpg"
+  "src": "/photos/Khash_dish_.jpg",
+  "author": "Chaojoker",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Khash.jpg"
  },
  "Khinkali": {
-  "src": "/photos/Khinkali_clay.jpg",
-  "author": "Gigi Griffis",
-  "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Georgian_cuisine_(40219721743).jpg"
+  "src": "/photos/Khinkali.jpg",
+  "author": "Sandra C from Canada",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Khinkali,_Restaurant_Aragvi.jpg"
  },
  "Korean fried chicken": {
   "src": "/photos/Korean_fried_chicken.jpg",
@@ -671,6 +713,13 @@
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Lobio_with_summer_savory_and_ajika.jpg"
  },
+ "Macaron": {
+  "src": "/photos/Macaron.jpg",
+  "author": "Michelle Naherny",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg"
+ },
  "Mango sticky rice": {
   "src": "/photos/Mango_sticky_rice.jpg",
   "author": "Dennis Wong from Hong Kong, Hong Kong",
@@ -712,6 +761,13 @@
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Medovik.jpg"
+ },
+ "Milkshake": {
+  "src": "/photos/Milkshake.jpg",
+  "author": "Renee Comet (Photographer)",
+  "license": "Public domain",
+  "licenseUrl": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake_(cropped).jpg"
  },
  "Mille-feuille": {
   "src": "/photos/Mille-feuille.jpg",
@@ -868,18 +924,18 @@
   "source": "https://commons.wikimedia.org/wiki/File:Pizza_marinara.jpg"
  },
  "Pkhali": {
-  "src": "/photos/Pkhali_cabbage.jpg",
-  "author": "Georgian Recipes at Georgia About",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Cabbage_pkhali.jpg"
- },
- "Poke (dish)": {
-  "src": "/photos/Poke_salmon.jpg",
-  "author": "pablo em",
+  "src": "/photos/Pkhali.jpg",
+  "author": "salvagekat",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-  "source": "https://www.flickr.com/photos/156111741@N07/53143174335"
+  "source": "https://commons.wikimedia.org/wiki/File:Pkhali,_Badrijani_and_Ajika.jpg"
+ },
+ "Poke (dish)": {
+  "src": "/photos/Poke_dish_.jpg",
+  "author": "Aquateamhungerforce",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shoyu_and_onion_poke.jpg"
  },
  "Quesadilla": {
   "src": "/photos/Quesadilla.jpg",
@@ -987,11 +1043,11 @@
   "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
  },
  "Shawarma": {
-  "src": "/photos/Shawarma_wrap.jpg",
-  "author": "Halima Waziri",
+  "src": "/photos/Shawarma.jpg",
+  "author": "Vis M",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Vegetables_Shawarma.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Shawarma_2.jpg"
  },
  "Shkmeruli": {
   "src": "/photos/Shkmeruli.jpg",
@@ -1006,6 +1062,13 @@
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Soljanka_food_05.jpg"
+ },
+ "Sorbet": {
+  "src": "/photos/Sorbet.jpg",
+  "author": "star5112",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_sorbet_zoomed.jpg"
  },
  "Spaghetti aglio e olio": {
   "src": "/photos/Spaghetti_aglio_e_olio.jpg",
